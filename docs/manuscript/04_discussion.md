@@ -138,3 +138,53 @@ An empirical audit would replay independently sampled revision pairs and compare
 Stress changed the mean gain by 0.007587 (paired SE 0.01516). The complete policy outputs differed in 380 mechanism worlds and 300 stress worlds. The recovery endpoint was fraction of proof nodes left with invalid cached receipts. Its proposed-minus-comparator contrast was -0.125 under the mechanism and -0.1191 under stress.
 
 Changing the symmetric beta shape from one half to one changed the predicted probability of a stress win from 0.5478 to 0.5468.
+
+# Prospective replication and sensitivity
+
+We committed each protocol and the executable scoring rules to the public repository before drawing any labels for this replication. We used 512 fresh labels per study. Each label defines a matched comparison under the mechanism and stress settings. A diagnostic run restores one factor in the stress setting to its mechanism value. It shares that label and contributes no extra independent observation.
+
+The primary estimate is the mean gain under stress. A positive gain favors the proposed policy in the study’s own units. Write $g_i(s)$ for the signed gain on label $i$ in setting $s$. If $r$ restores a single factor of the stress setting $s$, the paired sensitivity estimate and its Monte Carlo standard error are
+
+$$
+d_i = g_i(r)-g_i(s), \qquad
+\bar d=\frac{1}{n}\sum_i d_i, \qquad
+\mathrm{SE}(\bar d)=\sqrt{\frac{\sum_i(d_i-\bar d)^2}{n(n-1)}}.
+$$ {#eq:pairedrestore}
+
+The effect in [@eq:pairedrestore] measures how the policy comparison changes. A positive value can arise even when both policies deteriorate. Parentheses below give paired standard errors. A tie means equal utility on one label. The last column counts ties on which the full reference outputs differ, including differences in reported probabilities.
+
+## Stale probes and repair abstention
+
+Does the value of abstention depend on how many repairs can be attempted? The diagnostic changes `budget` from 4 to 6. We measure gain in net audited repair units per task.
+
+| Setting | Gain (SE) | Wins | Ties | Losses | Changed ties |
+|:---|---:|---:|---:|---:|---:|
+| Mechanism | 0.2231 (0.006424) | 416 | 96 | 0 | 0 |
+| Stress | 0.3668 (0.01143) | 490 | 22 | 0 | 0 |
+| Restored | 0.3 (0.004943) | 490 | 22 | 0 | 0 |
+
+Stress minus mechanism was 0.1437 (0.01131). Restoration minus stress was −0.0668 (0.009519). The recovery endpoint was incidence of a missed attainable repair across all tasks, counting unattainable tasks as zero. Its stress difference, proposed minus baseline, was −0.08789 (0.01253).
+
+Allowing a larger repair budget narrowed the advantage of checking the diagnostic scope. The extra attempts can also help a cache-directed policy recover from a poor first choice. This comparison prices completed tasks, including abstentions.
+
+**Decision boundary.** For an admissible trace extension, the expected reward from the increase in success probability must exceed the charge for added expected work to improve net utility. Paying for a probe that cannot change success strictly reduces utility.
+
+## Transitive proof maintenance
+
+How much invalid cache reuse can be attributed to missing dependency links? The diagnostic changes `omission_rate` from 0.45 to 0.0. We measure gain in recheck charge plus invalidity penalty per proof.
+
+| Setting | Gain (SE) | Wins | Ties | Losses | Changed ties |
+|:---|---:|---:|---:|---:|---:|
+| Mechanism | 0.1904 (0.01295) | 268 | 125 | 119 | 0 |
+| Stress | 0.163 (0.01075) | 260 | 231 | 21 | 0 |
+| Restored | 0.1463 (0.008796) | 284 | 164 | 64 | 0 |
+
+Stress minus mechanism was −0.02741 (0.0135). Restoration minus stress was −0.01667 (0.009029). The recovery endpoint was fraction of proof nodes left with invalid cached receipts. Its stress difference, proposed minus baseline, was −0.09993 (0.006363).
+
+Restoring the missing edges reduced the relative advantage of transitive checking. A more complete graph can change both recheck charges and errors. A deployment study should measure the two costs on the same sequence of edits.
+
+**Decision boundary.** For nested sets of checked nodes on the same broken graph, widening the check set lowers cost exactly when the penalty avoided on newly covered broken nodes exceeds the price of all additional checks.
+
+## Limits of the comparison
+
+The two studies use different labels. The three settings within a study reuse labels, and the paired errors preserve this dependence. The restoration changes one parameter at the stressed values of all others. Its effect can differ at another point in the model. The Lean results establish conditional statements. The matching executable checks test their boundaries on constructed examples. Neither step establishes that the assumed data-generating process holds in the field.
