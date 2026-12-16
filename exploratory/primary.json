@@ -1,0 +1,256 @@
+{
+  "arms": [
+    "cache_directed",
+    "scoped_probe_stop"
+  ],
+  "cells": [
+    {
+      "arms_differ": 490,
+      "between_contexts": null,
+      "context": 0.9,
+      "decisive": 490,
+      "gain": [
+        0.366796875,
+        0.011434055587693054
+      ],
+      "rows_sha256": "7944f7d3fda6281eb14311c201c402f10cb15359037a8dc41fd743acd51b4616",
+      "value": 4,
+      "within_context": {
+        "changed": {
+          "gain": 0,
+          "observation": 0,
+          "output": 0,
+          "output_without_score": 0,
+          "score": 0,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 0,
+          "world": 0
+        },
+        "delta": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "arms_differ": 490,
+      "between_contexts": null,
+      "context": 0.9,
+      "decisive": 490,
+      "gain": [
+        0.366796875,
+        0.011434055587693054
+      ],
+      "rows_sha256": "7944f7d3fda6281eb14311c201c402f10cb15359037a8dc41fd743acd51b4616",
+      "value": 5,
+      "within_context": {
+        "changed": {
+          "gain": 0,
+          "observation": 0,
+          "output": 0,
+          "output_without_score": 0,
+          "score": 0,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 0,
+          "world": 0
+        },
+        "delta": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "arms_differ": 490,
+      "between_contexts": null,
+      "context": 0.9,
+      "decisive": 490,
+      "gain": [
+        0.3,
+        0.00494341761242183
+      ],
+      "rows_sha256": "d03c5dbce50d6fa1a7af8a8d22c0bebe926ea65ec4f02f40a5d45bb5ec4c3b3f",
+      "value": 6,
+      "within_context": {
+        "changed": {
+          "gain": 45,
+          "observation": 0,
+          "output": 45,
+          "output_without_score": 0,
+          "score": 45,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 0,
+          "world": 0
+        },
+        "delta": [
+          -0.066796875,
+          0.009519143600809191
+        ]
+      }
+    },
+    {
+      "arms_differ": 339,
+      "between_contexts": {
+        "changed": {
+          "gain": 341,
+          "observation": 341,
+          "output": 341,
+          "output_without_score": 0,
+          "score": 341,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 0,
+          "world": 341
+        },
+        "delta": [
+          -0.07421875000000001,
+          0.013580795923030756
+        ]
+      },
+      "context": 0.25,
+      "decisive": 339,
+      "gain": [
+        0.29257812499999997,
+        0.010721402208024453
+      ],
+      "rows_sha256": "50e8ecfe5facac71ae7918c54861fad514d25f29e5862cf16e8e32a42cca7edb",
+      "value": 4,
+      "within_context": {
+        "changed": {
+          "gain": 0,
+          "observation": 0,
+          "output": 0,
+          "output_without_score": 0,
+          "score": 0,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 0,
+          "world": 0
+        },
+        "delta": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "arms_differ": 339,
+      "between_contexts": {
+        "changed": {
+          "gain": 341,
+          "observation": 341,
+          "output": 341,
+          "output_without_score": 0,
+          "score": 341,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 0,
+          "world": 341
+        },
+        "delta": [
+          -0.07421875000000001,
+          0.013580795923030756
+        ]
+      },
+      "context": 0.25,
+      "decisive": 339,
+      "gain": [
+        0.29257812499999997,
+        0.010721402208024453
+      ],
+      "rows_sha256": "50e8ecfe5facac71ae7918c54861fad514d25f29e5862cf16e8e32a42cca7edb",
+      "value": 5,
+      "within_context": {
+        "changed": {
+          "gain": 0,
+          "observation": 0,
+          "output": 0,
+          "output_without_score": 0,
+          "score": 0,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 0,
+          "world": 0
+        },
+        "delta": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "arms_differ": 339,
+      "between_contexts": {
+        "changed": {
+          "gain": 341,
+          "observation": 341,
+          "output": 341,
+          "output_without_score": 0,
+          "score": 341,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 0,
+          "world": 341
+        },
+        "delta": [
+          -0.022265625,
+          0.006616392343163157
+        ]
+      },
+      "context": 0.25,
+      "decisive": 339,
+      "gain": [
+        0.277734375,
+        0.009408691067280778
+      ],
+      "rows_sha256": "8cecddcb1b56753f6e84a1be6315e1976b2d680d2c6749998df4f58cee2fe655",
+      "value": 6,
+      "within_context": {
+        "changed": {
+          "gain": 10,
+          "observation": 0,
+          "output": 10,
+          "output_without_score": 0,
+          "score": 10,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 0,
+          "world": 0
+        },
+        "delta": [
+          -0.014843750000000003,
+          0.004652485623553586
+        ]
+      }
+    }
+  ],
+  "contexts": [
+    0.9,
+    0.25
+  ],
+  "direction": "max",
+  "exploratory": true,
+  "factor": "budget",
+  "interaction": [
+    0.05195312500000001,
+    0.008484502714167808
+  ],
+  "labels": "d7ae4edfe0d221003a2fe27cc34abe9a7e5eebdfd90328b4dd04a02c64f788a7",
+  "levels": [
+    4,
+    5,
+    6
+  ],
+  "n": 512,
+  "nuisance": "stale_rate",
+  "protocol": "6fd9429faeb440c4969b0b3c27283d80148c5ddcf84e029f55ab2757d5c0482d",
+  "question": "Do additional repair attempts still help when cached diagnostics remain current more often?",
+  "registration": "4b3cf909b9df332388bc24f528bad6dd2f1bd495",
+  "schema": "gnn-exploratory-sensitivity/v1",
+  "smoke": false,
+  "study": "03.primary",
+  "unit": "net audited repair units per task"
+}
