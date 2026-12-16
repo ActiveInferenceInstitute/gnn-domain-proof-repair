@@ -1,0 +1,62 @@
+{
+  "runtime": {
+    "actions": [
+      "check_candidate",
+      "stop"
+    ],
+    "axes": {
+      "failure": [
+        "name",
+        "type",
+        "order"
+      ],
+      "module": [
+        "RepairA",
+        "RepairB"
+      ],
+      "observation": [
+        "unknown_name",
+        "type_mismatch",
+        "other_error",
+        "forbidden_term",
+        "forbidden_axiom",
+        "missing_axiom_audit",
+        "accepted",
+        "timeout"
+      ]
+    },
+    "beam_width": 2,
+    "budget_axis": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "clock": "one charged check per candidate dispatch, independent episode wall budget in milliseconds",
+    "policies": [
+      "retrieval",
+      "diagnostic"
+    ],
+    "prior": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "state_transition": "fixed failure and module throughout each episode",
+    "view": [
+      "goal",
+      "candidates",
+      "observations",
+      "tried",
+      "calls_used",
+      "calls_left",
+      "elapsed_wall_ms"
+    ]
+  },
+  "source_sha256": "7952415f9fff2a3485fc42c92892edabc01acad781b6941da5c8868522547b81"
+}

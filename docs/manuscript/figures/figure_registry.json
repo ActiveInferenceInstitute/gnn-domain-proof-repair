@@ -1,0 +1,77 @@
+{
+  "schema_version": "template-infrastructure-figure-registry-v1",
+  "figures": [
+    {
+      "filename": "panel-1.png",
+      "caption": "The diagnostic policy completed the matched repair set with fewer candidate checks.",
+      "label": "fig:panel1",
+      "metadata": {
+        "alt_text": "checks. Retrieval 14, Diagnostic 10."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "panel-2.png",
+      "caption": "The reduction in checks is concentrated in name failures.",
+      "label": "fig:panel2",
+      "metadata": {
+        "alt_text": "checks. Name 4, Type 0, Order 0."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "panel-3.png",
+      "caption": "Both policies repaired every problem by the third check, and the diagnostic policy reached that total after two.",
+      "label": "fig:panel3",
+      "metadata": {
+        "alt_text": "repairs. Retrieval 1 0, Diagnostic 1 2, Retrieval 2 4, Diagnostic 2 6, Retrieval 3 6, Diagnostic 3 6, Retrieval 8 6, Diagnostic 8 6."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "panel-4.png",
+      "caption": "The retrieval policy repeated an already observed unknown-name diagnostic on the same dependency.",
+      "label": "fig:panel4",
+      "metadata": {
+        "alt_text": "checks. Retrieval 4, Diagnostic 0."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "panel-5.png",
+      "caption": "The diagnostic advantage disappears once both policies can check three candidates per fixture.",
+      "label": "fig:panel5",
+      "metadata": {
+        "alt_text": "Extra accepted repairs. 1 2, 2 2, 3 0, 4 0, 5 0, 6 0, 7 0, 8 0."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "panel-6.png",
+      "caption": "Each problem is weighted equally across its full set of retrieval orders. The original failure and later diagnostics were masked independently.",
+      "label": "fig:panel6",
+      "metadata": {
+        "alt_text": "acceptance, percent. Neither 88.889, Initial only 100, Later only 100, Both 100."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "panel-7.png",
+      "caption": "Mean audited repair per world across the held-out worlds. Higher values are preferred. The first two rows form the paired comparison.",
+      "label": "fig:panel7",
+      "metadata": {
+        "alt_text": "audited repair per world. diagnostic 0.5625, provenance 0.60938, rank 0.57031, scoped 0.60938."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "paired.png",
+      "caption": "Squares show the original 128 pairs and circles the 512 new pairs. Whiskers extend 1.96 paired standard errors either side of each mean. Panels use different units.",
+      "label": "fig:paired",
+      "metadata": {
+        "alt_text": "Original and independently generated estimates under mechanism and stress. Positive differences favor the proposed rule."
+      },
+      "generated_by": "scripts/illustrate.py"
+    }
+  ]
+}

@@ -1,0 +1,342 @@
+{
+  "compliance": {
+    "errors": [],
+    "valid": true
+  },
+  "compliant": true,
+  "extraction": {
+    "A_matrix": null,
+    "B_matrix": null,
+    "C_vector": null,
+    "D_vector": null,
+    "E_vector": null,
+    "action_variables": [],
+    "adapter_notes": [],
+    "connections": [
+      [
+        "valid_candidate",
+        ">",
+        "probe_and_check_messages"
+      ],
+      [
+        "probe_and_check_messages",
+        ">",
+        "repair_schedule"
+      ],
+      [
+        "repair_schedule",
+        ">",
+        "outcome"
+      ],
+      [
+        "valid_candidate",
+        ">",
+        "outcome"
+      ]
+    ],
+    "control_factors": [],
+    "dimension_provenance": {
+      "num_actions": {
+        "source": "default",
+        "value": 3
+      },
+      "num_observations": {
+        "source": "default",
+        "value": 3
+      },
+      "num_states": {
+        "source": "default",
+        "value": 3
+      },
+      "num_timesteps": {
+        "source": "default",
+        "value": null
+      }
+    },
+    "equations": "probe_and_check_messages=observe(valid_candidate)\nrepair_schedule=decide(probe_and_check_messages)\noutcome=score(valid_candidate,repair_schedule)",
+    "extraction_schema_version": "1.0.0",
+    "gnn_section": "ActInfPOMDP",
+    "gnn_version": "2026.12.12",
+    "initial_parameterization": {
+      "budget": 6,
+      "charge": 0.12,
+      "check_cost": 2,
+      "probe_cost": 1,
+      "reward": 1.0,
+      "stale_rate": 0.25,
+      "valid_inventory": 0.82
+    },
+    "matrices": {},
+    "matrix_provenance": {},
+    "model_annotation": "How do scope checks and abstention affect repair when a cached diagnostic is stale? Match diagnostic scope before exclusion, run bounded fresh existence probes, and stop if every head is excluded. Each node carries one structured episode. The score node is restricted to evaluation.",
+    "model_kind": "discrete",
+    "model_name": "Stale probes and repair abstention",
+    "model_parameters": {},
+    "num_actions": 3,
+    "num_control_factors": 0,
+    "num_observation_modalities": 1,
+    "num_observations": 3,
+    "num_state_factors": 0,
+    "num_states": 3,
+    "num_timesteps": null,
+    "observation_modalities": [
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "index": 0,
+        "name": "outcome",
+        "role": "factor",
+        "size": 1,
+        "type": "float"
+      }
+    ],
+    "observation_variables": [
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "name": "outcome",
+        "type": "float"
+      }
+    ],
+    "ontology_mapping": {
+      "outcome": "Outcome",
+      "probe_and_check_messages": "Observation",
+      "repair_schedule": "Action",
+      "valid_candidate": "HiddenState"
+    },
+    "passive_model": false,
+    "state_factors": [],
+    "state_variables": [
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "name": "valid_candidate",
+        "type": "float"
+      },
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "name": "probe_and_check_messages",
+        "type": "float"
+      },
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "name": "repair_schedule",
+        "type": "float"
+      }
+    ],
+    "time": "Dynamic\nDiscreteTime\nModelTimeHorizon=1"
+  },
+  "extraction_errors": [],
+  "gnn": {
+    "commit": "65363ceda82a1ee5e048e307bef96078de625829",
+    "version": "2026.12.12"
+  },
+  "model": {
+    "annotation": "How do scope checks and abstention affect repair when a cached diagnostic is stale? Match diagnostic scope before exclusion, run bounded fresh existence probes, and stop if every head is excluded. Each node carries one structured episode. The score node is restricted to evaluation.",
+    "connections": [
+      {
+        "sources": [
+          "valid_candidate"
+        ],
+        "targets": [
+          "probe_and_check_messages"
+        ],
+        "type": "directed"
+      },
+      {
+        "sources": [
+          "probe_and_check_messages"
+        ],
+        "targets": [
+          "repair_schedule"
+        ],
+        "type": "directed"
+      },
+      {
+        "sources": [
+          "repair_schedule"
+        ],
+        "targets": [
+          "outcome"
+        ],
+        "type": "directed"
+      },
+      {
+        "sources": [
+          "valid_candidate"
+        ],
+        "targets": [
+          "outcome"
+        ],
+        "type": "directed"
+      }
+    ],
+    "gnn_section": "ActInfPOMDP",
+    "name": "Stale probes and repair abstention",
+    "ontology": {
+      "outcome": "Outcome",
+      "probe_and_check_messages": "Observation",
+      "repair_schedule": "Action",
+      "valid_candidate": "HiddenState"
+    },
+    "parameters": [
+      {
+        "name": "stale_rate",
+        "section": "InitialParameterization",
+        "value": 0.25
+      },
+      {
+        "name": "valid_inventory",
+        "section": "InitialParameterization",
+        "value": 0.82
+      },
+      {
+        "name": "budget",
+        "section": "InitialParameterization",
+        "value": 6
+      },
+      {
+        "name": "probe_cost",
+        "section": "InitialParameterization",
+        "value": 1
+      },
+      {
+        "name": "check_cost",
+        "section": "InitialParameterization",
+        "value": 2
+      },
+      {
+        "name": "charge",
+        "section": "InitialParameterization",
+        "value": 0.12
+      },
+      {
+        "name": "reward",
+        "section": "InitialParameterization",
+        "value": 1.0
+      }
+    ],
+    "section_order": [
+      "GNNSection",
+      "GNNVersionAndFlags",
+      "ModelName",
+      "ModelAnnotation",
+      "StateSpaceBlock",
+      "Connections",
+      "InitialParameterization",
+      "Equations",
+      "Time",
+      "ActInfOntologyAnnotation",
+      "Footer"
+    ],
+    "sections": {
+      "Equations": "probe_and_check_messages=observe(valid_candidate)\nrepair_schedule=decide(probe_and_check_messages)\noutcome=score(valid_candidate,repair_schedule)",
+      "Footer": "The episode unfolds inside the declared operators. This graph describes the information available at their boundaries.",
+      "Time": "Dynamic\nDiscreteTime\nModelTimeHorizon=1"
+    },
+    "variables": [
+      {
+        "data_type": "float",
+        "declaration": "1,type=float",
+        "description": null,
+        "dimensions": [
+          1
+        ],
+        "name": "valid_candidate",
+        "var_type": "hidden_state"
+      },
+      {
+        "data_type": "float",
+        "declaration": "1,type=float",
+        "description": null,
+        "dimensions": [
+          1
+        ],
+        "name": "probe_and_check_messages",
+        "var_type": "hidden_state"
+      },
+      {
+        "data_type": "float",
+        "declaration": "1,type=float",
+        "description": null,
+        "dimensions": [
+          1
+        ],
+        "name": "repair_schedule",
+        "var_type": "hidden_state"
+      },
+      {
+        "data_type": "float",
+        "declaration": "1,type=float",
+        "description": null,
+        "dimensions": [
+          1
+        ],
+        "name": "outcome",
+        "var_type": "observation"
+      }
+    ],
+    "version_flags": "GNN v1"
+  },
+  "model_kinds": [
+    "structural"
+  ],
+  "model_kinds_error": null,
+  "ontology_resolution": {
+    "labels": {
+      "Action": {
+        "identifier": "term-action",
+        "ontology_term": "Action",
+        "status": "resolved"
+      },
+      "HiddenState": {
+        "identifier": "term-hidden-state",
+        "ontology_term": "Hidden State",
+        "status": "resolved"
+      },
+      "Observation": {
+        "identifier": "term-observation",
+        "ontology_term": "Observation",
+        "status": "resolved"
+      },
+      "Outcome": {
+        "identifier": null,
+        "ontology_term": null,
+        "status": "not_declared"
+      }
+    },
+    "pin_commit": "ad808b12d51ec990227d52c528f62db36dfd54bc",
+    "problem": null,
+    "release": "v5",
+    "sha256": "a63f6ab25d8f3ba8fb7922913ad9a39e02949ba09329ff8113381bb35c57a2e0",
+    "verified": true
+  },
+  "parse": {
+    "errors": [],
+    "success": true,
+    "warnings": []
+  },
+  "schema": "gnn-model-record/v1",
+  "source": {
+    "bytes": 1328,
+    "name": "model.gnn.md",
+    "sha256": "sha256:f3e0a167e0dd5f6b0444738b45de5719b790735cb4d6bb5faa7637f5b7bf0eb4"
+  },
+  "typecheck": {
+    "errors": [],
+    "valid": true,
+    "warnings": []
+  }
+}

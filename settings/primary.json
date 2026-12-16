@@ -1,0 +1,11 @@
+{
+  "development": {},
+  "mechanism": {
+    "stale_rate": 0.75
+  },
+  "stress": {
+    "budget": 4,
+    "stale_rate": 0.9,
+    "valid_inventory": 0.45
+  }
+}

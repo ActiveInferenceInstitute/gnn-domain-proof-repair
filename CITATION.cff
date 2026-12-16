@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: Cite the software commit used for the calculation. The working manuscript
+  is a separate draft.
+title: gnn-domain-proof-repair — Stale diagnostics and dependency-aware maintenance
+  of Lean proofs
+type: software
+authors:
+- name: Active Inference Institute
+license: Apache-2.0
+version: 2026.12.16.dev10
+abstract: Two related questions motivate the simulations. How do scope checks and
+  abstention affect repair when a cached diagnostic is stale? Does following declared
+  dependencies reduce invalid cached proofs after revisions? A missing-name diagnostic
+  may describe an older verification environment and demote a usable repair. We compared
+  retrieval order, diagnostic demotion, and two scope-aware policies under matched
+  check and work limits. A fixed Lean harness pre-audited every authored candidate
+  against its exact goal with an empty transitive axiom set required for acceptance.
+  In 64 development worlds from one module, both the original diagnostic scheduler
+  and the scope-aware scheduler repaired every case. Across 128 worlds from the second
+  module with stale messages, variable inventory coverage and modeled interruptions,
+  the original scheduler repaired 72 and the scope-aware policies repaired 78. The
+  paired change was 4.69 percentage points with standard error 1.88 points. Adding
+  probes and an abstention rule together produced no additional accepted repairs in
+  these worlds. The study isolates a scheduling effect under a frozen candidate inventory
+  and does not estimate historical migration performance. In the second experiment,
+  the proposed rule changes the mean stress score by -0.194 recheck charge plus invalidity
+  penalty per proof relative to the comparator (paired standard error 0.02307).
+
+repository-code: "https://github.com/ActiveInferenceInstitute/gnn-domain-proof-repair"

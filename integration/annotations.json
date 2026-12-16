@@ -1,0 +1,32 @@
+{
+  "models/acquisition.gnn.md": {
+    "read": "Action",
+    "sensor": "LikelihoodMapping",
+    "signal": "Observation",
+    "state": "HiddenState",
+    "transition": "TransitionMatrix"
+  },
+  "models/proof-repair.gnn.md": {
+    "B": "TransitionMatrix",
+    "D": "Prior",
+    "a": "Action",
+    "o": "Observation",
+    "s": "HiddenState"
+  },
+  "models/reference.gnn.md": {
+    "A": "LikelihoodMapping",
+    "B": "TransitionMatrix",
+    "C": "Preference",
+    "D": "Prior",
+    "G": "ExpectedFreeEnergy",
+    "o": "Observation",
+    "s": "HiddenState",
+    "u": "Action"
+  },
+  "models/v2.gnn.md": {
+    "action": "Action",
+    "diagnostic": "Observation",
+    "remaining": "Time",
+    "validity": "HiddenState"
+  }
+}

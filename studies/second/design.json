@@ -1,0 +1,36 @@
+{
+  "action": "verification_queue",
+  "baseline": "direct_invalidation",
+  "direction": "min",
+  "latent": "semantic_breakage",
+  "limitation": "Audited Lean terms serve as context only. A synthetic acyclic build graph and repair oracle model downstream effects.",
+  "mechanism": "Propagate changed imports across the visible dependency graph before scheduling checks.",
+  "name": "Transitive proof maintenance",
+  "observation": "revision_manifest",
+  "parameters": {
+    "check_price": 0.32,
+    "edge_rate": 0.62,
+    "edit_rate": 0.2,
+    "incompatible_rate": 0.58,
+    "invalid_penalty": 2.0,
+    "nodes": 18,
+    "omission_rate": 0.06
+  },
+  "proposal": "transitive_invalidation",
+  "question": "Does following declared dependencies reduce invalid cached proofs after revisions?",
+  "recovery": "Fraction of proof nodes left with invalid cached receipts.",
+  "settings": {
+    "development": {},
+    "mechanism": {
+      "edge_rate": 0.95,
+      "omission_rate": 0.0
+    },
+    "stress": {
+      "edit_rate": 0.3,
+      "incompatible_rate": 0.78,
+      "omission_rate": 0.45
+    }
+  },
+  "stress": "Make the manifest less complete and increase the chance that an edited dependency is incompatible.",
+  "unit": "recheck charge plus invalidity penalty per proof"
+}

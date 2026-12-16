@@ -1,0 +1,15 @@
+{
+  "id": "03",
+  "repository": "gnn-domain-proof-repair",
+  "historical": "gnn-proof-repair",
+  "branch": "codex/03-proof-repair",
+  "case": "03-proof-repair",
+  "baseline": "72d2daa0d405a92e50e937ed55d54f2b1d6de368",
+  "studies": [
+    "primary",
+    "second"
+  ],
+  "capabilities": [
+    "lean_packet"
+  ]
+}

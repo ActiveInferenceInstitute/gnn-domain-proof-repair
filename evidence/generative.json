@@ -1,0 +1,171 @@
+{
+  "gnn_sha256": "7643bae5ea65d96019e1765830608af59d555c50b9c265a72706720d6202ff91",
+  "implementation_sha256": "462a2aa6ae242e3b0b1f265f322c13a11435870739d7c1180c7c550d7d85e62c",
+  "ledger": {
+    "evaluator.jsonl": "cf04d2035b6a1b764015c9a3f89b945239c36b4bc4c1603963c2621cc6d6057d",
+    "trials.jsonl": "e659e5d68116f6f344529c88bf376d074dcbae4f5b166ea846bf6ee5e794db92"
+  },
+  "methods_sha256": "3ca5eb6e0f59171b6af1d0db55f63d819c1689c46868f277aa4855a4271eaa03",
+  "microcase": {
+    "foreign_receipt_accepted": 0,
+    "fresh_demotes_first": 1,
+    "stale_filtered_preserves_first": 1,
+    "stale_unfiltered_demotes_first": 1
+  },
+  "phases": {
+    "development": {
+      "contrast": {
+        "adverse": 0,
+        "favorable": 0,
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "se": 0.0,
+        "ties": 64
+      },
+      "n": 64,
+      "recovery": {
+        "diagnostic": {
+          "max": 4,
+          "mean": 2.8125,
+          "min": 2,
+          "se": 0.12375370766
+        },
+        "provenance": {
+          "max": 5,
+          "mean": 3.1875,
+          "min": 2,
+          "se": 0.1491959269
+        },
+        "rank": {
+          "max": 6,
+          "mean": 3.5,
+          "min": 2,
+          "se": 0.16060401861
+        },
+        "scoped": {
+          "max": 4,
+          "mean": 2.8125,
+          "min": 2,
+          "se": 0.12375370766
+        }
+      },
+      "scores": {
+        "diagnostic": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "se": 0.0
+        },
+        "provenance": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "se": 0.0
+        },
+        "rank": {
+          "max": 1.0,
+          "mean": 0.890625,
+          "min": 0.0,
+          "se": 0.03932205435
+        },
+        "scoped": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "se": 0.0
+        }
+      }
+    },
+    "heldout": {
+      "contrast": {
+        "adverse": 0,
+        "favorable": 6,
+        "max": 1.0,
+        "mean": 0.046875,
+        "min": 0.0,
+        "se": 0.018756150566,
+        "ties": 122
+      },
+      "n": 128,
+      "recovery": {
+        "diagnostic": {
+          "max": 6,
+          "mean": 4.203125,
+          "min": 2,
+          "se": 0.15503340342
+        },
+        "provenance": {
+          "max": 6,
+          "mean": 4.1171875,
+          "min": 2,
+          "se": 0.15111995522
+        },
+        "rank": {
+          "max": 6,
+          "mean": 4.21875,
+          "min": 2,
+          "se": 0.15246397374
+        },
+        "scoped": {
+          "max": 6,
+          "mean": 4.0625,
+          "min": 2,
+          "se": 0.15359456166
+        }
+      },
+      "scores": {
+        "diagnostic": {
+          "max": 1.0,
+          "mean": 0.5625,
+          "min": 0.0,
+          "se": 0.044019837153
+        },
+        "provenance": {
+          "max": 1.0,
+          "mean": 0.609375,
+          "min": 0.0,
+          "se": 0.043293278322
+        },
+        "rank": {
+          "max": 1.0,
+          "mean": 0.5703125,
+          "min": 0.0,
+          "se": 0.043926939373
+        },
+        "scoped": {
+          "max": 1.0,
+          "mean": 0.609375,
+          "min": 0.0,
+          "se": 0.043293278322
+        }
+      }
+    }
+  },
+  "schema": "gnn-generative/2",
+  "spec": {
+    "baseline": "diagnostic",
+    "development": "module-a-fresh",
+    "direction": "max",
+    "finding": "Matched schedules reuse current Lean audits and vary stale evidence, inventory coverage and modeled interruption.",
+    "heldout": "module-b-variable-menu",
+    "limitation": "The pinned Lean packet is authored. Costs and interruptions are modeled. An alternate module is a holdout within this packet, with no inference to historical migrations.",
+    "parameters": {
+      "check_budget": 2,
+      "check_cost": 2,
+      "heldout_interrupt_probability": 0.1,
+      "heldout_stale_probability": 0.8,
+      "probe_cost": 1,
+      "work_budget": 5
+    },
+    "proposal": "provenance",
+    "question": "Does environment provenance preserve bounded proof-repair success under stale diagnostics?",
+    "roles": {
+      "action": "Action",
+      "diagnostic": "Observation",
+      "remaining": "Time",
+      "validity": "HiddenState"
+    },
+    "unit": "audited repair per world"
+  }
+}

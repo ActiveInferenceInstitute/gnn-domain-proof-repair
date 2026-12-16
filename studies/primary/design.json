@@ -1,0 +1,35 @@
+{
+  "action": "repair_schedule",
+  "baseline": "cache_directed",
+  "direction": "max",
+  "latent": "valid_candidate",
+  "limitation": "Two authored name-failure goals, packet-bound checks, and modeled probe and check charges.",
+  "mechanism": "Match diagnostic scope before exclusion, run bounded fresh existence probes, and stop if every head is excluded.",
+  "name": "Stale probes and repair abstention",
+  "observation": "probe_and_check_messages",
+  "parameters": {
+    "budget": 6,
+    "charge": 0.12,
+    "check_cost": 2,
+    "probe_cost": 1,
+    "reward": 1.0,
+    "stale_rate": 0.25,
+    "valid_inventory": 0.82
+  },
+  "proposal": "scoped_probe_stop",
+  "question": "How do scope checks and abstention affect repair when a cached diagnostic is stale?",
+  "recovery": "Incidence of a missed attainable repair across all tasks, counting unattainable tasks as zero.",
+  "settings": {
+    "development": {},
+    "mechanism": {
+      "stale_rate": 0.75
+    },
+    "stress": {
+      "budget": 4,
+      "stale_rate": 0.9,
+      "valid_inventory": 0.45
+    }
+  },
+  "stress": "Raise stale-diagnostic and missing-repair frequency while reducing the work budget.",
+  "unit": "net audited repair units per task"
+}

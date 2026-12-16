@@ -1,0 +1,24 @@
+{
+  "arms": [
+    "direct_invalidation",
+    "transitive_invalidation"
+  ],
+  "design": "c5b10702699c35e10072850ed13ff4b31300ae747072b62be174eb5d7b9ca67d",
+  "inference": "mean, paired Monte Carlo SE, symmetric beta shapes 0.5 and 1",
+  "metric": "recheck charge plus invalidity penalty per proof",
+  "n": 512,
+  "orientation": "min",
+  "phases": [
+    "mechanism",
+    "stress"
+  ],
+  "plan": "6c7cb7b696993ed4f9f830b4d537b10f1dc5e7fa70a1689274a9cb7fddb71518",
+  "preregistration": "a10632d07ab0a363fd17f198b0ba6896f61f7ae555e4b6d6df620217c64b0695",
+  "primary_contrast": "paired signed gain within mechanism, stress and stress minus mechanism",
+  "recovery": "Fraction of proof nodes left with invalid cached receipts.",
+  "runner": "ded1b2181f692710e9060d90255d7c506b370e58e3de58149828fdc8a75841a4",
+  "schema": "gnn-independent/v1",
+  "statistics": "d652250bafde0332a35accb65c713adb60a5433232c79d79274dac5a4405e2b8",
+  "study": "03.second",
+  "validator": "a1d76b5d67d1939ae41b3edf077704b511be095a0ddc98746b2989d92570a4ba"
+}

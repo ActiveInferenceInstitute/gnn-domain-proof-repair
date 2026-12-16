@@ -1,0 +1,37 @@
+[
+  {
+    "axes": {
+      "B": [
+        3,
+        3
+      ],
+      "D": [
+        3
+      ],
+      "a": [
+        2
+      ],
+      "b": [
+        9
+      ],
+      "m": [
+        2
+      ],
+      "o": [
+        8
+      ],
+      "s": [
+        3
+      ]
+    },
+    "edge_count": 8,
+    "file": "models/proof-repair.gnn.md",
+    "model": "Sequential proof repair",
+    "parameter_names": [
+      "D",
+      "b"
+    ],
+    "reader_commit": "574a43ed25670d52e1e6c0a8418ab25cb2f47041",
+    "source_sha256": "7952415f9fff2a3485fc42c92892edabc01acad781b6941da5c8868522547b81"
+  }
+]

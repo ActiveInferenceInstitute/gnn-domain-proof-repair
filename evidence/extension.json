@@ -1,0 +1,2214 @@
+{
+  "acceptance_share": {
+    "1": {
+      "both": {
+        "all": "2/3",
+        "by_module": {
+          "RepairA": "2/3",
+          "RepairB": "2/3"
+        }
+      },
+      "initial_only": {
+        "all": "2/3",
+        "by_module": {
+          "RepairA": "2/3",
+          "RepairB": "2/3"
+        }
+      },
+      "later_only": {
+        "all": "4/9",
+        "by_module": {
+          "RepairA": "4/9",
+          "RepairB": "4/9"
+        }
+      },
+      "neither": {
+        "all": "4/9",
+        "by_module": {
+          "RepairA": "4/9",
+          "RepairB": "4/9"
+        }
+      }
+    },
+    "2": {
+      "both": {
+        "all": "1",
+        "by_module": {
+          "RepairA": "1",
+          "RepairB": "1"
+        }
+      },
+      "initial_only": {
+        "all": "1",
+        "by_module": {
+          "RepairA": "1",
+          "RepairB": "1"
+        }
+      },
+      "later_only": {
+        "all": "1",
+        "by_module": {
+          "RepairA": "1",
+          "RepairB": "1"
+        }
+      },
+      "neither": {
+        "all": "8/9",
+        "by_module": {
+          "RepairA": "8/9",
+          "RepairB": "8/9"
+        }
+      }
+    },
+    "3": {
+      "both": {
+        "all": "1",
+        "by_module": {
+          "RepairA": "1",
+          "RepairB": "1"
+        }
+      },
+      "initial_only": {
+        "all": "1",
+        "by_module": {
+          "RepairA": "1",
+          "RepairB": "1"
+        }
+      },
+      "later_only": {
+        "all": "1",
+        "by_module": {
+          "RepairA": "1",
+          "RepairB": "1"
+        }
+      },
+      "neither": {
+        "all": "1",
+        "by_module": {
+          "RepairA": "1",
+          "RepairB": "1"
+        }
+      }
+    }
+  },
+  "config_sha256": "7046a640b4c8b471f76b8cc4fcf70fb8635850597bc34d8c1e6cd21b13f01bf8",
+  "lean_revision": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "model_sha256": "7952415f9fff2a3485fc42c92892edabc01acad781b6941da5c8868522547b81",
+  "plot": {
+    "caption": "Each problem is weighted equally across its full set of retrieval orders. The original failure and later diagnostics were masked independently.",
+    "labels": [
+      "Neither",
+      "Initial only",
+      "Later only",
+      "Both"
+    ],
+    "title": "Verified repair within two calls",
+    "unit": "acceptance, percent",
+    "values": [
+      88.88888888888889,
+      100.0,
+      100.0,
+      100.0
+    ]
+  },
+  "problems": [
+    {
+      "audits": {
+        "candidate-1": {
+          "axioms": [],
+          "dependency": "RepairA.oldNamed",
+          "diagnostic": "unknown_name",
+          "state": "rejected"
+        },
+        "candidate-2": {
+          "axioms": [],
+          "dependency": "RepairA.oldNamed",
+          "diagnostic": "unknown_name",
+          "state": "rejected"
+        },
+        "candidate-3": {
+          "axioms": [],
+          "dependency": "RepairA.named",
+          "diagnostic": "accepted",
+          "state": "accepted"
+        }
+      },
+      "broken": {
+        "axioms": [],
+        "dependency": "RepairA.oldNamed",
+        "diagnostic": "unknown_name",
+        "state": "rejected"
+      },
+      "candidates": {
+        "candidate-1": {
+          "id": "candidate-1",
+          "signature": "p \u2192 p \u2228 q",
+          "term": "RepairA.oldNamed (id h)"
+        },
+        "candidate-2": {
+          "id": "candidate-2",
+          "signature": "p \u2192 p \u2228 q",
+          "term": "RepairA.oldNamed (id (id h))"
+        },
+        "candidate-3": {
+          "id": "candidate-3",
+          "signature": "p \u2192 p \u2228 q",
+          "term": "RepairA.named h"
+        }
+      },
+      "failure": "name",
+      "module": "RepairA",
+      "orders": [
+        {
+          "order": [
+            "candidate-1",
+            "candidate-2",
+            "candidate-3"
+          ],
+          "outcomes": {
+            "1": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "later_only": {
+                "accepted": false,
+                "attempts": [
+                  "candidate-1"
+                ]
+              },
+              "neither": {
+                "accepted": false,
+                "attempts": [
+                  "candidate-1"
+                ]
+              }
+            },
+            "2": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-3"
+                ]
+              },
+              "neither": {
+                "accepted": false,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-2"
+                ]
+              }
+            },
+            "3": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-3"
+                ]
+              },
+              "neither": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-2",
+                  "candidate-3"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "order": [
+            "candidate-1",
+            "candidate-3",
+            "candidate-2"
+          ],
+          "outcomes": {
+            "1": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "later_only": {
+                "accepted": false,
+                "attempts": [
+                  "candidate-1"
+                ]
+              },
+              "neither": {
+                "accepted": false,
+                "attempts": [
+                  "candidate-1"
+                ]
+              }
+            },
+            "2": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-3"
+                ]
+              },
+              "neither": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-3"
+                ]
+              }
+            },
+            "3": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-3"
+                ]
+              },
+              "neither": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-3"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "order": [
+            "candidate-2",
+            "candidate-1",
+            "candidate-3"
+          ],
+          "outcomes": {
+            "1": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "later_only": {
+                "accepted": false,
+                "attempts": [
+                  "candidate-2"
+                ]
+              },
+              "neither": {
+                "accepted": false,
+                "attempts": [
+                  "candidate-2"
+                ]
+              }
+            },
+            "2": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2",
+                  "candidate-3"
+                ]
+              },
+              "neither": {
+                "accepted": false,
+                "attempts": [
+                  "candidate-2",
+                  "candidate-1"
+                ]
+              }
+            },
+            "3": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2",
+                  "candidate-3"
+                ]
+              },
+              "neither": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2",
+                  "candidate-1",
+                  "candidate-3"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "order": [
+            "candidate-2",
+            "candidate-3",
+            "candidate-1"
+          ],
+          "outcomes": {
+            "1": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "later_only": {
+                "accepted": false,
+                "attempts": [
+                  "candidate-2"
+                ]
+              },
+              "neither": {
+                "accepted": false,
+                "attempts": [
+                  "candidate-2"
+                ]
+              }
+            },
+            "2": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2",
+                  "candidate-3"
+                ]
+              },
+              "neither": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2",
+                  "candidate-3"
+                ]
+              }
+            },
+            "3": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2",
+                  "candidate-3"
+                ]
+              },
+              "neither": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2",
+                  "candidate-3"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "order": [
+            "candidate-3",
+            "candidate-1",
+            "candidate-2"
+          ],
+          "outcomes": {
+            "1": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "neither": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              }
+            },
+            "2": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "neither": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              }
+            },
+            "3": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "neither": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "order": [
+            "candidate-3",
+            "candidate-2",
+            "candidate-1"
+          ],
+          "outcomes": {
+            "1": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "neither": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              }
+            },
+            "2": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "neither": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              }
+            },
+            "3": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "neither": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "original": {
+        "axioms": [],
+        "dependency": "Or.inl",
+        "diagnostic": "accepted",
+        "state": "accepted"
+      },
+      "problem": "A-name",
+      "target_sha256": "be65be9802e65cc36ade38f58d6bef03e05938b028a91cbf61c5a35168eee358"
+    },
+    {
+      "audits": {
+        "candidate-1": {
+          "axioms": [],
+          "dependency": "RepairA.nonmatching",
+          "diagnostic": "type_mismatch",
+          "state": "rejected"
+        },
+        "candidate-2": {
+          "axioms": [],
+          "dependency": "RepairA.forward",
+          "diagnostic": "accepted",
+          "state": "accepted"
+        }
+      },
+      "broken": {
+        "axioms": [],
+        "dependency": "RepairA.nonmatching",
+        "diagnostic": "type_mismatch",
+        "state": "rejected"
+      },
+      "candidates": {
+        "candidate-1": {
+          "id": "candidate-1",
+          "signature": "p \u2192 p \u2227 p",
+          "term": "RepairA.nonmatching (id h)"
+        },
+        "candidate-2": {
+          "id": "candidate-2",
+          "signature": "p \u2192 p",
+          "term": "RepairA.forward h"
+        }
+      },
+      "failure": "type",
+      "module": "RepairA",
+      "orders": [
+        {
+          "order": [
+            "candidate-1",
+            "candidate-2"
+          ],
+          "outcomes": {
+            "1": {
+              "both": {
+                "accepted": false,
+                "attempts": [
+                  "candidate-1"
+                ]
+              },
+              "initial_only": {
+                "accepted": false,
+                "attempts": [
+                  "candidate-1"
+                ]
+              },
+              "later_only": {
+                "accepted": false,
+                "attempts": [
+                  "candidate-1"
+                ]
+              },
+              "neither": {
+                "accepted": false,
+                "attempts": [
+                  "candidate-1"
+                ]
+              }
+            },
+            "2": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-2"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-2"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-2"
+                ]
+              },
+              "neither": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-2"
+                ]
+              }
+            },
+            "3": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-2"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-2"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-2"
+                ]
+              },
+              "neither": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-2"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "order": [
+            "candidate-2",
+            "candidate-1"
+          ],
+          "outcomes": {
+            "1": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              },
+              "neither": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              }
+            },
+            "2": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              },
+              "neither": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              }
+            },
+            "3": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              },
+              "neither": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "original": {
+        "axioms": [],
+        "dependency": "h",
+        "diagnostic": "accepted",
+        "state": "accepted"
+      },
+      "problem": "A-type",
+      "target_sha256": "81c7786fbd659597fe414b2dff74bea5e55b1369a45bb87f819174cfac515400"
+    },
+    {
+      "audits": {
+        "candidate-1": {
+          "axioms": [],
+          "dependency": "RepairA.pair",
+          "diagnostic": "type_mismatch",
+          "state": "rejected"
+        },
+        "candidate-2": {
+          "axioms": [],
+          "dependency": "RepairA.pair",
+          "diagnostic": "accepted",
+          "state": "accepted"
+        }
+      },
+      "broken": {
+        "axioms": [],
+        "dependency": "RepairA.pair",
+        "diagnostic": "type_mismatch",
+        "state": "rejected"
+      },
+      "candidates": {
+        "candidate-1": {
+          "id": "candidate-1",
+          "signature": "p \u2192 q \u2192 p \u2227 q",
+          "term": "RepairA.pair (id hq) hp"
+        },
+        "candidate-2": {
+          "id": "candidate-2",
+          "signature": "p \u2192 q \u2192 p \u2227 q",
+          "term": "RepairA.pair hp hq"
+        }
+      },
+      "failure": "order",
+      "module": "RepairA",
+      "orders": [
+        {
+          "order": [
+            "candidate-1",
+            "candidate-2"
+          ],
+          "outcomes": {
+            "1": {
+              "both": {
+                "accepted": false,
+                "attempts": [
+                  "candidate-1"
+                ]
+              },
+              "initial_only": {
+                "accepted": false,
+                "attempts": [
+                  "candidate-1"
+                ]
+              },
+              "later_only": {
+                "accepted": false,
+                "attempts": [
+                  "candidate-1"
+                ]
+              },
+              "neither": {
+                "accepted": false,
+                "attempts": [
+                  "candidate-1"
+                ]
+              }
+            },
+            "2": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-2"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-2"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-2"
+                ]
+              },
+              "neither": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-2"
+                ]
+              }
+            },
+            "3": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-2"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-2"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-2"
+                ]
+              },
+              "neither": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-2"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "order": [
+            "candidate-2",
+            "candidate-1"
+          ],
+          "outcomes": {
+            "1": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              },
+              "neither": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              }
+            },
+            "2": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              },
+              "neither": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              }
+            },
+            "3": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              },
+              "neither": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "original": {
+        "axioms": [],
+        "dependency": "And.intro",
+        "diagnostic": "accepted",
+        "state": "accepted"
+      },
+      "problem": "A-order",
+      "target_sha256": "5340374e0d82d2c3eabaaa54126557a18ba6058031359ced7d9a6cb5273c5f74"
+    },
+    {
+      "audits": {
+        "candidate-1": {
+          "axioms": [],
+          "dependency": "RepairB.oldNamed",
+          "diagnostic": "unknown_name",
+          "state": "rejected"
+        },
+        "candidate-2": {
+          "axioms": [],
+          "dependency": "RepairB.oldNamed",
+          "diagnostic": "unknown_name",
+          "state": "rejected"
+        },
+        "candidate-3": {
+          "axioms": [],
+          "dependency": "RepairB.named",
+          "diagnostic": "accepted",
+          "state": "accepted"
+        }
+      },
+      "broken": {
+        "axioms": [],
+        "dependency": "RepairB.oldNamed",
+        "diagnostic": "unknown_name",
+        "state": "rejected"
+      },
+      "candidates": {
+        "candidate-1": {
+          "id": "candidate-1",
+          "signature": "q \u2192 p \u2228 q",
+          "term": "RepairB.oldNamed (id h)"
+        },
+        "candidate-2": {
+          "id": "candidate-2",
+          "signature": "q \u2192 p \u2228 q",
+          "term": "RepairB.oldNamed (id (id h))"
+        },
+        "candidate-3": {
+          "id": "candidate-3",
+          "signature": "q \u2192 p \u2228 q",
+          "term": "RepairB.named h"
+        }
+      },
+      "failure": "name",
+      "module": "RepairB",
+      "orders": [
+        {
+          "order": [
+            "candidate-1",
+            "candidate-2",
+            "candidate-3"
+          ],
+          "outcomes": {
+            "1": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "later_only": {
+                "accepted": false,
+                "attempts": [
+                  "candidate-1"
+                ]
+              },
+              "neither": {
+                "accepted": false,
+                "attempts": [
+                  "candidate-1"
+                ]
+              }
+            },
+            "2": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-3"
+                ]
+              },
+              "neither": {
+                "accepted": false,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-2"
+                ]
+              }
+            },
+            "3": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-3"
+                ]
+              },
+              "neither": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-2",
+                  "candidate-3"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "order": [
+            "candidate-1",
+            "candidate-3",
+            "candidate-2"
+          ],
+          "outcomes": {
+            "1": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "later_only": {
+                "accepted": false,
+                "attempts": [
+                  "candidate-1"
+                ]
+              },
+              "neither": {
+                "accepted": false,
+                "attempts": [
+                  "candidate-1"
+                ]
+              }
+            },
+            "2": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-3"
+                ]
+              },
+              "neither": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-3"
+                ]
+              }
+            },
+            "3": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-3"
+                ]
+              },
+              "neither": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-3"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "order": [
+            "candidate-2",
+            "candidate-1",
+            "candidate-3"
+          ],
+          "outcomes": {
+            "1": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "later_only": {
+                "accepted": false,
+                "attempts": [
+                  "candidate-2"
+                ]
+              },
+              "neither": {
+                "accepted": false,
+                "attempts": [
+                  "candidate-2"
+                ]
+              }
+            },
+            "2": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2",
+                  "candidate-3"
+                ]
+              },
+              "neither": {
+                "accepted": false,
+                "attempts": [
+                  "candidate-2",
+                  "candidate-1"
+                ]
+              }
+            },
+            "3": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2",
+                  "candidate-3"
+                ]
+              },
+              "neither": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2",
+                  "candidate-1",
+                  "candidate-3"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "order": [
+            "candidate-2",
+            "candidate-3",
+            "candidate-1"
+          ],
+          "outcomes": {
+            "1": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "later_only": {
+                "accepted": false,
+                "attempts": [
+                  "candidate-2"
+                ]
+              },
+              "neither": {
+                "accepted": false,
+                "attempts": [
+                  "candidate-2"
+                ]
+              }
+            },
+            "2": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2",
+                  "candidate-3"
+                ]
+              },
+              "neither": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2",
+                  "candidate-3"
+                ]
+              }
+            },
+            "3": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2",
+                  "candidate-3"
+                ]
+              },
+              "neither": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2",
+                  "candidate-3"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "order": [
+            "candidate-3",
+            "candidate-1",
+            "candidate-2"
+          ],
+          "outcomes": {
+            "1": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "neither": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              }
+            },
+            "2": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "neither": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              }
+            },
+            "3": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "neither": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "order": [
+            "candidate-3",
+            "candidate-2",
+            "candidate-1"
+          ],
+          "outcomes": {
+            "1": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "neither": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              }
+            },
+            "2": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "neither": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              }
+            },
+            "3": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              },
+              "neither": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-3"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "original": {
+        "axioms": [],
+        "dependency": "Or.inr",
+        "diagnostic": "accepted",
+        "state": "accepted"
+      },
+      "problem": "B-name",
+      "target_sha256": "b827f7de52120cdabb9e36323348ff1f7892fcca5ed356c218b0fa781cacb5db"
+    },
+    {
+      "audits": {
+        "candidate-1": {
+          "axioms": [],
+          "dependency": "RepairB.nonmatching",
+          "diagnostic": "type_mismatch",
+          "state": "rejected"
+        },
+        "candidate-2": {
+          "axioms": [],
+          "dependency": "RepairB.forward",
+          "diagnostic": "accepted",
+          "state": "accepted"
+        }
+      },
+      "broken": {
+        "axioms": [],
+        "dependency": "RepairB.nonmatching",
+        "diagnostic": "type_mismatch",
+        "state": "rejected"
+      },
+      "candidates": {
+        "candidate-1": {
+          "id": "candidate-1",
+          "signature": "p \u2227 q \u2192 q",
+          "term": "RepairB.nonmatching (id h)"
+        },
+        "candidate-2": {
+          "id": "candidate-2",
+          "signature": "p \u2227 q \u2192 p",
+          "term": "RepairB.forward h"
+        }
+      },
+      "failure": "type",
+      "module": "RepairB",
+      "orders": [
+        {
+          "order": [
+            "candidate-1",
+            "candidate-2"
+          ],
+          "outcomes": {
+            "1": {
+              "both": {
+                "accepted": false,
+                "attempts": [
+                  "candidate-1"
+                ]
+              },
+              "initial_only": {
+                "accepted": false,
+                "attempts": [
+                  "candidate-1"
+                ]
+              },
+              "later_only": {
+                "accepted": false,
+                "attempts": [
+                  "candidate-1"
+                ]
+              },
+              "neither": {
+                "accepted": false,
+                "attempts": [
+                  "candidate-1"
+                ]
+              }
+            },
+            "2": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-2"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-2"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-2"
+                ]
+              },
+              "neither": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-2"
+                ]
+              }
+            },
+            "3": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-2"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-2"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-2"
+                ]
+              },
+              "neither": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-2"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "order": [
+            "candidate-2",
+            "candidate-1"
+          ],
+          "outcomes": {
+            "1": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              },
+              "neither": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              }
+            },
+            "2": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              },
+              "neither": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              }
+            },
+            "3": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              },
+              "neither": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "original": {
+        "axioms": [],
+        "dependency": "And.left",
+        "diagnostic": "accepted",
+        "state": "accepted"
+      },
+      "problem": "B-type",
+      "target_sha256": "1f164298343b6767442a26b3ad6a051dd3d13afec7cd2cf2748c64e151fde165"
+    },
+    {
+      "audits": {
+        "candidate-1": {
+          "axioms": [],
+          "dependency": "RepairB.apply",
+          "diagnostic": "type_mismatch",
+          "state": "rejected"
+        },
+        "candidate-2": {
+          "axioms": [],
+          "dependency": "RepairB.apply",
+          "diagnostic": "accepted",
+          "state": "accepted"
+        }
+      },
+      "broken": {
+        "axioms": [],
+        "dependency": "RepairB.apply",
+        "diagnostic": "type_mismatch",
+        "state": "rejected"
+      },
+      "candidates": {
+        "candidate-1": {
+          "id": "candidate-1",
+          "signature": "(p \u2192 q) \u2192 p \u2192 q",
+          "term": "RepairB.apply (id h) f"
+        },
+        "candidate-2": {
+          "id": "candidate-2",
+          "signature": "(p \u2192 q) \u2192 p \u2192 q",
+          "term": "RepairB.apply f h"
+        }
+      },
+      "failure": "order",
+      "module": "RepairB",
+      "orders": [
+        {
+          "order": [
+            "candidate-1",
+            "candidate-2"
+          ],
+          "outcomes": {
+            "1": {
+              "both": {
+                "accepted": false,
+                "attempts": [
+                  "candidate-1"
+                ]
+              },
+              "initial_only": {
+                "accepted": false,
+                "attempts": [
+                  "candidate-1"
+                ]
+              },
+              "later_only": {
+                "accepted": false,
+                "attempts": [
+                  "candidate-1"
+                ]
+              },
+              "neither": {
+                "accepted": false,
+                "attempts": [
+                  "candidate-1"
+                ]
+              }
+            },
+            "2": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-2"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-2"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-2"
+                ]
+              },
+              "neither": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-2"
+                ]
+              }
+            },
+            "3": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-2"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-2"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-2"
+                ]
+              },
+              "neither": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-1",
+                  "candidate-2"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "order": [
+            "candidate-2",
+            "candidate-1"
+          ],
+          "outcomes": {
+            "1": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              },
+              "neither": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              }
+            },
+            "2": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              },
+              "neither": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              }
+            },
+            "3": {
+              "both": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              },
+              "initial_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              },
+              "later_only": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              },
+              "neither": {
+                "accepted": true,
+                "attempts": [
+                  "candidate-2"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "original": {
+        "axioms": [],
+        "dependency": "f",
+        "diagnostic": "accepted",
+        "state": "accepted"
+      },
+      "problem": "B-order",
+      "target_sha256": "3e40f054833968b79d85557e568f3dabc91db5c61aa9ac0677ac286661b55d48"
+    }
+  ]
+}

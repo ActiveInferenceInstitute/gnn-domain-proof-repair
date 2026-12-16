@@ -1,0 +1,247 @@
+{
+  "expected_checks": {
+    "diagnostic": 8.0,
+    "masked": 9.333333333333334,
+    "retrieval": 10.0
+  },
+  "finding": "Under uniform ordering, retrieval costs 10 checks in expectation, diagnostic ranking costs 8, and masking the initial message raises diagnostic cost to 9.33.",
+  "limitation": "The replay fixes Lean outcomes, modeled failure messages and sufficient wall time.",
+  "order_count": 20,
+  "problems": [
+    {
+      "accepted": "candidate-3",
+      "failure": "name",
+      "orders": [
+        {
+          "diagnostic": 1,
+          "masked": 2,
+          "rank": [
+            "candidate-1",
+            "candidate-2",
+            "candidate-3"
+          ],
+          "retrieval": 3
+        },
+        {
+          "diagnostic": 1,
+          "masked": 2,
+          "rank": [
+            "candidate-1",
+            "candidate-3",
+            "candidate-2"
+          ],
+          "retrieval": 2
+        },
+        {
+          "diagnostic": 1,
+          "masked": 2,
+          "rank": [
+            "candidate-2",
+            "candidate-1",
+            "candidate-3"
+          ],
+          "retrieval": 3
+        },
+        {
+          "diagnostic": 1,
+          "masked": 2,
+          "rank": [
+            "candidate-2",
+            "candidate-3",
+            "candidate-1"
+          ],
+          "retrieval": 2
+        },
+        {
+          "diagnostic": 1,
+          "masked": 1,
+          "rank": [
+            "candidate-3",
+            "candidate-1",
+            "candidate-2"
+          ],
+          "retrieval": 1
+        },
+        {
+          "diagnostic": 1,
+          "masked": 1,
+          "rank": [
+            "candidate-3",
+            "candidate-2",
+            "candidate-1"
+          ],
+          "retrieval": 1
+        }
+      ],
+      "problem": "A-name"
+    },
+    {
+      "accepted": "candidate-2",
+      "failure": "type",
+      "orders": [
+        {
+          "diagnostic": 2,
+          "masked": 2,
+          "rank": [
+            "candidate-1",
+            "candidate-2"
+          ],
+          "retrieval": 2
+        },
+        {
+          "diagnostic": 1,
+          "masked": 1,
+          "rank": [
+            "candidate-2",
+            "candidate-1"
+          ],
+          "retrieval": 1
+        }
+      ],
+      "problem": "A-type"
+    },
+    {
+      "accepted": "candidate-2",
+      "failure": "order",
+      "orders": [
+        {
+          "diagnostic": 2,
+          "masked": 2,
+          "rank": [
+            "candidate-1",
+            "candidate-2"
+          ],
+          "retrieval": 2
+        },
+        {
+          "diagnostic": 1,
+          "masked": 1,
+          "rank": [
+            "candidate-2",
+            "candidate-1"
+          ],
+          "retrieval": 1
+        }
+      ],
+      "problem": "A-order"
+    },
+    {
+      "accepted": "candidate-3",
+      "failure": "name",
+      "orders": [
+        {
+          "diagnostic": 1,
+          "masked": 2,
+          "rank": [
+            "candidate-1",
+            "candidate-2",
+            "candidate-3"
+          ],
+          "retrieval": 3
+        },
+        {
+          "diagnostic": 1,
+          "masked": 2,
+          "rank": [
+            "candidate-1",
+            "candidate-3",
+            "candidate-2"
+          ],
+          "retrieval": 2
+        },
+        {
+          "diagnostic": 1,
+          "masked": 2,
+          "rank": [
+            "candidate-2",
+            "candidate-1",
+            "candidate-3"
+          ],
+          "retrieval": 3
+        },
+        {
+          "diagnostic": 1,
+          "masked": 2,
+          "rank": [
+            "candidate-2",
+            "candidate-3",
+            "candidate-1"
+          ],
+          "retrieval": 2
+        },
+        {
+          "diagnostic": 1,
+          "masked": 1,
+          "rank": [
+            "candidate-3",
+            "candidate-1",
+            "candidate-2"
+          ],
+          "retrieval": 1
+        },
+        {
+          "diagnostic": 1,
+          "masked": 1,
+          "rank": [
+            "candidate-3",
+            "candidate-2",
+            "candidate-1"
+          ],
+          "retrieval": 1
+        }
+      ],
+      "problem": "B-name"
+    },
+    {
+      "accepted": "candidate-2",
+      "failure": "type",
+      "orders": [
+        {
+          "diagnostic": 2,
+          "masked": 2,
+          "rank": [
+            "candidate-1",
+            "candidate-2"
+          ],
+          "retrieval": 2
+        },
+        {
+          "diagnostic": 1,
+          "masked": 1,
+          "rank": [
+            "candidate-2",
+            "candidate-1"
+          ],
+          "retrieval": 1
+        }
+      ],
+      "problem": "B-type"
+    },
+    {
+      "accepted": "candidate-2",
+      "failure": "order",
+      "orders": [
+        {
+          "diagnostic": 2,
+          "masked": 2,
+          "rank": [
+            "candidate-1",
+            "candidate-2"
+          ],
+          "retrieval": 2
+        },
+        {
+          "diagnostic": 1,
+          "masked": 1,
+          "rank": [
+            "candidate-2",
+            "candidate-1"
+          ],
+          "retrieval": 1
+        }
+      ],
+      "problem": "B-order"
+    }
+  ],
+  "question": "Does the initial diagnostic still save calls after randomizing retrieval rank?"
+}

@@ -1,0 +1,60 @@
+{
+  "case": "03-proof-repair",
+  "connections": 12,
+  "horizon": 1,
+  "name": "Lean proof repair",
+  "parameters": {
+    "copy_probability": 0.8,
+    "fresh_cost": 0.052,
+    "fresh_missing": 0.21,
+    "fresh_no": 0.03,
+    "fresh_yes": 0.97,
+    "precision": 12.0,
+    "prior_yes": 0.56,
+    "repeat_cost": 0.014,
+    "repeat_missing": 0.13,
+    "repeat_no": 0.24,
+    "repeat_yes": 0.76
+  },
+  "reader_commit": "574a43ed25670d52e1e6c0a8418ab25cb2f47041",
+  "repository": "gnn-proof-repair",
+  "sha256": "363155fd8b75da0d64ddbb31548a8f1bdf75aecdbd533543371684c2fa907c72",
+  "shapes": {
+    "A": [
+      3,
+      2,
+      3
+    ],
+    "B": [
+      2,
+      2
+    ],
+    "C": [
+      3
+    ],
+    "D": [
+      2
+    ],
+    "E": [
+      3
+    ],
+    "G": [
+      3
+    ],
+    "K": [
+      3
+    ],
+    "o": [
+      3
+    ],
+    "q_pi": [
+      3
+    ],
+    "s": [
+      2
+    ],
+    "u": [
+      3
+    ]
+  }
+}

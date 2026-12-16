@@ -1,0 +1,24 @@
+{
+  "arms": [
+    "cache_directed",
+    "scoped_probe_stop"
+  ],
+  "design": "f0a6b1873396879397547c062a32557b066595ca351ac85214f86b06bba4d83b",
+  "inference": "mean, paired Monte Carlo SE, symmetric beta shapes 0.5 and 1",
+  "metric": "net audited repair units per task",
+  "n": 512,
+  "orientation": "max",
+  "phases": [
+    "mechanism",
+    "stress"
+  ],
+  "plan": "3f6420bdc8b92b6b883731a840249cceb39ec1c96d8a86acc4bed517d34068bc",
+  "preregistration": "65de7cf9b5af37b26c09ac802910f93048ebff0dbc8ac4d331bfe0f71d773573",
+  "primary_contrast": "paired signed gain within mechanism, stress and stress minus mechanism",
+  "recovery": "Incidence of a missed attainable repair across all tasks, counting unattainable tasks as zero.",
+  "runner": "ded1b2181f692710e9060d90255d7c506b370e58e3de58149828fdc8a75841a4",
+  "schema": "gnn-independent/v1",
+  "statistics": "d652250bafde0332a35accb65c713adb60a5433232c79d79274dac5a4405e2b8",
+  "study": "03.primary",
+  "validator": "ed1bf46667e7912a3f5029c4c1651b51b12a4e3c4a653022afbbeddfe84ac0c0"
+}

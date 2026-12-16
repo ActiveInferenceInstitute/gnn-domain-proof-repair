@@ -1,0 +1,427 @@
+{
+  "finding": "The largest diagnostic gain is 2 repairs over retrieval at ceilings 1, 2, and diagnostic scheduling saves 4 checks at the full ceiling.",
+  "inputs": {
+    "budgets": {
+      "call_timeout_ms": 15000,
+      "check_budget": 8,
+      "wall_ms": 120000
+    },
+    "pairs": {
+      "A-name": {
+        "diagnostic": {
+          "checks": 1,
+          "terminal": "accepted"
+        },
+        "failure": "name",
+        "retrieval": {
+          "checks": 3,
+          "terminal": "accepted"
+        }
+      },
+      "A-order": {
+        "diagnostic": {
+          "checks": 2,
+          "terminal": "accepted"
+        },
+        "failure": "order",
+        "retrieval": {
+          "checks": 2,
+          "terminal": "accepted"
+        }
+      },
+      "A-type": {
+        "diagnostic": {
+          "checks": 2,
+          "terminal": "accepted"
+        },
+        "failure": "type",
+        "retrieval": {
+          "checks": 2,
+          "terminal": "accepted"
+        }
+      },
+      "B-name": {
+        "diagnostic": {
+          "checks": 1,
+          "terminal": "accepted"
+        },
+        "failure": "name",
+        "retrieval": {
+          "checks": 3,
+          "terminal": "accepted"
+        }
+      },
+      "B-order": {
+        "diagnostic": {
+          "checks": 2,
+          "terminal": "accepted"
+        },
+        "failure": "order",
+        "retrieval": {
+          "checks": 2,
+          "terminal": "accepted"
+        }
+      },
+      "B-type": {
+        "diagnostic": {
+          "checks": 2,
+          "terminal": "accepted"
+        },
+        "failure": "type",
+        "retrieval": {
+          "checks": 2,
+          "terminal": "accepted"
+        }
+      }
+    }
+  },
+  "limitation": "This truncates constructed traces with fixed candidates, unchanged dispatch order, and unchanged wall limits.",
+  "outputs": {
+    "checks_saved_at_full_ceiling": 4,
+    "frontier": [
+      {
+        "both": 0,
+        "budget": 1,
+        "by_failure": {
+          "name": {
+            "both": 0,
+            "diagnostic_checks": 2,
+            "diagnostic_only": 2,
+            "neither": 0,
+            "pairs": 2,
+            "retrieval_checks": 2,
+            "retrieval_only": 0
+          },
+          "order": {
+            "both": 0,
+            "diagnostic_checks": 2,
+            "diagnostic_only": 0,
+            "neither": 2,
+            "pairs": 2,
+            "retrieval_checks": 2,
+            "retrieval_only": 0
+          },
+          "type": {
+            "both": 0,
+            "diagnostic_checks": 2,
+            "diagnostic_only": 0,
+            "neither": 2,
+            "pairs": 2,
+            "retrieval_checks": 2,
+            "retrieval_only": 0
+          }
+        },
+        "diagnostic_checks": 6,
+        "diagnostic_only": 2,
+        "neither": 4,
+        "pairs": 6,
+        "retrieval_checks": 6,
+        "retrieval_only": 0
+      },
+      {
+        "both": 4,
+        "budget": 2,
+        "by_failure": {
+          "name": {
+            "both": 0,
+            "diagnostic_checks": 2,
+            "diagnostic_only": 2,
+            "neither": 0,
+            "pairs": 2,
+            "retrieval_checks": 4,
+            "retrieval_only": 0
+          },
+          "order": {
+            "both": 2,
+            "diagnostic_checks": 4,
+            "diagnostic_only": 0,
+            "neither": 0,
+            "pairs": 2,
+            "retrieval_checks": 4,
+            "retrieval_only": 0
+          },
+          "type": {
+            "both": 2,
+            "diagnostic_checks": 4,
+            "diagnostic_only": 0,
+            "neither": 0,
+            "pairs": 2,
+            "retrieval_checks": 4,
+            "retrieval_only": 0
+          }
+        },
+        "diagnostic_checks": 10,
+        "diagnostic_only": 2,
+        "neither": 0,
+        "pairs": 6,
+        "retrieval_checks": 12,
+        "retrieval_only": 0
+      },
+      {
+        "both": 6,
+        "budget": 3,
+        "by_failure": {
+          "name": {
+            "both": 2,
+            "diagnostic_checks": 2,
+            "diagnostic_only": 0,
+            "neither": 0,
+            "pairs": 2,
+            "retrieval_checks": 6,
+            "retrieval_only": 0
+          },
+          "order": {
+            "both": 2,
+            "diagnostic_checks": 4,
+            "diagnostic_only": 0,
+            "neither": 0,
+            "pairs": 2,
+            "retrieval_checks": 4,
+            "retrieval_only": 0
+          },
+          "type": {
+            "both": 2,
+            "diagnostic_checks": 4,
+            "diagnostic_only": 0,
+            "neither": 0,
+            "pairs": 2,
+            "retrieval_checks": 4,
+            "retrieval_only": 0
+          }
+        },
+        "diagnostic_checks": 10,
+        "diagnostic_only": 0,
+        "neither": 0,
+        "pairs": 6,
+        "retrieval_checks": 14,
+        "retrieval_only": 0
+      },
+      {
+        "both": 6,
+        "budget": 4,
+        "by_failure": {
+          "name": {
+            "both": 2,
+            "diagnostic_checks": 2,
+            "diagnostic_only": 0,
+            "neither": 0,
+            "pairs": 2,
+            "retrieval_checks": 6,
+            "retrieval_only": 0
+          },
+          "order": {
+            "both": 2,
+            "diagnostic_checks": 4,
+            "diagnostic_only": 0,
+            "neither": 0,
+            "pairs": 2,
+            "retrieval_checks": 4,
+            "retrieval_only": 0
+          },
+          "type": {
+            "both": 2,
+            "diagnostic_checks": 4,
+            "diagnostic_only": 0,
+            "neither": 0,
+            "pairs": 2,
+            "retrieval_checks": 4,
+            "retrieval_only": 0
+          }
+        },
+        "diagnostic_checks": 10,
+        "diagnostic_only": 0,
+        "neither": 0,
+        "pairs": 6,
+        "retrieval_checks": 14,
+        "retrieval_only": 0
+      },
+      {
+        "both": 6,
+        "budget": 5,
+        "by_failure": {
+          "name": {
+            "both": 2,
+            "diagnostic_checks": 2,
+            "diagnostic_only": 0,
+            "neither": 0,
+            "pairs": 2,
+            "retrieval_checks": 6,
+            "retrieval_only": 0
+          },
+          "order": {
+            "both": 2,
+            "diagnostic_checks": 4,
+            "diagnostic_only": 0,
+            "neither": 0,
+            "pairs": 2,
+            "retrieval_checks": 4,
+            "retrieval_only": 0
+          },
+          "type": {
+            "both": 2,
+            "diagnostic_checks": 4,
+            "diagnostic_only": 0,
+            "neither": 0,
+            "pairs": 2,
+            "retrieval_checks": 4,
+            "retrieval_only": 0
+          }
+        },
+        "diagnostic_checks": 10,
+        "diagnostic_only": 0,
+        "neither": 0,
+        "pairs": 6,
+        "retrieval_checks": 14,
+        "retrieval_only": 0
+      },
+      {
+        "both": 6,
+        "budget": 6,
+        "by_failure": {
+          "name": {
+            "both": 2,
+            "diagnostic_checks": 2,
+            "diagnostic_only": 0,
+            "neither": 0,
+            "pairs": 2,
+            "retrieval_checks": 6,
+            "retrieval_only": 0
+          },
+          "order": {
+            "both": 2,
+            "diagnostic_checks": 4,
+            "diagnostic_only": 0,
+            "neither": 0,
+            "pairs": 2,
+            "retrieval_checks": 4,
+            "retrieval_only": 0
+          },
+          "type": {
+            "both": 2,
+            "diagnostic_checks": 4,
+            "diagnostic_only": 0,
+            "neither": 0,
+            "pairs": 2,
+            "retrieval_checks": 4,
+            "retrieval_only": 0
+          }
+        },
+        "diagnostic_checks": 10,
+        "diagnostic_only": 0,
+        "neither": 0,
+        "pairs": 6,
+        "retrieval_checks": 14,
+        "retrieval_only": 0
+      },
+      {
+        "both": 6,
+        "budget": 7,
+        "by_failure": {
+          "name": {
+            "both": 2,
+            "diagnostic_checks": 2,
+            "diagnostic_only": 0,
+            "neither": 0,
+            "pairs": 2,
+            "retrieval_checks": 6,
+            "retrieval_only": 0
+          },
+          "order": {
+            "both": 2,
+            "diagnostic_checks": 4,
+            "diagnostic_only": 0,
+            "neither": 0,
+            "pairs": 2,
+            "retrieval_checks": 4,
+            "retrieval_only": 0
+          },
+          "type": {
+            "both": 2,
+            "diagnostic_checks": 4,
+            "diagnostic_only": 0,
+            "neither": 0,
+            "pairs": 2,
+            "retrieval_checks": 4,
+            "retrieval_only": 0
+          }
+        },
+        "diagnostic_checks": 10,
+        "diagnostic_only": 0,
+        "neither": 0,
+        "pairs": 6,
+        "retrieval_checks": 14,
+        "retrieval_only": 0
+      },
+      {
+        "both": 6,
+        "budget": 8,
+        "by_failure": {
+          "name": {
+            "both": 2,
+            "diagnostic_checks": 2,
+            "diagnostic_only": 0,
+            "neither": 0,
+            "pairs": 2,
+            "retrieval_checks": 6,
+            "retrieval_only": 0
+          },
+          "order": {
+            "both": 2,
+            "diagnostic_checks": 4,
+            "diagnostic_only": 0,
+            "neither": 0,
+            "pairs": 2,
+            "retrieval_checks": 4,
+            "retrieval_only": 0
+          },
+          "type": {
+            "both": 2,
+            "diagnostic_checks": 4,
+            "diagnostic_only": 0,
+            "neither": 0,
+            "pairs": 2,
+            "retrieval_checks": 4,
+            "retrieval_only": 0
+          }
+        },
+        "diagnostic_checks": 10,
+        "diagnostic_only": 0,
+        "neither": 0,
+        "pairs": 6,
+        "retrieval_checks": 14,
+        "retrieval_only": 0
+      }
+    ],
+    "peak_budgets": [
+      1,
+      2
+    ],
+    "peak_extra_repairs": 2
+  },
+  "panel": {
+    "caption": "The diagnostic advantage disappears once both policies can check three candidates per fixture.",
+    "labels": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "title": "Matched advantage by checker ceiling",
+    "unit": "Extra accepted repairs",
+    "values": [
+      2,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "question": "How does the paired repair advantage depend on the checker call ceiling?"
+}

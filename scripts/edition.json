@@ -1,0 +1,14 @@
+{
+  "id": "03",
+  "series": "Formal methods",
+  "motif": "Two modules, six target lemmas and eight checks per problem",
+  "color": "#613AA0",
+  "light": "#DFB9FD",
+  "interpretation": [
+    "A check is a paid attempt. All policies receive the same initial diagnostic and the same ordered inventory.",
+    "An absent name rules out related candidates. A type error can leave another use of the same dependency viable.",
+    "Read each pair at the same call limit. A later success does not count toward an earlier budget.",
+    "This count follows the failing identifier across differently written candidates. Distinct expressions can test the same missing premise."
+  ],
+  "paper_title": "Stale diagnostics and dependency-aware maintenance of Lean proofs"
+}

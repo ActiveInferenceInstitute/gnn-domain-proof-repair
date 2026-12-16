@@ -1,0 +1,800 @@
+{
+  "bridge": "a63f6ab25d8f3ba8fb7922913ad9a39e02949ba09329ff8113381bb35c57a2e0",
+  "files": {
+    "models/acquisition.gnn.md": {
+      "graph": {
+        "annotations": {
+          "read": "Action",
+          "sensor": "LikelihoodMapping",
+          "signal": "Observation",
+          "state": "HiddenState",
+          "transition": "TransitionMatrix"
+        },
+        "axes": {
+          "belief": [
+            2
+          ],
+          "fee": [
+            2
+          ],
+          "read": [
+            2
+          ],
+          "risk": [
+            1
+          ],
+          "sensor": [
+            3,
+            2,
+            2
+          ],
+          "signal": [
+            3
+          ],
+          "state": [
+            2
+          ],
+          "transition": [
+            2,
+            2
+          ]
+        },
+        "edges": [
+          [
+            [
+              "state"
+            ],
+            "DIRECTED",
+            [
+              "sensor"
+            ]
+          ],
+          [
+            [
+              "read"
+            ],
+            "DIRECTED",
+            [
+              "sensor"
+            ]
+          ],
+          [
+            [
+              "sensor"
+            ],
+            "DIRECTED",
+            [
+              "signal"
+            ]
+          ],
+          [
+            [
+              "signal"
+            ],
+            "DIRECTED",
+            [
+              "belief"
+            ]
+          ],
+          [
+            [
+              "belief"
+            ],
+            "DIRECTED",
+            [
+              "transition"
+            ]
+          ],
+          [
+            [
+              "transition"
+            ],
+            "DIRECTED",
+            [
+              "state"
+            ]
+          ],
+          [
+            [
+              "fee"
+            ],
+            "DIRECTED",
+            [
+              "risk"
+            ]
+          ],
+          [
+            [
+              "belief"
+            ],
+            "DIRECTED",
+            [
+              "risk"
+            ]
+          ],
+          [
+            [
+              "risk"
+            ],
+            "DIRECTED",
+            [
+              "read"
+            ]
+          ]
+        ],
+        "horizon": 2,
+        "name": "03-proof-repair optional sensing",
+        "parameters": {
+          "early_cost": 0.014,
+          "late_cost": 0.052,
+          "outcomes": 3,
+          "prior_yes": 0.56
+        }
+      },
+      "identifiers": {
+        "read": "term-action",
+        "sensor": "term-likelihood",
+        "signal": "term-observation",
+        "state": "term-hidden-state",
+        "transition": "term-transition"
+      },
+      "local_roles": [
+        "belief",
+        "fee",
+        "risk"
+      ],
+      "original_labels": {},
+      "sha256": "0c53b9b6ab78d4a566683f09588fd1c4605841b1e7a00601b9e55cad2bb068b4"
+    },
+    "models/proof-repair.gnn.md": {
+      "graph": {
+        "annotations": {
+          "B": "TransitionMatrix",
+          "D": "Prior",
+          "a": "Action",
+          "o": "Observation",
+          "s": "HiddenState"
+        },
+        "axes": {
+          "B": [
+            3,
+            3
+          ],
+          "D": [
+            3
+          ],
+          "a": [
+            2
+          ],
+          "b": [
+            9
+          ],
+          "m": [
+            2
+          ],
+          "o": [
+            8
+          ],
+          "s": [
+            3
+          ]
+        },
+        "edges": [
+          [
+            [
+              "D"
+            ],
+            "DIRECTED",
+            [
+              "s"
+            ]
+          ],
+          [
+            [
+              "s"
+            ],
+            "DIRECTED",
+            [
+              "B"
+            ]
+          ],
+          [
+            [
+              "s"
+            ],
+            "DIRECTED",
+            [
+              "o"
+            ]
+          ],
+          [
+            [
+              "m"
+            ],
+            "DIRECTED",
+            [
+              "o"
+            ]
+          ],
+          [
+            [
+              "a"
+            ],
+            "DIRECTED",
+            [
+              "o"
+            ]
+          ],
+          [
+            [
+              "a"
+            ],
+            "DIRECTED",
+            [
+              "b"
+            ]
+          ],
+          [
+            [
+              "o"
+            ],
+            "DIRECTED",
+            [
+              "a"
+            ]
+          ],
+          [
+            [
+              "b"
+            ],
+            "DIRECTED",
+            [
+              "a"
+            ]
+          ]
+        ],
+        "horizon": 8,
+        "name": "Sequential proof repair",
+        "parameters": {
+          "D": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "b": 8
+        }
+      },
+      "identifiers": {
+        "B": "term-transition",
+        "D": "term-prior",
+        "a": "term-action",
+        "o": "term-observation",
+        "s": "term-hidden-state"
+      },
+      "local_roles": [
+        "b",
+        "m"
+      ],
+      "original_labels": {},
+      "sha256": "7952415f9fff2a3485fc42c92892edabc01acad781b6941da5c8868522547b81"
+    },
+    "models/reference.gnn.md": {
+      "graph": {
+        "annotations": {
+          "A": "LikelihoodMapping",
+          "B": "TransitionMatrix",
+          "C": "Preference",
+          "D": "Prior",
+          "G": "ExpectedFreeEnergy",
+          "o": "Observation",
+          "s": "HiddenState",
+          "u": "Action"
+        },
+        "axes": {
+          "A": [
+            3,
+            2,
+            3
+          ],
+          "B": [
+            2,
+            2
+          ],
+          "C": [
+            3
+          ],
+          "D": [
+            2
+          ],
+          "E": [
+            3
+          ],
+          "G": [
+            3
+          ],
+          "K": [
+            3
+          ],
+          "o": [
+            3
+          ],
+          "q_pi": [
+            3
+          ],
+          "s": [
+            2
+          ],
+          "u": [
+            3
+          ]
+        },
+        "edges": [
+          [
+            [
+              "s"
+            ],
+            "DIRECTED",
+            [
+              "A"
+            ]
+          ],
+          [
+            [
+              "u"
+            ],
+            "DIRECTED",
+            [
+              "A"
+            ]
+          ],
+          [
+            [
+              "A"
+            ],
+            "DIRECTED",
+            [
+              "o"
+            ]
+          ],
+          [
+            [
+              "D"
+            ],
+            "DIRECTED",
+            [
+              "s"
+            ]
+          ],
+          [
+            [
+              "s"
+            ],
+            "DIRECTED",
+            [
+              "B"
+            ]
+          ],
+          [
+            [
+              "C"
+            ],
+            "DIRECTED",
+            [
+              "G"
+            ]
+          ],
+          [
+            [
+              "K"
+            ],
+            "DIRECTED",
+            [
+              "G"
+            ]
+          ],
+          [
+            [
+              "A"
+            ],
+            "DIRECTED",
+            [
+              "G"
+            ]
+          ],
+          [
+            [
+              "D"
+            ],
+            "DIRECTED",
+            [
+              "G"
+            ]
+          ],
+          [
+            [
+              "G"
+            ],
+            "DIRECTED",
+            [
+              "q_pi"
+            ]
+          ],
+          [
+            [
+              "E"
+            ],
+            "DIRECTED",
+            [
+              "q_pi"
+            ]
+          ],
+          [
+            [
+              "q_pi"
+            ],
+            "DIRECTED",
+            [
+              "u"
+            ]
+          ]
+        ],
+        "horizon": 1,
+        "name": "Lean proof repair",
+        "parameters": {
+          "copy_probability": 0.8,
+          "fresh_cost": 0.052,
+          "fresh_missing": 0.21,
+          "fresh_no": 0.03,
+          "fresh_yes": 0.97,
+          "precision": 12.0,
+          "prior_yes": 0.56,
+          "repeat_cost": 0.014,
+          "repeat_missing": 0.13,
+          "repeat_no": 0.24,
+          "repeat_yes": 0.76
+        }
+      },
+      "identifiers": {
+        "A": "term-likelihood",
+        "B": "term-transition",
+        "C": "term-preference",
+        "D": "term-prior",
+        "G": "term-expected-free-energy",
+        "o": "term-observation",
+        "s": "term-hidden-state",
+        "u": "term-action"
+      },
+      "local_roles": [
+        "E",
+        "K",
+        "q_pi"
+      ],
+      "original_labels": {
+        "A": "LikelihoodMatrix",
+        "B": "TransitionMatrix",
+        "C": "LogPreferenceVector",
+        "D": "PriorOverHiddenStates",
+        "E": "Habit",
+        "G": "ExpectedFreeEnergy",
+        "K": "ActionCost",
+        "o": "Observation",
+        "q_pi": "PolicyPosterior",
+        "s": "HiddenState",
+        "u": "Action"
+      },
+      "sha256": "363155fd8b75da0d64ddbb31548a8f1bdf75aecdbd533543371684c2fa907c72"
+    },
+    "models/v2.gnn.md": {
+      "graph": {
+        "annotations": {
+          "action": "Action",
+          "diagnostic": "Observation",
+          "remaining": "Time",
+          "validity": "HiddenState"
+        },
+        "axes": {
+          "accepted": [
+            1
+          ],
+          "action": [
+            1
+          ],
+          "checks": [
+            1
+          ],
+          "diagnostic": [
+            1
+          ],
+          "origin": [
+            1
+          ],
+          "remaining": [
+            1
+          ],
+          "scope": [
+            1
+          ],
+          "validity": [
+            4
+          ]
+        },
+        "edges": [
+          [
+            [
+              "validity"
+            ],
+            "DIRECTED",
+            [
+              "diagnostic"
+            ]
+          ],
+          [
+            [
+              "scope"
+            ],
+            "DIRECTED",
+            [
+              "diagnostic"
+            ]
+          ],
+          [
+            [
+              "origin"
+            ],
+            "DIRECTED",
+            [
+              "diagnostic"
+            ]
+          ],
+          [
+            [
+              "action"
+            ],
+            "DIRECTED",
+            [
+              "diagnostic"
+            ]
+          ],
+          [
+            [
+              "action"
+            ],
+            "DIRECTED",
+            [
+              "remaining"
+            ]
+          ],
+          [
+            [
+              "action"
+            ],
+            "DIRECTED",
+            [
+              "checks"
+            ]
+          ],
+          [
+            [
+              "diagnostic"
+            ],
+            "DIRECTED",
+            [
+              "action"
+            ]
+          ],
+          [
+            [
+              "remaining"
+            ],
+            "DIRECTED",
+            [
+              "action"
+            ]
+          ],
+          [
+            [
+              "checks"
+            ],
+            "DIRECTED",
+            [
+              "action"
+            ]
+          ],
+          [
+            [
+              "validity"
+            ],
+            "DIRECTED",
+            [
+              "accepted"
+            ]
+          ],
+          [
+            [
+              "scope"
+            ],
+            "DIRECTED",
+            [
+              "accepted"
+            ]
+          ],
+          [
+            [
+              "action"
+            ],
+            "DIRECTED",
+            [
+              "accepted"
+            ]
+          ]
+        ],
+        "horizon": 5,
+        "name": "Bounded provenance-aware proof diagnosis",
+        "parameters": {
+          "check_budget": 2,
+          "check_cost": 2,
+          "heldout_interrupt_probability": 0.1,
+          "heldout_stale_probability": 0.8,
+          "probe_cost": 1,
+          "work_budget": 5
+        }
+      },
+      "identifiers": {
+        "action": "term-action",
+        "diagnostic": "term-observation",
+        "remaining": "term-time",
+        "validity": "term-hidden-state"
+      },
+      "local_roles": [
+        "accepted",
+        "checks",
+        "origin",
+        "scope"
+      ],
+      "original_labels": {},
+      "sha256": "7643bae5ea65d96019e1765830608af59d555c50b9c265a72706720d6202ff91"
+    }
+  },
+  "finite_law": {
+    "action_report_state": [
+      [
+        [
+          0.93224,
+          0.8417600000000001
+        ],
+        [
+          0.04175999999999999,
+          0.13223999999999997
+        ],
+        [
+          0.025999999999999995,
+          0.025999999999999995
+        ]
+      ],
+      [
+        [
+          0.7663,
+          0.0237
+        ],
+        [
+          0.023700000000000023,
+          0.7663
+        ],
+        [
+          0.21,
+          0.21
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ]
+    ],
+    "comparison": "strict improvement greater than 1e-14 nats",
+    "first": {
+      "information_nats": 0.0135896489148,
+      "posterior": [
+        [
+          0.5849815693980293,
+          0.4150184306019707
+        ],
+        [
+          0.2866894197952219,
+          0.7133105802047781
+        ],
+        [
+          0.56,
+          0.43999999999999995
+        ]
+      ],
+      "predictive": [
+        0.8924288,
+        0.08157119999999997,
+        0.025999999999999995
+      ]
+    },
+    "last": {
+      "information_nats": 0.4361033302023,
+      "posterior": [
+        [
+          0.9762760603882099,
+          0.023723939611790073
+        ],
+        [
+          0.0378719567177638,
+          0.9621280432822362
+        ],
+        [
+          0.56,
+          0.43999999999999995
+        ]
+      ],
+      "predictive": [
+        0.439556,
+        0.350444,
+        0.21
+      ]
+    },
+    "policy": [
+      0.009717380478837648,
+      0.9805172705843025,
+      0.009765348936859883
+    ],
+    "reachable_checks": 24,
+    "report_state_action": [
+      [
+        [
+          0.93224,
+          0.7663,
+          0.0
+        ],
+        [
+          0.8417600000000001,
+          0.0237,
+          0.0
+        ]
+      ],
+      [
+        [
+          0.04175999999999999,
+          0.023700000000000023,
+          0.0
+        ],
+        [
+          0.13223999999999997,
+          0.7663,
+          0.0
+        ]
+      ],
+      [
+        [
+          0.025999999999999995,
+          0.21,
+          1.0
+        ],
+        [
+          0.025999999999999995,
+          0.21,
+          1.0
+        ]
+      ]
+    ],
+    "scales": 6,
+    "zero_mass_policy": "no contribution"
+  },
+  "upstream": {
+    "Active_Inference_Ontology": "2e87cb3659eab765386222c33b5b7d880ca36583",
+    "Generalized_Notation_Notation": "4c249ce89d8375ee3f67afbdad30bfee704cec63",
+    "fep_formal": "a1088835807114d014fa5dc8752d8747805d4485"
+  }
+}

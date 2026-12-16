@@ -1,0 +1,18 @@
+{
+  "primary": {
+    "assumptions": "(spent probe check budget : ℕ) (h : spent + probe + check ≤ budget)",
+    "model": "f3e0a167e0dd5f6b0444738b45de5719b790735cb4d6bb5faa7637f5b7bf0eb4",
+    "scope": "Conditional arithmetic or set identity. The executable implementation and scientific premises require separate checks.",
+    "theorems": [
+      "ValidationProofRepair.reserve_check"
+    ]
+  },
+  "second": {
+    "assumptions": "(broken reachable checks : Set ℕ) (h : broken ⊆ reachable) (k : reachable ⊆ checks)",
+    "model": "1c064652cc95c87af7e0d8df2c8e95374438bc2769fcdf1da193568ba9522688",
+    "scope": "Conditional arithmetic or set identity. The executable implementation and scientific premises require separate checks.",
+    "theorems": [
+      "ValidationProofRepair.complete_manifest"
+    ]
+  }
+}

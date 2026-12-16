@@ -1,0 +1,12 @@
+{
+  "development": {},
+  "mechanism": {
+    "edge_rate": 0.95,
+    "omission_rate": 0.0
+  },
+  "stress": {
+    "edit_rate": 0.3,
+    "incompatible_rate": 0.78,
+    "omission_rate": 0.45
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "allowed_axioms": [],
+  "call_timeout_ms": 15000,
+  "check_budget": 8,
+  "lean_revision": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "module_sha256": {
+    "RepairA": "d0daf370b865c5e19d8b5756b0cbc1136b6a2b6a3ce50598e3c280c5fc24aac1",
+    "RepairB": "b284d2d5e9e0b3b9dbdcb5f51325a27fbc8137769898dba857dd220c216990ea"
+  },
+  "problems_sha256": "5ec79a1fdce6ab7c67d5cc03f8dbda9fec472c98232ddff35c3f3bba27540845",
+  "schema": "gnn-proof-repair/experiment-v1",
+  "wall_ms": 120000
+}

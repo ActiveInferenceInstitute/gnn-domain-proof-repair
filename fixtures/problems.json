@@ -1,0 +1,132 @@
+[
+  {
+    "broken": "RepairA.oldNamed h",
+    "candidates": [
+      {
+        "id": "candidate-1",
+        "signature": "p → p ∨ q",
+        "term": "RepairA.oldNamed (id h)"
+      },
+      {
+        "id": "candidate-2",
+        "signature": "p → p ∨ q",
+        "term": "RepairA.oldNamed (id (id h))"
+      },
+      {
+        "id": "candidate-3",
+        "signature": "p → p ∨ q",
+        "term": "RepairA.named h"
+      }
+    ],
+    "failure": "name",
+    "id": "A-name",
+    "module": "RepairA",
+    "original": "Or.inl h",
+    "target": "(p q : Prop) (h : p) : Or p q"
+  },
+  {
+    "broken": "RepairA.nonmatching h",
+    "candidates": [
+      {
+        "id": "candidate-1",
+        "signature": "p → p ∧ p",
+        "term": "RepairA.nonmatching (id h)"
+      },
+      {
+        "id": "candidate-2",
+        "signature": "p → p",
+        "term": "RepairA.forward h"
+      }
+    ],
+    "failure": "type",
+    "id": "A-type",
+    "module": "RepairA",
+    "original": "h",
+    "target": "(p : Prop) (h : p) : p"
+  },
+  {
+    "broken": "RepairA.pair hq hp",
+    "candidates": [
+      {
+        "id": "candidate-1",
+        "signature": "p → q → p ∧ q",
+        "term": "RepairA.pair (id hq) hp"
+      },
+      {
+        "id": "candidate-2",
+        "signature": "p → q → p ∧ q",
+        "term": "RepairA.pair hp hq"
+      }
+    ],
+    "failure": "order",
+    "id": "A-order",
+    "module": "RepairA",
+    "original": "And.intro hp hq",
+    "target": "(p q : Prop) (hp : p) (hq : q) : And p q"
+  },
+  {
+    "broken": "RepairB.oldNamed h",
+    "candidates": [
+      {
+        "id": "candidate-1",
+        "signature": "q → p ∨ q",
+        "term": "RepairB.oldNamed (id h)"
+      },
+      {
+        "id": "candidate-2",
+        "signature": "q → p ∨ q",
+        "term": "RepairB.oldNamed (id (id h))"
+      },
+      {
+        "id": "candidate-3",
+        "signature": "q → p ∨ q",
+        "term": "RepairB.named h"
+      }
+    ],
+    "failure": "name",
+    "id": "B-name",
+    "module": "RepairB",
+    "original": "Or.inr h",
+    "target": "(p q : Prop) (h : q) : Or p q"
+  },
+  {
+    "broken": "RepairB.nonmatching h",
+    "candidates": [
+      {
+        "id": "candidate-1",
+        "signature": "p ∧ q → q",
+        "term": "RepairB.nonmatching (id h)"
+      },
+      {
+        "id": "candidate-2",
+        "signature": "p ∧ q → p",
+        "term": "RepairB.forward h"
+      }
+    ],
+    "failure": "type",
+    "id": "B-type",
+    "module": "RepairB",
+    "original": "And.left h",
+    "target": "(p q : Prop) (h : And p q) : p"
+  },
+  {
+    "broken": "RepairB.apply h f",
+    "candidates": [
+      {
+        "id": "candidate-1",
+        "signature": "(p → q) → p → q",
+        "term": "RepairB.apply (id h) f"
+      },
+      {
+        "id": "candidate-2",
+        "signature": "(p → q) → p → q",
+        "term": "RepairB.apply f h"
+      }
+    ],
+    "failure": "order",
+    "id": "B-order",
+    "module": "RepairB",
+    "original": "f h",
+    "target": "(p q : Prop) (f : p → q) (h : p) : q"
+  }
+]

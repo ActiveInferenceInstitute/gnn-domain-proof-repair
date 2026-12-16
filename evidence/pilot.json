@@ -1,0 +1,249 @@
+{
+  "budgets": {
+    "call_timeout_ms": 15000,
+    "check_budget": 8,
+    "wall_ms": 120000
+  },
+  "calls_by_class": {
+    "name": {
+      "diagnostic": 2,
+      "retrieval": 6
+    },
+    "order": {
+      "diagnostic": 4,
+      "retrieval": 4
+    },
+    "type": {
+      "diagnostic": 4,
+      "retrieval": 4
+    }
+  },
+  "config_sha256": "7046a640b4c8b471f76b8cc4fcf70fb8635850597bc34d8c1e6cd21b13f01bf8",
+  "controls": {
+    "broken_rejected": 6,
+    "originals_accepted": 6,
+    "starting_diagnostics": {
+      "type_mismatch": 4,
+      "unknown_name": 2
+    }
+  },
+  "coverage_by_call_budget": {
+    "1": {
+      "diagnostic": 2,
+      "retrieval": 0
+    },
+    "2": {
+      "diagnostic": 6,
+      "retrieval": 4
+    },
+    "3": {
+      "diagnostic": 6,
+      "retrieval": 6
+    },
+    "8": {
+      "diagnostic": 6,
+      "retrieval": 6
+    }
+  },
+  "episodes": [
+    {
+      "checks": 1,
+      "failure": "name",
+      "module": "RepairA",
+      "policy": "diagnostic",
+      "problem": "A-name",
+      "terminal": "accepted"
+    },
+    {
+      "checks": 3,
+      "failure": "name",
+      "module": "RepairA",
+      "policy": "retrieval",
+      "problem": "A-name",
+      "terminal": "accepted"
+    },
+    {
+      "checks": 2,
+      "failure": "order",
+      "module": "RepairA",
+      "policy": "diagnostic",
+      "problem": "A-order",
+      "terminal": "accepted"
+    },
+    {
+      "checks": 2,
+      "failure": "order",
+      "module": "RepairA",
+      "policy": "retrieval",
+      "problem": "A-order",
+      "terminal": "accepted"
+    },
+    {
+      "checks": 2,
+      "failure": "type",
+      "module": "RepairA",
+      "policy": "diagnostic",
+      "problem": "A-type",
+      "terminal": "accepted"
+    },
+    {
+      "checks": 2,
+      "failure": "type",
+      "module": "RepairA",
+      "policy": "retrieval",
+      "problem": "A-type",
+      "terminal": "accepted"
+    },
+    {
+      "checks": 1,
+      "failure": "name",
+      "module": "RepairB",
+      "policy": "diagnostic",
+      "problem": "B-name",
+      "terminal": "accepted"
+    },
+    {
+      "checks": 3,
+      "failure": "name",
+      "module": "RepairB",
+      "policy": "retrieval",
+      "problem": "B-name",
+      "terminal": "accepted"
+    },
+    {
+      "checks": 2,
+      "failure": "order",
+      "module": "RepairB",
+      "policy": "diagnostic",
+      "problem": "B-order",
+      "terminal": "accepted"
+    },
+    {
+      "checks": 2,
+      "failure": "order",
+      "module": "RepairB",
+      "policy": "retrieval",
+      "problem": "B-order",
+      "terminal": "accepted"
+    },
+    {
+      "checks": 2,
+      "failure": "type",
+      "module": "RepairB",
+      "policy": "diagnostic",
+      "problem": "B-type",
+      "terminal": "accepted"
+    },
+    {
+      "checks": 2,
+      "failure": "type",
+      "module": "RepairB",
+      "policy": "retrieval",
+      "problem": "B-type",
+      "terminal": "accepted"
+    }
+  ],
+  "evaluator_public_sha256": "fc2afdfeb5ec49adab8be7c210b4b15eb8d66c16c3ba6e1c8ac3f73d396343e0",
+  "findings": "Both policies repaired all 6 constructed cases, and the diagnostic policy used 10 checks to the retrieval policy's 14.",
+  "lean_revision": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "limits": "The fixtures are small core Lean propositions with deliberately supplied candidates and no historical migrations.",
+  "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "model_sha256": "7952415f9fff2a3485fc42c92892edabc01acad781b6941da5c8868522547b81",
+  "panels": [
+    {
+      "caption": "The diagnostic policy completed the matched repair set with fewer candidate checks.",
+      "labels": [
+        "Retrieval",
+        "Diagnostic"
+      ],
+      "title": "Checks across matched problems",
+      "unit": "checks",
+      "values": [
+        14,
+        10
+      ]
+    },
+    {
+      "caption": "The reduction in checks is concentrated in name failures.",
+      "labels": [
+        "Name",
+        "Type",
+        "Order"
+      ],
+      "title": "Checks saved by failure class",
+      "unit": "checks",
+      "values": [
+        4,
+        0,
+        0
+      ]
+    },
+    {
+      "caption": "Both policies repaired every problem by the third check, and the diagnostic policy reached that total after two.",
+      "labels": [
+        "Retrieval 1",
+        "Diagnostic 1",
+        "Retrieval 2",
+        "Diagnostic 2",
+        "Retrieval 3",
+        "Diagnostic 3",
+        "Retrieval 8",
+        "Diagnostic 8"
+      ],
+      "title": "Repairs within each policy budget",
+      "unit": "repairs",
+      "values": [
+        0,
+        2,
+        4,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    {
+      "caption": "The retrieval policy repeated an already observed unknown-name diagnostic on the same dependency.",
+      "labels": [
+        "Retrieval",
+        "Diagnostic"
+      ],
+      "title": "Repeated absent-premise checks",
+      "unit": "checks",
+      "values": [
+        4,
+        0
+      ]
+    }
+  ],
+  "policy": {
+    "diagnostic": {
+      "accepted": 6,
+      "checks": 10,
+      "checks_to_accept": 10,
+      "episodes": 6,
+      "outcomes": {
+        "accepted": 6
+      }
+    },
+    "retrieval": {
+      "accepted": 6,
+      "checks": 14,
+      "checks_to_accept": 14,
+      "episodes": 6,
+      "outcomes": {
+        "accepted": 6
+      }
+    }
+  },
+  "question": "Can a compiler diagnostic save checks when candidate Lean repairs share a missing premise?",
+  "repeated_absent_dependency": {
+    "diagnostic": 0,
+    "retrieval": 4
+  },
+  "schema": "gnn-proof-repair/pilot-v1",
+  "seed": 17,
+  "short": "Bounded Lean proof repair",
+  "title": "Dependency-aware checking for bounded Lean proof repair"
+}

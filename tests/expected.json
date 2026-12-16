@@ -1,0 +1,12 @@
+{
+  "case": "03-proof-repair",
+  "metrics": {
+    "fresh_net": 0.384103330202,
+    "repeat_net": -0.000410351085,
+    "stop_net": -0.0
+  },
+  "repository": "gnn-proof-repair",
+  "schema": "gnn-research/reference-v1",
+  "source_sha256": "363155fd8b75da0d64ddbb31548a8f1bdf75aecdbd533543371684c2fa907c72",
+  "stage": "synthetic"
+}
