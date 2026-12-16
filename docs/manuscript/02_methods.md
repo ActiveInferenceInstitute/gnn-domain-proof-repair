@@ -9,12 +9,13 @@ The development worlds draw from module A and retain one known valid term per me
 Every scheduler has five work units and at most two proof checks. A check costs two units. The full scope-aware scheduler can spend one unit to probe a qualified head shared by at least two remaining candidates. The probe cannot accept a repair. We compare rank-only, unfiltered diagnostic demotion, scope filtering alone, and scope filtering with probes and abstention on known-absent menus. For candidate $c$, the replay gate requires
 
 $$
-\mathrm{Accept}(c)
-= \mathrm{CompletedCheck}(c)
+\begin{aligned}
+\mathrm{Accept}(c) &= \mathrm{CompletedCheck}(c)
 \ \wedge\ \mathrm{ScopeMatch}(c)
-\ \wedge\ \mathrm{TermMatch}(c)
-\ \wedge\ \mathrm{KernelSuccess}(c)
+\ \wedge\ \mathrm{TermMatch}(c) \\
+&\quad \wedge\ \mathrm{KernelSuccess}(c)
 \ \wedge\ \mathrm{EmptyAxiomAudit}(c).
+\end{aligned}
 $$ {#eq:proof-v2-accept}
 
 In [@eq:proof-v2-accept], the receipt identifies the candidate and the exact term. A probe result does not serve as a receipt. Primary scores are audited repairs within both caps. The secondary measure is work to acceptance, with six assigned to an unresolved world. We compare paired differences across development seeds 1000–1063 and held-out seeds 50000–50127.
