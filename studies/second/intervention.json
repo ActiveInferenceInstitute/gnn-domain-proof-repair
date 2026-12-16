@@ -1,0 +1,4 @@
+{
+  "factor": "omission_rate",
+  "question": "How much invalid cache reuse can be attributed to missing dependency links?"
+}
