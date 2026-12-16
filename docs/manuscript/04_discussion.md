@@ -188,3 +188,97 @@ Restoring the missing edges reduced the relative advantage of transitive checkin
 ## Limits of the comparison
 
 The two studies use different labels. The three settings within a study reuse labels, and the paired errors preserve this dependence. The restoration changes one parameter at the stressed values of all others. Its effect can differ at another point in the model. The Lean results establish conditional statements. The matching executable checks test their boundaries on constructed examples. Neither step establishes that the assumed data-generating process holds in the field.
+
+
+# Exploratory sensitivity of the comparisons
+
+We chose the following diagnostics after examining the registered outcomes. All calculations reuse the public labels. The comparisons describe what happens inside the simulators and supply no independent replication.
+
+## Changing two assumptions together
+
+Write $g_i(a,b)$ for the oriented gain on label $i$. The registered parameter moves from the stressed value $a_0$ to the restored value $a_1$. We repeat that comparison after changing a second parameter from $b_0$ to $b_1$. For each label we calculate
+
+$$
+I_i = [g_i(a_1,b_1)-g_i(a_0,b_1)]-[g_i(a_1,b_0)-g_i(a_0,b_0)].
+$$ {#eq:twofactors}
+
+The interaction in [@eq:twofactors] has the units of gain. We average it over 512 labels and calculate the standard error from the paired interactions. A small interaction can coexist with different gains throughout the grid. In a sequential simulation the same random stream can yield a different event sequence after the first parameter change.
+
+## Audited repair yield
+
+Do additional repair attempts still help when cached diagnostics remain current more often?
+
+The proposal `scoped_probe_stop` competes with `cache_directed`. Gain is measured in net audited repair units per task. The two gain columns vary `stale_rate`.
+
+| Budget | Original 0.9, gain (SE) | Alternate 0.25, gain (SE) |
+| --- | --- | --- |
+| 4 | 0.3668 (0.011434) | 0.29258 (0.010721) |
+| 5 | 0.3668 (0.011434) | 0.29258 (0.010721) |
+| 6 | 0.3 (0.0049434) | 0.27773 (0.0094087) |
+
+The original endpoint change was -0.066797 (0.0095191). The alternative change was -0.014844 (0.0046525). Their paired interaction was **0.051953 (0.0084845)** in the same units.
+
+At the original setting of the second parameter, moving between endpoints changed the released observations for 0 labels, the pair of policy outputs for 45 and the pair of scores for 45. The gain changed for 45 labels. The winning policy switched strictly for 0. A policy output can include a probability even when the terminal action stays the same.
+
+The extra budget unit from four to five changes no mean advantage. Six units narrow the advantage of stopping after a scoped probe, especially with stale diagnostics. A budget sweep that skips five misses this plateau. Keep probe and check charges separate when assessing real proof workloads.
+
+## Recheck cost saved
+
+Does a denser dependency graph amplify sensitivity to missing links?
+
+The proposal `transitive_invalidation` competes with `direct_invalidation`. Gain is measured in recheck charge plus invalidity penalty per proof. The two gain columns vary `edge_rate`.
+
+| Omission rate | Original 0.62, gain (SE) | Alternate 0.95, gain (SE) |
+| --- | --- | --- |
+| 0.45 | 0.16299 (0.010754) | 0.28696 (0.013876) |
+| 0.3375 | 0.16175 (0.010161) | 0.28201 (0.013144) |
+| 0.225 | 0.15508 (0.0096384) | 0.25971 (0.012156) |
+| 0.1125 | 0.15248 (0.009331) | 0.25218 (0.0113) |
+| 0.0 | 0.14633 (0.008796) | 0.2269 (0.010588) |
+
+The original endpoint change was -0.016667 (0.0090288). The alternative change was -0.060061 (0.012979). Their paired interaction was **-0.043394 (0.0085796)** in the same units.
+
+At the original setting of the second parameter, moving between endpoints changed the released observations for 489 labels, the pair of policy outputs for 477 and the pair of scores for 477. The gain changed for 365 labels. The winning policy switched strictly for 15. A policy output can include a probability even when the terminal action stays the same.
+
+Restoring missing links makes the policies disagree more frequently, while the value of transitive invalidation falls. The decline is larger with denser imports. Counting extra rechecks alone would fail to capture the balance between avoided invalidity and additional cost.
+
+The two cover panels show these gains in their respective units. Bars represent one paired standard error within a cell. A line joins evaluated settings to guide the eye. It does not specify an interpolation law.
+
+## What is recovery worth?
+
+Let $g$ denote mean gain and $r$ the proposed policy’s mean recovery loss minus the baseline’s. A nonnegative weight $t$ converts recovery units into score units. For this hypothetical tradeoff,
+
+$$
+U(t)=g-tr,\qquad
+(\forall t\geq 0,\ U(t)>0)\ \Longleftrightarrow\ (g>0\ \land\ r\leq 0).
+$$ {#eq:recoverysign}
+
+The equivalence in [@eq:recoverysign] follows by testing zero and allowing arbitrarily large weights. Recovery may already contribute to the primary score. The weight measures an additional preference and needs a separate justification before practical use.
+
+## How concentrated is a strict lead?
+
+Orient individual contributions $x_i$ toward the leading arm. For any threshold $z\geq 0$, removing a set $D$ of at most $k$ labels discards a total bounded by
+
+$$
+\sum_{i\in D} x_i\ \leq\ kz+\sum_i\max(0,x_i-z).
+$$ {#eq:omitpairs}
+
+Each term is at most its capped part plus the positive excess. Sorting contributions from largest to smallest attains the worst removal. We report the smallest prefix that can erase the lead while retaining at least one label. A zero denotes an initial tie. If every pair favors one policy, no such prefix exists. The bound in [@eq:omitpairs] holds regardless of the probability that a particular pair goes missing.
+
+| Setting | Study I omissions | Study II omissions |
+|:---|---:|---:|
+| Mechanism | 416 | 188 |
+| Stress | 490 | 245 |
+| Restored | 490 | 248 |
+
+Under stress, the proposed scheduler retains its score advantage after any 489 omissions from 512 paired tasks. The corresponding guarantee for the cache policy covers 244 omissions. The first result concerns the modeled charge for work. It gives no assurance that a particular proof will pass a kernel check.
+
+The accompanying Lean development proves the conditional inequalities and checks recorded comparisons. The proofs do not establish field validity or the appropriateness of any recovery weight.
+
+## Separating useful diagnostics from cheap abstention
+
+The scoped repair policy can gain by removing an unsuitable candidate or by declining a costly attempt. Those mechanisms have different implications for a maintainer who must eventually discharge every obligation. A fair comparison would match the number of attempts across policies, report the fraction of outstanding goals, and charge deferred work when a later build returns to it. If the gain disappears at equal completion rates, the experiment supports a scheduling advantage and leaves the quality of the diagnostic unresolved.
+
+LeanDojo supplies fine-grained premise annotations and programmatic access to proof states [@yang2023leandojo]. A recorded premise provides a starting point for a dependency study. The effect of a library edit can also travel through notation, elaboration or instance resolution. A graph built only from named premises can miss such changes.
+
+For a prospective test, order library revisions by ancestry and reserve later revisions in entire modules. Pin the toolchain and import environment. Apply the same edits to a clean checkout and to a checkout with cached results, then run an exhaustive clean build as the reference. Log the first failing declaration, the dependencies selected for rebuilding, unnecessary checks and failures missed by the cache. Include harmless edits and changes to an indirectly imported instance. A single accepted stale proof that fails the clean check defeats any claim of sound reuse for that edit class, even if the average cost falls. Repeat with complete recorded edges to separate an incomplete graph from an inadequate propagation rule.

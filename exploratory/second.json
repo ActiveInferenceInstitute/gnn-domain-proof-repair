@@ -1,0 +1,406 @@
+{
+  "arms": [
+    "direct_invalidation",
+    "transitive_invalidation"
+  ],
+  "cells": [
+    {
+      "arms_differ": 281,
+      "between_contexts": null,
+      "context": 0.62,
+      "decisive": 281,
+      "gain": [
+        0.16299479166666667,
+        0.010753880849463614
+      ],
+      "rows_sha256": "a434f4d9754c0a42143541777f2709d9ff24700cdc7fe152a98f99cddce68e6e",
+      "value": 0.45,
+      "within_context": {
+        "changed": {
+          "gain": 0,
+          "observation": 0,
+          "output": 0,
+          "output_without_score": 0,
+          "score": 0,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 0,
+          "world": 0
+        },
+        "delta": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "arms_differ": 304,
+      "between_contexts": null,
+      "context": 0.62,
+      "decisive": 304,
+      "gain": [
+        0.16175347222222222,
+        0.010161229191397569
+      ],
+      "rows_sha256": "f15f291e5f270ac3391056ad46bf1737a94074a9efe2d2aa4c4873976295ab3d",
+      "value": 0.3375,
+      "within_context": {
+        "changed": {
+          "gain": 145,
+          "observation": 247,
+          "output": 227,
+          "output_without_score": 0,
+          "score": 227,
+          "score_without_gain": 82,
+          "score_without_output": 0,
+          "strict_rank_flip": 4,
+          "world": 247
+        },
+        "delta": [
+          -0.0012413194444444514,
+          0.0052807314018339085
+        ]
+      }
+    },
+    {
+      "arms_differ": 310,
+      "between_contexts": null,
+      "context": 0.62,
+      "decisive": 310,
+      "gain": [
+        0.15507812499999998,
+        0.00963839193101497
+      ],
+      "rows_sha256": "1f357792f6479b24b2c23f21e03b2f60fc9f23547354d580e4029b7b6f952155",
+      "value": 0.225,
+      "within_context": {
+        "changed": {
+          "gain": 234,
+          "observation": 382,
+          "output": 361,
+          "output_without_score": 0,
+          "score": 361,
+          "score_without_gain": 127,
+          "score_without_output": 0,
+          "strict_rank_flip": 8,
+          "world": 382
+        },
+        "delta": [
+          -0.007916666666666676,
+          0.006725037439791439
+        ]
+      }
+    },
+    {
+      "arms_differ": 326,
+      "between_contexts": null,
+      "context": 0.62,
+      "decisive": 326,
+      "gain": [
+        0.15248263888888888,
+        0.009331011929072628
+      ],
+      "rows_sha256": "4a7dd09bedad8401ec2c3a02b5f4c9314e001ae9c01f5f534370d7544c5ab038",
+      "value": 0.1125,
+      "within_context": {
+        "changed": {
+          "gain": 309,
+          "observation": 451,
+          "output": 436,
+          "output_without_score": 0,
+          "score": 436,
+          "score_without_gain": 127,
+          "score_without_output": 0,
+          "strict_rank_flip": 12,
+          "world": 451
+        },
+        "delta": [
+          -0.010512152777777783,
+          0.008336470658488651
+        ]
+      }
+    },
+    {
+      "arms_differ": 348,
+      "between_contexts": null,
+      "context": 0.62,
+      "decisive": 348,
+      "gain": [
+        0.146328125,
+        0.0087960179436585
+      ],
+      "rows_sha256": "c2024053a4948b7dbe5cfa3b31473fb190ae628d73b79f6c88a701e3e75a7eec",
+      "value": 0.0,
+      "within_context": {
+        "changed": {
+          "gain": 365,
+          "observation": 489,
+          "output": 477,
+          "output_without_score": 0,
+          "score": 477,
+          "score_without_gain": 112,
+          "score_without_output": 0,
+          "strict_rank_flip": 15,
+          "world": 489
+        },
+        "delta": [
+          -0.016666666666666677,
+          0.009028791737261063
+        ]
+      }
+    },
+    {
+      "arms_differ": 356,
+      "between_contexts": {
+        "changed": {
+          "gain": 324,
+          "observation": 512,
+          "output": 361,
+          "output_without_score": 0,
+          "score": 439,
+          "score_without_gain": 115,
+          "score_without_output": 78,
+          "strict_rank_flip": 13,
+          "world": 512
+        },
+        "delta": [
+          0.12396701388888888,
+          0.009417350033175174
+        ]
+      },
+      "context": 0.95,
+      "decisive": 356,
+      "gain": [
+        0.28696180555555556,
+        0.013875503830165494
+      ],
+      "rows_sha256": "7b4b371f6fd88e75c919fcf88e5efec4a9018c61189d2ee73079679aa39a2cd4",
+      "value": 0.45,
+      "within_context": {
+        "changed": {
+          "gain": 0,
+          "observation": 0,
+          "output": 0,
+          "output_without_score": 0,
+          "score": 0,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 0,
+          "world": 0
+        },
+        "delta": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "arms_differ": 379,
+      "between_contexts": {
+        "changed": {
+          "gain": 340,
+          "observation": 512,
+          "output": 394,
+          "output_without_score": 0,
+          "score": 445,
+          "score_without_gain": 105,
+          "score_without_output": 51,
+          "strict_rank_flip": 12,
+          "world": 512
+        },
+        "delta": [
+          0.12026041666666666,
+          0.009227259601395133
+        ]
+      },
+      "context": 0.95,
+      "decisive": 379,
+      "gain": [
+        0.2820138888888889,
+        0.013143957536950373
+      ],
+      "rows_sha256": "d28ac6447bd2f5b299d6a352a77238751eb122290a231defe73d4a72cbf4a649",
+      "value": 0.3375,
+      "within_context": {
+        "changed": {
+          "gain": 175,
+          "observation": 247,
+          "output": 215,
+          "output_without_score": 0,
+          "score": 215,
+          "score_without_gain": 40,
+          "score_without_output": 0,
+          "strict_rank_flip": 6,
+          "world": 247
+        },
+        "delta": [
+          -0.004947916666666672,
+          0.008081603398622685
+        ]
+      }
+    },
+    {
+      "arms_differ": 388,
+      "between_contexts": {
+        "changed": {
+          "gain": 349,
+          "observation": 512,
+          "output": 413,
+          "output_without_score": 0,
+          "score": 447,
+          "score_without_gain": 98,
+          "score_without_output": 34,
+          "strict_rank_flip": 15,
+          "world": 512
+        },
+        "delta": [
+          0.10463541666666668,
+          0.008597313112503566
+        ]
+      },
+      "context": 0.95,
+      "decisive": 388,
+      "gain": [
+        0.25971354166666666,
+        0.012155666255207158
+      ],
+      "rows_sha256": "e5ab43c03dd5f5854e630ea6813df65d27985916072aee7ab09e789723ba2079",
+      "value": 0.225,
+      "within_context": {
+        "changed": {
+          "gain": 286,
+          "observation": 382,
+          "output": 349,
+          "output_without_score": 0,
+          "score": 349,
+          "score_without_gain": 63,
+          "score_without_output": 0,
+          "strict_rank_flip": 11,
+          "world": 382
+        },
+        "delta": [
+          -0.027248263888888888,
+          0.00964688385224561
+        ]
+      }
+    },
+    {
+      "arms_differ": 411,
+      "between_contexts": {
+        "changed": {
+          "gain": 361,
+          "observation": 512,
+          "output": 432,
+          "output_without_score": 0,
+          "score": 447,
+          "score_without_gain": 86,
+          "score_without_output": 15,
+          "strict_rank_flip": 20,
+          "world": 512
+        },
+        "delta": [
+          0.09969618055555556,
+          0.008370557253008374
+        ]
+      },
+      "context": 0.95,
+      "decisive": 411,
+      "gain": [
+        0.2521788194444444,
+        0.011299976876989823
+      ],
+      "rows_sha256": "fbac7272eaf7a32546a328f6e544bf33da4287164bdc3c442e0dfa0b07be599d",
+      "value": 0.1125,
+      "within_context": {
+        "changed": {
+          "gain": 369,
+          "observation": 451,
+          "output": 429,
+          "output_without_score": 0,
+          "score": 429,
+          "score_without_gain": 60,
+          "score_without_output": 0,
+          "strict_rank_flip": 18,
+          "world": 451
+        },
+        "delta": [
+          -0.03478298611111111,
+          0.011844719165567117
+        ]
+      }
+    },
+    {
+      "arms_differ": 420,
+      "between_contexts": {
+        "changed": {
+          "gain": 371,
+          "observation": 512,
+          "output": 448,
+          "output_without_score": 0,
+          "score": 449,
+          "score_without_gain": 78,
+          "score_without_output": 1,
+          "strict_rank_flip": 25,
+          "world": 512
+        },
+        "delta": [
+          0.08057291666666667,
+          0.007821257978825097
+        ]
+      },
+      "context": 0.95,
+      "decisive": 420,
+      "gain": [
+        0.22690104166666666,
+        0.010587834368288182
+      ],
+      "rows_sha256": "3e17e13fc84332b4011285a302e86177c1abd34caabab260875498e1736ea09b",
+      "value": 0.0,
+      "within_context": {
+        "changed": {
+          "gain": 421,
+          "observation": 489,
+          "output": 472,
+          "output_without_score": 0,
+          "score": 472,
+          "score_without_gain": 51,
+          "score_without_output": 0,
+          "strict_rank_flip": 20,
+          "world": 489
+        },
+        "delta": [
+          -0.06006076388888889,
+          0.0129794729720717
+        ]
+      }
+    }
+  ],
+  "contexts": [
+    0.62,
+    0.95
+  ],
+  "direction": "min",
+  "exploratory": true,
+  "factor": "omission_rate",
+  "interaction": [
+    -0.04339409722222221,
+    0.008579614364541095
+  ],
+  "labels": "3fc5d2fc1d5d528a7d28ee49baec3ce5f762e1692c82eaebc4b2d9eaa39b86de",
+  "levels": [
+    0.45,
+    0.3375,
+    0.225,
+    0.1125,
+    0.0
+  ],
+  "n": 512,
+  "nuisance": "edge_rate",
+  "protocol": "53562cfabfb8beb67ef03da8dd9e4546fcdbc4fe70413a085697e1ced656f4a6",
+  "question": "Does a denser dependency graph amplify sensitivity to missing links?",
+  "registration": "4b3cf909b9df332388bc24f528bad6dd2f1bd495",
+  "schema": "gnn-exploratory-sensitivity/v1",
+  "smoke": false,
+  "study": "03.second",
+  "unit": "recheck charge plus invalidity penalty per proof"
+}

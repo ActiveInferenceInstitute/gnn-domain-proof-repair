@@ -2,7 +2,7 @@ paper:
   title: Stale diagnostics and dependency-aware maintenance of Lean proofs
   cover:
     image: docs/manuscript/figures/cover.png
-    alt: Two modules, six target lemmas and eight checks per problem
+    alt: Paired mean gains with standard errors for Audited repair yield and Recheck cost saved under two alternative settings.
   frontmatter:
   - 00a_plate.md
   - 00b_plate.md
@@ -14,8 +14,8 @@ authors:
   email: daniel@activeinference.institute
   orcid: 0000-0001-6232-9096
 publication:
-  release_status: unreleased
-  doi_status: 10.5281/zenodo.25247851 (reserved)
+  release_status: published
+  doi: 10.5281/zenodo.25247851
 metadata:
   language: en
 manuscript_dir: docs/manuscript
