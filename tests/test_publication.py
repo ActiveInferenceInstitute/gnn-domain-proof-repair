@@ -88,7 +88,7 @@ class PublicationTests(previous.PublicationTests):
         labels = {row["label"] for row in registry["figures"]}
         self.assertEqual(len(labels), 10)
         for label in labels:
-            self.assertRegex(text, r"\[@" + re.escape(label) + r"\]")
+            self.assertRegex(text, r"\[-?@" + re.escape(label) + r"\]")
             self.assertIn(f"{{#{label}", text)
         formal = re.findall(r"#((?:def|prop|thm|lem|ex|cor|rem|claim|ax):[\w-]+)", text)
         self.assertGreaterEqual(len(formal), 8)

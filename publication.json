@@ -6,7 +6,7 @@
     "exploratory/test_sensitivity.py": "3bdbfcad968819391d7af17ad84b6ae1a2a440446fa65263ec2ab86f2d77cbad",
     "scripts/illustrate.py": "f284093d6a7cb21c5fc69b59ec2b7699d6e053d005d2fb6da1d567a9427b1255",
     "scripts/offline.py": "98e750cc1932836aa67fac7b469a9b739e640a450cba0429ba6f945fb7217cf9",
-    "tests/test_publication.py": "35799ca0f602c5dea5b2bbf6a23b6a152a4d6b5cceb500b3b34d635e9140ea04"
+    "tests/test_publication.py": "6d967fd0a1f1a5837ee24d8929bb7b2c0d9ccc6332d4f7297442b4e62ee3b4f8"
   },
   "doi": "10.5281/zenodo.25247851",
   "heading": "Checking the right proof at the right time",

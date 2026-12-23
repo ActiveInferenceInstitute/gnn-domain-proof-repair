@@ -68,7 +68,7 @@ class ManuscriptTests(previous.ManuscriptTests):
             self.assertGreater((PAPER / "figures" / filename).stat().st_size, 3000)
             for field in (row["caption"], row["metadata"]["alt_text"]):
                 self.assertIn(field, body)
-            self.assertRegex(body, r"\[@" + re.escape(label) + r"\]")
+            self.assertRegex(body, r"\[-?@" + re.escape(label) + r"\]")
         for row in rows:
             for field in (row["label"], row["caption"], row["metadata"]["alt_text"]):
                 self.assertTrue(field.strip())
