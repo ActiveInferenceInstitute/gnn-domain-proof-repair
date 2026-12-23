@@ -174,8 +174,32 @@ def create() -> None:
             numbers[key] = f"{kind} {counts[kind]}"
             if f'id="{key}"' not in body or numbers[key] not in " ".join(body.split()) or numbers[key] not in " ".join(printed.split()):
                 raise ValueError(("Unresolved formal block",key,numbers[key]))
-    if not numbers or "[?]" in printed or re.search(r"@(?:eq|def|prop|thm|lem|ex|fig):",printed):
+    if not numbers or "[?]" in printed or re.search(r"@(?:eq|def|prop|thm|lem|ex|fig|tbl):",printed):
         raise ValueError("Unresolved reference or absent formalisms")
+
+    source_text = "\n".join(
+        path.read_text(encoding="utf-8") for path in sorted(PAPER.glob("0*.md"))
+    )
+    for key in sorted(
+        set(
+            re.findall(
+                r"#((?:def|prop|thm|lem|ex|claim|ax|cor|rem):[\w-]+)",
+                source_text,
+            )
+        )
+    ):
+        if not re.search(r"@" + re.escape(key) + r"(?![\w:-])", source_text):
+            raise ValueError(("Unreferenced formal block", key))
+    for key in sorted(set(labels)):
+        eq_key = key if key.startswith("eq:") else "eq:" + key
+        if not re.search(r"@" + re.escape(eq_key) + r"(?![\w:-])", source_text):
+            raise ValueError(("Unreferenced equation", eq_key))
+    for key in sorted(set(re.findall(r"#(tbl:[\w-]+)", source_text))):
+        if not re.search(r"@" + re.escape(key) + r"(?![\w:-])", source_text):
+            raise ValueError(("Unreferenced table", key))
+    for key in sorted(set(re.findall(r"#(fig:[\w-]+)", source_text))):
+        if not re.search(r"@" + re.escape(key) + r"(?![\w:-])", source_text):
+            raise ValueError(("Unreferenced figure", key))
     from PIL import Image
     for path in (PAPER / "figures").glob("*.png"):
         with Image.open(path) as img:
@@ -186,7 +210,7 @@ def create() -> None:
     missing = a.links - a.labels - {""}
     if (
         missing
-        or a.figures != (9 if (ROOT / "domain.json").is_file() else 8)
+        or a.figures != (11 if (ROOT / "domain.json").is_file() else 8)
         or re.search(r'@import|url\(\s*["\x27]?https?://', body)
     ):
         raise ValueError((missing, a.figures))

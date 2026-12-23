@@ -3,73 +3,91 @@
   "figures": [
     {
       "filename": "panel-1.png",
-      "caption": "The diagnostic policy completed the matched repair set with fewer candidate checks.",
+      "caption": "Diagnostic scheduling reduced total candidate checks from 14 to 10 across 6 matched Lean targets (6/6 repaired; 8-check cap).",
       "label": "fig:panel1",
       "metadata": {
-        "alt_text": "checks. Retrieval 14, Diagnostic 10."
+        "alt_text": "Checks plate. Left: paired slope chart per target with retrieval triangles and diagnostic squares; two absent-name targets each fall from 3 to 1 checks while the other four stay matched. Right: totals of 14 retrieval versus 10 diagnostic checks, a saving of 4 checks (28.6% fewer), with 6/6 targets repaired. Deterministic fixture replay, no sampling uncertainty."
       },
       "generated_by": "scripts/illustrate.py"
     },
     {
       "filename": "panel-2.png",
-      "caption": "The reduction in checks is concentrated in name failures.",
+      "caption": "Checks saved by failure class across 6 matched Lean targets: Name +4, Type +0, Order +0.",
       "label": "fig:panel2",
       "metadata": {
-        "alt_text": "checks. Name 4, Type 0, Order 0."
+        "alt_text": "Paired class-level check totals showing retrieval triangles and diagnostic squares. The absent-name class falls from 6 retrieval checks to 2 diagnostic checks (4 saved), while type-mismatch and reversed-order classes are unchanged at 4 checks each (0 saved). Right panel: checks saved per class. Deterministic fixture replay, no sampling uncertainty."
       },
       "generated_by": "scripts/illustrate.py"
     },
     {
       "filename": "panel-3.png",
-      "caption": "Both policies repaired every problem by the third check, and the diagnostic policy reached that total after two.",
+      "caption": "Both policies repair all 6/6 targets by the third check, with diagnostic scheduling reaching 6/6 after two checks.",
       "label": "fig:panel3",
       "metadata": {
-        "alt_text": "repairs. Retrieval 1 0, Diagnostic 1 2, Retrieval 2 4, Diagnostic 2 6, Retrieval 3 6, Diagnostic 3 6, Retrieval 8 6, Diagnostic 8 6."
+        "alt_text": "Step plot of cumulative repaired targets against call budget from one to eight checks. Diagnostic scheduling (purple squares) reaches 2 repairs at budget 1 and all 6 at budget 2; retrieval (amber triangles) reaches 0 at budget 1, 4 at budget 2, and all 6 at budget 3. Both remain at 6/6 through budget 8. Deterministic fixture replay."
       },
       "generated_by": "scripts/illustrate.py"
     },
     {
       "filename": "panel-4.png",
-      "caption": "The retrieval policy repeated an already observed unknown-name diagnostic on the same dependency.",
+      "caption": "The retrieval policy repeated an already observed unknown-name diagnostic on the same dependency 4 times, versus 0 for diagnostic scheduling.",
       "label": "fig:panel4",
       "metadata": {
-        "alt_text": "checks. Retrieval 4, Diagnostic 0."
+        "alt_text": "Dot-grid plate comparing repeated absent-premise checks: retrieval has 4 filled squares and diagnostic scheduling has 0 filled squares out of 4 slots, across 6 matched targets with 2 starting unknown-name diagnostics. Deterministic fixture replay."
       },
       "generated_by": "scripts/illustrate.py"
     },
     {
       "filename": "panel-5.png",
-      "caption": "The diagnostic advantage disappears once both policies can check three candidates per fixture.",
+      "caption": "Diagnostic scheduling gains 2 extra accepted repairs at call ceilings 1–2, the repair advantage vanishes from ceiling 3, and 4 checks remain saved at the full ceiling.",
       "label": "fig:panel5",
       "metadata": {
-        "alt_text": "Extra accepted repairs. 1 2, 2 2, 3 0, 4 0, 5 0, 6 0, 7 0, 8 0."
+        "alt_text": "Robustness panel. Left: extra accepted repairs (diagnostic minus retrieval) across call ceilings 1 through 8 equal +2 at ceilings 1 and 2 and 0 thereafter. Right: total checks charged across 6 fixtures are retrieval versus diagnostic 6 vs 6 at cap 1, 12 vs 10 at cap 2, and 14 vs 10 at caps 3 and 8. Complete fixture census, no sampling uncertainty."
       },
       "generated_by": "scripts/illustrate.py"
     },
     {
       "filename": "panel-6.png",
-      "caption": "Each problem is weighted equally across its full set of retrieval orders. The original failure and later diagnostics were masked independently.",
+      "caption": "Each problem is weighted equally across its full set of retrieval orders (20 orders across 6 problems). The original failure and later diagnostics were masked independently.",
       "label": "fig:panel6",
       "metadata": {
-        "alt_text": "acceptance, percent. Neither 88.889, Initial only 100, Later only 100, Both 100."
+        "alt_text": "Ablation dot plot of acceptance shares by observation arm at 1, 2, and 3 calls. At one call neither stream gives 4/9 (44.4 percent), initial only 2/3 (66.7 percent), later only 4/9 (44.4 percent), and both 2/3 (66.7 percent); at two calls neither gives 8/9 (88.9 percent) and all other arms give 1 (100 percent); at three calls all arms give 1. Complete enumeration, no sampling error."
       },
       "generated_by": "scripts/illustrate.py"
     },
     {
       "filename": "panel-7.png",
-      "caption": "Mean audited repair per world across the held-out worlds. Higher values are preferred. The first two rows form the paired comparison.",
+      "caption": "Mean audited repair per held-out world across 128 worlds. Higher values are preferred. The first two rows form the paired comparison.",
       "label": "fig:panel7",
       "metadata": {
-        "alt_text": "audited repair per world. diagnostic 0.5625, provenance 0.60938, rank 0.57031, scoped 0.60938."
+        "alt_text": "Held-out policy means with 95 percent intervals across 128 worlds: diagnostic 0.5625, provenance 0.6094, rank 0.5703, scoped 0.6094. Paired provenance minus diagnostic contrast is 0.0469 (SE 0.0188), with 6 favorable, 122 tied, and 0 adverse worlds."
       },
       "generated_by": "scripts/illustrate.py"
     },
     {
       "filename": "paired.png",
-      "caption": "Squares show the original 128 pairs and circles the 512 new pairs. Whiskers extend 1.96 paired standard errors either side of each mean. Panels use different units.",
+      "caption": "Squares show the original 128 public pairs and circles the independent 512-pair validation. Whiskers extend 1.96 paired standard errors either side of each mean. Panels use different units.",
       "label": "fig:paired",
       "metadata": {
-        "alt_text": "Original and independently generated estimates under mechanism and stress. Positive differences favor the proposed rule."
+        "alt_text": "Two-panel paired-estimate figure oriented so positive favors the proposed rule. Panel A Study I shows mechanism and stress gains for the original 128 pairs and independent 512 pairs in net audited repair units per task; panel B Study II shows the same for penalized recheck cost per proof, with squares for original pairs, circles for validation, purple for mechanism, and amber for stress, and 95 percent normal whiskers."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "figure-design.png",
+      "caption": "Design and evidence-flow schematic for the two linked synthetic studies on the frozen authored Lean packet.",
+      "label": "fig:design",
+      "metadata": {
+        "alt_text": "Protocol schematic. A top box describes the frozen authored Lean 4 packet with 2 modules, 6 target lemmas, and 26 audited expressions. Two middle boxes summarise Study I (cache_directed versus scoped_probe_stop, 512 paired registered labels per setting) and Study II (direct_invalidation versus transitive_invalidation, 18-node synthetic graph), each with its unit, settings, and modeled costs. A bottom box describes the evaluator and paired estimand, the evidence chain, and the simulation boundary."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "figure-sensitivity.png",
+      "caption": "Exploratory two-factor sensitivity grids for Study I (budget versus stale rate) and Study II (omission rate versus edge rate), computed on the 512 public labels per cell.",
+      "label": "fig:sensitivity",
+      "metadata": {
+        "alt_text": "Two-panel sensitivity figure on 512 paired public labels per cell with 95 percent normal error bars. Panel A varies Study I attempt budget 4–6 at stale rates 0.9 and 0.25, gains ranging from 0.2777 to 0.3668 net audited repair units per task, with interaction +0.05195 (SE 0.008485). Panel B varies Study II omission rate 0.45–0 at edge rates 0.62 and 0.95, gains ranging from 0.1463 to 0.2870 penalized cost units per proof, with interaction -0.04339 (SE 0.008580). Exploratory, not independent replication."
       },
       "generated_by": "scripts/illustrate.py"
     }

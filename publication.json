@@ -1,12 +1,12 @@
 {
-  "alt": "Paired mean gains with standard errors for Audited repair yield and Recheck cost saved under two alternative settings.",
+  "alt": "Graphical abstract. Headline: Checking the right proof at the right time. Three panels show diagnostic scope filtering (cached old-scope diagnostic filtered out, current probe costs 1 work unit, audited kernel check with empty axioms), paired stress evidence for 512 worlds per study (+0.3668 net audited repair units per task, SE 0.0114, 490 wins / 22 ties / 0 losses; +0.1630 lower penalized cost per proof, SE 0.0108, 260 wins / 231 ties / 21 losses; error bars ±1.96 paired SE), and a dependency maintenance graph schematic on an 18-node synthetic graph. Bottom cards repeat the two stress estimates and the deterministic fixture audit of 10 versus 14 checks with 6/6 targets repaired under an 8-check cap. Scope note: authored Lean 4 packet, synthetic candidate menus and dependency graphs, modeled costs and interruptions, no real-library validation.",
   "category": "Formal methods",
   "components": {
     "exploratory/sensitivity.py": "1e7726c59541be79ebec419bbbd59df39bccbdf819036d1bc55d5644037a3348",
     "exploratory/test_sensitivity.py": "3bdbfcad968819391d7af17ad84b6ae1a2a440446fa65263ec2ab86f2d77cbad",
-    "scripts/illustrate.py": "5e0870992f2683ffad1f44aaf855f01c13ca0c44560d1516e8a57778a6259509",
-    "scripts/offline.py": "278d516dc6b46190856a93620522cc5e9111ce4a88f76f62224bb475ebad80ba",
-    "tests/test_publication.py": "dabb28a90cedaa53caf037f2c54b4944ecc5c9f6cde9bf586f43cfc4f5126a32"
+    "scripts/illustrate.py": "f284093d6a7cb21c5fc69b59ec2b7699d6e053d005d2fb6da1d567a9427b1255",
+    "scripts/offline.py": "98e750cc1932836aa67fac7b469a9b739e640a450cba0429ba6f945fb7217cf9",
+    "tests/test_publication.py": "35799ca0f602c5dea5b2bbf6a23b6a152a4d6b5cceb500b3b34d635e9140ea04"
   },
   "doi": "10.5281/zenodo.25247851",
   "heading": "Checking the right proof at the right time",
