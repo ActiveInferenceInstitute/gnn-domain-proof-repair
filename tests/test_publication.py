@@ -4,6 +4,7 @@ from pathlib import Path
 import hashlib
 import json
 import re
+import shutil
 import subprocess
 import sys
 import tomllib
@@ -116,10 +117,15 @@ class PublicationTests(previous.PublicationTests):
         self.assertIsInstance(receipt.get("pages"), int)
         self.assertGreater(receipt["pages"], 0)
         pdf = ROOT / "paper/gnn-domain-proof-repair.pdf"
-        info = subprocess.check_output(["pdfinfo", str(pdf)], text=True)
-        self.assertEqual(
-            receipt["pages"], int(re.search(r"^Pages:\s+(\d+)", info, re.M).group(1))
-        )
+        pages = None
+        if shutil.which("pdfinfo"):
+            info = subprocess.check_output(["pdfinfo", str(pdf)], text=True)
+            match = re.search(r"^Pages:\s+(\d+)", info, re.M)
+            if match:
+                pages = int(match.group(1))
+        if pages is None:
+            pages = len(re.findall(rb"/Type\s*/Page\b", pdf.read_bytes()))
+        self.assertEqual(receipt["pages"], pages)
 
     def test_cover_and_figure_constraints(self):
         import struct

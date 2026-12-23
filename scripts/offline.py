@@ -6,6 +6,7 @@ import hashlib
 import html
 import json
 import re
+import shutil
 import subprocess
 from html.parser import HTMLParser
 from pathlib import Path
@@ -158,11 +159,16 @@ def create() -> None:
         raise ValueError(("Display numbering disagreement", expected, pdf_order, html_order))
     pdf = ROOT / "output/pdf" / (ROOT.name + "_combined.pdf")
     printed = subprocess.check_output(["pdftotext", "-layout", str(pdf), "-"], text=True)
-    info = subprocess.check_output(["pdfinfo", str(pdf)], text=True)
-    match = re.search(r"^Pages:\s+(\d+)", info, re.M)
-    if not match or int(match.group(1)) < 1:
+    pages = 0
+    if shutil.which("pdfinfo"):
+        info = subprocess.check_output(["pdfinfo", str(pdf)], text=True)
+        match = re.search(r"^Pages:\s+(\d+)", info, re.M)
+        if match:
+            pages = int(match.group(1))
+    if pages < 1:
+        pages = len(re.findall(rb"/Type\s*/Page\b", pdf.read_bytes()))
+    if pages < 1:
         raise ValueError("Could not determine PDF page count")
-    pages = int(match.group(1))
     cover = printed.split("\f")[0]
     for field in (author["name"], author["affiliation"], contact, orcid, "DOI: " + status):
         if field not in cover:
