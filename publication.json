@@ -4,9 +4,9 @@
   "components": {
     "exploratory/sensitivity.py": "1e7726c59541be79ebec419bbbd59df39bccbdf819036d1bc55d5644037a3348",
     "exploratory/test_sensitivity.py": "3bdbfcad968819391d7af17ad84b6ae1a2a440446fa65263ec2ab86f2d77cbad",
-    "scripts/illustrate.py": "8549548bb04628c4b08170275fef4ba0e0ca42236d698509ad2a89259734b35b",
-    "scripts/offline.py": "98e750cc1932836aa67fac7b469a9b739e640a450cba0429ba6f945fb7217cf9",
-    "tests/test_publication.py": "6d967fd0a1f1a5837ee24d8929bb7b2c0d9ccc6332d4f7297442b4e62ee3b4f8"
+    "scripts/illustrate.py": "5abf5d4b46cae377f57cc489a89b5f06b3f0862a9a0cea9ad971ccc309399c4c",
+    "scripts/offline.py": "871eb8352af4f6a956eba0a17d01e24a8c3237c8ee3692355141187bfefd1c74",
+    "tests/test_publication.py": "89f3c0baa3c2c9e3ac1c66f82018c824172814920c92cf765679ff95ea2911c7"
   },
   "doi": "10.5281/zenodo.25247851",
   "heading": "Checking the right proof at the right time",

@@ -18,6 +18,7 @@
   "integration_sha256": "47398a4189738b059293b9af4f0516da0682859d62364ae4f5b699529db29aa4",
   "offline_sha256": "7b6aec2f3a621316afc3c418fb4818ea7a9dff806f43fc0ae9240459351a9c9f",
   "figures": 11,
+  "pages": 33,
   "mathml": 134,
   "numbered_equations": {
     "audited-acceptance": "1",

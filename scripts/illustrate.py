@@ -206,12 +206,29 @@ def plate1(pilot, spec):
         0.055,
     )
     save(fig, "panel-1.png")
+    changed = [n for n in names if episodes[n]["retrieval"]["checks"] != episodes[n]["diagnostic"]["checks"]]
+    unchanged = len(names) - len(changed)
+    if changed and all("name" in n for n in changed) and all(
+        episodes[n]["retrieval"]["checks"] > episodes[n]["diagnostic"]["checks"] for n in changed
+    ):
+        moved = (
+            f"{len(changed)} absent-name targets each fall from "
+            f"{episodes[changed[0]]['retrieval']['checks']} to {episodes[changed[0]]['diagnostic']['checks']} "
+            f"checks while the other {unchanged} stay matched"
+        )
+    elif changed:
+        detail = "; ".join(
+            f"{n.replace('-', ' ')} {episodes[n]['retrieval']['checks']} to {episodes[n]['diagnostic']['checks']}"
+            for n in changed
+        )
+        moved = f"{len(changed)} targets change ({detail}) while the other {unchanged} stay matched"
+    else:
+        moved = f"all {unchanged} targets stay matched"
     return (
         f"Diagnostic scheduling reduced total candidate checks from {r_total} to {d_total} across {n_targets} "
         f"matched Lean targets ({accepted}/{n_targets} repaired; {pilot['budgets']['check_budget']}-check cap).",
         f"Checks plate. Left: paired slope chart per target with retrieval triangles and diagnostic squares; "
-        f"two absent-name targets each fall from 3 to 1 checks while the other four stay matched. "
-        f"Right: totals of {r_total} retrieval versus {d_total} diagnostic checks, a saving of {saving} checks "
+        f"{moved}. Right: totals of {r_total} retrieval versus {d_total} diagnostic checks, a saving of {saving} checks "
         f"({pct:.1f}% fewer), with {accepted}/{n_targets} targets repaired. Deterministic fixture replay, no sampling uncertainty.",
     )
 
@@ -295,11 +312,19 @@ def plate2(pilot, spec):
     )
     saved = ", ".join(f"{lab} {v:+d}" for lab, v in zip(labels, diffs, strict=True))
     save(fig, "panel-2.png")
+    parts = []
+    for key, lab in zip(classes, labels, strict=True):
+        r = calls[key]["retrieval"]
+        d = calls[key]["diagnostic"]
+        if r == d:
+            parts.append(f"{lab} is unchanged at {r} checks each ({r - d} saved)")
+        else:
+            parts.append(f"{lab} falls from {r} retrieval checks to {d} diagnostic checks ({r - d} saved)")
     return (
         f"Checks saved by failure class across {n_targets} matched Lean targets: {saved}.",
-        "Paired class-level check totals showing retrieval triangles and diagnostic squares. The absent-name class "
-        "falls from 6 retrieval checks to 2 diagnostic checks (4 saved), while type-mismatch and reversed-order classes "
-        "are unchanged at 4 checks each (0 saved). Right panel: checks saved per class. Deterministic fixture replay, no sampling uncertainty.",
+        "Paired class-level check totals showing retrieval triangles and diagnostic squares. "
+        + "; ".join(parts)
+        + ". Right panel: checks saved per class. Deterministic fixture replay, no sampling uncertainty.",
     )
 
 
@@ -365,13 +390,16 @@ def plate3(pilot, spec):
         "no sampling uncertainty · source: evidence/pilot.json",
         0.055,
     )
+    reach_ret = min(b for b in budgets if cov[b]["retrieval"] == n_targets)
+    reach_diag = min(b for b in budgets if cov[b]["diagnostic"] == n_targets)
     save(fig, "panel-3.png")
     return (
-        f"Both policies repair all {n_targets}/{n_targets} targets by the third check, with diagnostic scheduling reaching "
-        f"{n_targets}/{n_targets} after two checks.",
-        "Step plot of cumulative repaired targets against call budget from one to eight checks. Diagnostic scheduling "
-        "(purple squares) reaches 2 repairs at budget 1 and all 6 at budget 2; retrieval (amber triangles) reaches "
-        "0 at budget 1, 4 at budget 2, and all 6 at budget 3. Both remain at 6/6 through budget 8. Deterministic fixture replay.",
+        f"Both policies repair all {n_targets}/{n_targets} targets by check {reach_ret}, with diagnostic scheduling reaching "
+        f"{n_targets}/{n_targets} by check {reach_diag}.",
+        f"Step plot of cumulative repaired targets against call budget from {min(budgets)} to {max(budgets)} checks. "
+        f"Diagnostic scheduling (purple squares) reaches {cov[1]['diagnostic']} repairs at budget 1 and all {n_targets} at budget {reach_diag}; "
+        f"retrieval (amber triangles) reaches {cov[1]['retrieval']} at budget 1, {cov[2]['retrieval']} at budget 2, and all {n_targets} at budget {reach_ret}. "
+        f"Both remain at {n_targets}/{n_targets} through budget {max(budgets)}. Deterministic fixture replay.",
     )
 
 
@@ -392,7 +420,7 @@ def plate4(pilot, spec):
     max_slots = max(rep.values())
     policies = ["retrieval", "diagnostic"]
     names = ["Retrieval", "Diagnostic"]
-    cols = {1: AMBER, 0: PURPLE}
+    cols = {0: AMBER, 1: PURPLE}
     for row, (key, name) in enumerate(zip(policies, names, strict=True)):
         y = 1 - row
         count = rep[key]
@@ -405,8 +433,7 @@ def plate4(pilot, spec):
                     0.72,
                     0.52,
                     facecolor=cols[row] if filled else WHITE,
-                    edgecolor=cols[row] if filled else RULE,
-                    hatch="///" if filled and row == 0 else None,
+                    edgecolor=cols[row],
                     linewidth=1.5,
                 )
             )
@@ -522,15 +549,28 @@ def panel5():
         0.022,
     )
     save(fig, "panel-5.png")
+    zero_from = next((b for b, v in zip(budgets, extra, strict=True) if v == 0), max(budgets))
+    grouped = []
+    for b in key_caps:
+        pair = (rows[b]["retrieval_checks"], rows[b]["diagnostic_checks"])
+        if grouped and grouped[-1][0] == pair:
+            grouped[-1][1].append(b)
+        else:
+            grouped.append((pair, [b]))
+    cap_parts = []
+    for (r, d), caps in grouped:
+        where = f"cap {caps[0]}" if len(caps) == 1 else f"caps {' and '.join(str(x) for x in caps)}"
+        cap_parts.append(f"{r} vs {d} at {where}")
+    cap_text = cap_parts[0] if len(cap_parts) == 1 else ", ".join(cap_parts[:-1]) + ", and " + cap_parts[-1]
     caption = (
         f"Diagnostic scheduling gains {peak} extra accepted repairs at call ceilings "
-        f"{min(peak_budgets)}–{max(peak_budgets)}, the repair advantage vanishes from ceiling 3, "
+        f"{min(peak_budgets)}–{max(peak_budgets)}, the repair advantage vanishes from ceiling {zero_from}, "
         f"and {rob['outputs']['checks_saved_at_full_ceiling']} checks remain saved at the full ceiling."
     )
     alt = (
-        f"Robustness panel. Left: extra accepted repairs (diagnostic minus retrieval) across call ceilings 1 through 8 "
+        f"Robustness panel. Left: extra accepted repairs (diagnostic minus retrieval) across call ceilings {min(budgets)} through {max(budgets)} "
         f"equal +{peak} at ceilings {min(peak_budgets)} and {max(peak_budgets)} and 0 thereafter. Right: total checks charged "
-        f"across {pairs} fixtures are retrieval versus diagnostic 6 vs 6 at cap 1, 12 vs 10 at cap 2, and 14 vs 10 at caps 3 and 8. "
+        f"across {pairs} fixtures are retrieval versus diagnostic {cap_text}. "
         "Complete fixture census, no sampling uncertainty."
     )
     return caption, alt
@@ -550,7 +590,7 @@ def panel6():
         fig,
         "ABLATION · DIAGNOSTIC STREAMS",
         "EXHAUSTIVE ORDERS",
-        plot["title"],
+        "Verified repair prefix by call budget",
         f"{plot['unit'].split(',')[0].capitalize()} within call budget · equal weight per problem · {orders} orders across {problems} problems",
     )
     ax = fig.add_axes([0.14, 0.35, 0.76, 0.39])
@@ -571,10 +611,7 @@ def panel6():
                        edgecolor=colors[b], linewidth=1.8, zorder=3)
         ax.text(pts[0][0] - 2.0, y + offsets["1"] + 0.03, f"{pts[0][1]} ({pts[0][0]:.1f}%)",
                 ha="right", va="center", fontsize=8.6, color=AMBER)
-        if pts[1][0] != pts[0][0]:
-            label = f"{pts[1][1]} ({pts[1][0]:.1f}%)"
-        else:
-            label = f"{pts[1][1]} ({pts[1][0]:.1f}%)"
+        label = f"{pts[1][1]} ({pts[1][0]:.1f}%)"
         ax.text(pts[1][0] + 2.0, y + offsets["2"], label, ha="left", va="center",
                 fontsize=8.6, color=PURPLE)
     ax.axvline(100, color=INK, lw=0.9, ls=":")
@@ -612,10 +649,17 @@ def panel6():
         f"Each problem is weighted equally across its full set of retrieval orders ({orders} orders across "
         f"{problems} problems). The original failure and later diagnostics were masked independently."
     )
+
+    def share_label(budget: str, arm: str) -> str:
+        frac = Fraction(shares[budget][arm]["all"])
+        return f"{shares[budget][arm]['all']} ({100.0 * float(frac):.1f} percent)"
+
+    def arm_summary(budget: str) -> str:
+        return ", ".join(f"{display[a].lower()} {share_label(budget, a)}" for a in arms)
+
     alt = (
-        "Ablation dot plot of acceptance shares by observation arm at 1, 2, and 3 calls. At one call neither stream gives "
-        "4/9 (44.4 percent), initial only 2/3 (66.7 percent), later only 4/9 (44.4 percent), and both 2/3 (66.7 percent); "
-        "at two calls neither gives 8/9 (88.9 percent) and all other arms give 1 (100 percent); at three calls all arms give 1. "
+        "Ablation dot plot of acceptance shares by observation arm at 1, 2, and 3 calls. "
+        f"At one call: {arm_summary('1')}; at two calls: {arm_summary('2')}; at three calls: {arm_summary('3')}. "
         "Complete enumeration, no sampling error."
     )
     return caption, alt
@@ -715,6 +759,8 @@ def paired_plot():
             rows.append((phase_label, "original", orig["n"], sign * orig["delta"], orig["se"]))
             rows.append((phase_label, "independent", val["n"], val["gain"][0], val["gain"][1]))
         studies.append((design, title, direction_text, rows))
+    orig_n = next(n for _, _, _, rows in studies for _, sample, n, *_ in rows if sample == "original")
+    val_n = next(n for _, _, _, rows in studies for _, sample, n, *_ in rows if sample == "independent")
     fig = plt.figure(figsize=(9.6, 6.2), dpi=200)
     header(
         fig,
@@ -746,9 +792,9 @@ def paired_plot():
         ax.set_title(title, loc="left", fontsize=10.2, weight="bold", pad=8)
     handles = [
         Line2D([], [], marker="s", linestyle="", markerfacecolor=WHITE, markeredgecolor=GRAY,
-               markeredgewidth=1.5, markersize=6.6, label="Original (128 pairs)"),
+               markeredgewidth=1.5, markersize=6.6, label=f"Original ({orig_n} pairs)"),
         Line2D([], [], marker="o", linestyle="", markerfacecolor=GRAY, markeredgecolor=GRAY,
-               markersize=6.6, label="Independent validation (512 pairs)"),
+               markersize=6.6, label=f"Independent validation ({val_n} pairs)"),
         Line2D([], [], color=PURPLE, lw=2, label="Mechanism"),
         Line2D([], [], color=AMBER, lw=2, label="Stress"),
     ]
@@ -757,22 +803,22 @@ def paired_plot():
     takeaway(
         fig,
         "READING NOTE",
-        "Squares mark original pairs; circles mark independent 512-pair validation. Colour marks setting; panels use different units.",
+        f"Squares mark original pairs; circles mark independent {val_n}-pair validation. Colour marks setting; panels use different units.",
         0.155, 0.126, 0.099,
     )
     footnote(
         fig,
-        "Sources: evidence/primary.json, second.json, validation-primary.json, validation-second.json · original n=128, validation n=512",
+        f"Sources: evidence/primary.json, second.json, validation-primary.json, validation-second.json · original n={orig_n}, validation n={val_n}",
         0.016,
     )
     save(fig, "paired.png")
     caption = (
-        "Squares show the original 128 public pairs and circles the independent 512-pair validation. "
+        f"Squares show the original {orig_n} public pairs and circles the independent {val_n}-pair validation. "
         "Whiskers extend 1.96 paired standard errors either side of each mean. Panels use different units."
     )
     alt = (
         "Two-panel paired-estimate figure oriented so positive favors the proposed rule. Panel A Study I shows "
-        "mechanism and stress gains for the original 128 pairs and independent 512 pairs in net audited repair units "
+        f"mechanism and stress gains for the original {orig_n} pairs and independent {val_n} pairs in net audited repair units "
         "per task; panel B Study II shows the same for penalized recheck cost per proof, with squares for original "
         "pairs, circles for validation, purple for mechanism, and amber for stress, and 95 percent normal whiskers."
     )
@@ -795,6 +841,7 @@ def design_figure():
     total_terms = candidates + originals + broken
     g = gen["spec"]["parameters"]
     n_reg = proto1["n"]
+    public_n = load("evidence/primary.json")["phases"]["mechanism"]["summary"]["n"]
     validation = load("evidence/validation-summary.json")["primary"]["phases"]["mechanism"]["n"]
     p1 = spec1["parameters"]
     p1s = spec1["settings"]
@@ -810,8 +857,8 @@ def design_figure():
     fig.text(0.97, 0.965, "PAPER 03 · FORMAL METHODS", ha="right", fontsize=7.8, family="DejaVu Sans Mono", color=INK)
     fig.text(0.03, 0.915, "Two linked synthetic studies on one frozen Lean packet", fontsize=14.4, weight="bold", color=INK)
     fig.text(0.03, 0.872,
-             "Values generated from studies/*/design.json, protocol.json, evidence/extension.json, "
-             "evidence/generative.json, and evidence/validation-summary.json",
+             "Values from studies/*/design.json, protocol.json, evidence/primary.json, extension.json, "
+             "generative.json, and validation-summary.json",
              fontsize=6.8, color=MUTED)
 
     def box(x, y, w, h, edge=PURPLE, lw=1.3):
@@ -822,7 +869,7 @@ def design_figure():
     ax.text(6, 81.4, "Frozen authored Lean 4 packet", fontsize=9.8, weight="bold", color=INK)
     ax.text(6, 77.7,
             f"{len(modules)} modules · {goals} target lemmas · {total_terms} audited expressions "
-            f"({originals} originals accepted, {broken} rejected, {candidates} candidates)",
+            f"({originals} originals accepted, {broken} broken rejected, {candidates} candidates)",
             fontsize=7.6, color=INK)
     ax.text(6, 75.0,
             "Shared context only: costs, interruptions, stale rates, and graph breakage are modeled, not measured in a repository.",
@@ -882,8 +929,9 @@ def design_figure():
     bottom_lines = [
         "Policies observe only allowed inputs; the evaluator knows hidden truth and checks every score independently.",
         "Paired estimand: orient within-label differences so positive favors proposal; report mean paired difference with Monte Carlo SE.",
-        f"Evidence: fixture audit ({originals} originals) → pilot plates/ablation → public round ({n_reg} labels) → "
-        f"independent validation ({validation} pairs) → exploratory grids ({load('exploratory/primary.json')['n']}/cell) → Lean checks.",
+        f"Evidence: fixture audit ({originals} originals) → pilot plates/ablation → original public studies ({public_n} labels) → "
+        f"preregistered round ({n_reg} labels) → independent validation ({validation} pairs) → "
+        f"exploratory grids ({load('exploratory/primary.json')['n']}/cell) → Lean checks.",
         "Boundary: authored Lean packet, synthetic menus and graph, modeled costs and interruptions; no real-library validation.",
     ]
     for line in bottom_lines:
@@ -919,7 +967,7 @@ def sensitivity_figure():
     fig.add_artist(Line2D([0.04, 0.96], [0.972, 0.972], color=PURPLE, lw=3.2, transform=fig.transFigure))
     fig.text(0.042, 0.94, "EXPLORATORY TWO-FACTOR SENSITIVITY GRIDS", color=PURPLE, fontsize=10.0, weight="bold")
     fig.text(0.958, 0.94, "NOT INDEPENDENT REPLICATIONS", ha="right", fontsize=8.8, family="DejaVu Sans Mono", color=INK)
-    fig.text(0.042, 0.888, "Single-factor sweeps at two nuisance settings", fontsize=18.5, weight="bold", color=INK)
+    fig.text(0.042, 0.888, "Registered-factor sweeps across two nuisance levels", fontsize=18.5, weight="bold", color=INK)
     fig.text(0.042, 0.848,
              f"Exploratory matched-label analyses · {n_cells} paired public labels per cell · intervals are ±1.96 paired SE (95% normal)",
              fontsize=8.9, color=PURPLE)
@@ -927,6 +975,7 @@ def sensitivity_figure():
     def draw_panel(ax, study, title, xlabel, ylabel, colors, markers):
         levels = study["levels"]
         contexts = study["contexts"]
+        plotted, lows, highs = {}, [], []
         for idx, ctx in enumerate(contexts):
             cells = [c for c in study["cells"] if abs(c["context"] - ctx) < 1e-12]
             cells = sorted(cells, key=lambda c: levels.index(c["value"]))
@@ -938,17 +987,27 @@ def sensitivity_figure():
                         marker=markers[idx], linestyle="-" if idx == 0 else "--", linewidth=2.0,
                         capsize=3.5, markersize=6.0, markerfacecolor=colors[idx] if idx == 0 else WHITE,
                         markeredgewidth=1.5, zorder=3)
-            span = max(vals) - min(vals) or 1.0
-            for x, v, s in zip(xs, vals, ses, strict=True):
-                dy = 0.11 * span if idx == 0 else -0.14 * span
-                ax.text(x, v + dy, f"{v:.3f}", ha="center", va="bottom" if idx == 0 else "top",
-                        fontsize=7.0, color=colors[idx])
-            ax.text(len(levels) - 1 + 0.32, vals[-1], f"{study['nuisance'].replace('_', ' ')} {ctx:g}\n"
+            for v, s in zip(vals, ses, strict=True):
+                lows.append(v - 1.96 * s)
+                highs.append(v + 1.96 * s)
+            plotted[idx] = (vals, ses)
+            ax.text(len(levels) - 1 + 0.55, vals[-1], f"{study['nuisance'].replace('_', ' ')} {ctx:g}\n"
                     + ("original" if idx == 0 else "alternate"),
                     ha="left", va="center", fontsize=7.0, color=colors[idx])
+        lo, hi = min(lows), max(highs)
+        span = (hi - lo) or 1.0
+        for i in range(len(levels)):
+            v0, s0 = plotted[0][0][i], plotted[0][1][i]
+            v1, s1 = plotted[1][0][i], plotted[1][1][i]
+            for idx, v, s, other in ((0, v0, s0, v1), (1, v1, s1, v0)):
+                above = v >= other
+                y = v + 1.96 * s + 0.025 * span if above else v - 1.96 * s - 0.025 * span
+                ax.text(i + 0.07, y, f"{v:.3f}", ha="left", va="bottom" if above else "top",
+                        fontsize=7.0, color=colors[idx])
         ax.set_xticks(range(len(levels)), [f"{v:g}" for v in levels])
         ax.tick_params(axis="x", labelsize=8.2)
-        ax.set_xlim(-0.15, len(levels) - 1 + 1.55)
+        ax.set_xlim(-0.15, len(levels) - 1 + 1.95)
+        ax.set_ylim(lo - 0.18 * span, hi + 0.18 * span)
         ax.set_xlabel(xlabel, fontsize=9.0)
         ax.set_ylabel(ylabel, fontsize=8.2)
         ax.grid(axis="y")
@@ -969,12 +1028,22 @@ def sensitivity_figure():
         ["o", "s"],
     )
     inter1 = primary["interaction"]
+    endpoint1 = [
+        next(c["within_context"]["delta"] for c in primary["cells"]
+             if abs(c["context"] - ctx) < 1e-12 and c["value"] == lev1[-1])
+        for ctx in ctx1
+    ]
+
+    def signed(value: float) -> str:
+        return f"{value:+.4g}".replace("-", "−")
+
     fig.text(
         0.095,
         0.252,
-        f"Budget × stale-rate interaction: {inter1[0]:+.5f} (SE {inter1[1]:.6f})\n"
-        "4→6 endpoint change: −0.0668 (SE 0.00952) at 0.9\n"
-        "−0.01484 (SE 0.00465) at 0.25",
+        f"{primary['factor'].replace('_', '-')} × {primary['nuisance'].replace('_', '-')} interaction: "
+        f"{inter1[0]:+.5f} (SE {inter1[1]:.6f})\n"
+        f"{lev1[0]:g}→{lev1[-1]:g} endpoint change: {signed(endpoint1[0][0])} (SE {endpoint1[0][1]:.4g}) at {ctx1[0]:g}\n"
+        f"{signed(endpoint1[1][0])} (SE {endpoint1[1][1]:.4g}) at {ctx1[1]:g}",
         fontsize=7.2,
         color=MUTED,
         va="top",
@@ -991,12 +1060,18 @@ def sensitivity_figure():
         ["o", "s"],
     )
     inter2 = second["interaction"]
+    endpoint2 = [
+        next(c["within_context"]["delta"] for c in second["cells"]
+             if abs(c["context"] - ctx) < 1e-12 and c["value"] == lev2[-1])
+        for ctx in ctx2
+    ]
     fig.text(
         0.58,
         0.252,
-        f"Omission × edge-rate interaction: {inter2[0]:+.5f} (SE {inter2[1]:.6f})\n"
-        "0.45→0 endpoint change: −0.01667 (SE 0.00903) at 0.62\n"
-        "−0.06006 (SE 0.01298) at 0.95",
+        f"{second['factor'].replace('_', '-')} × {second['nuisance'].replace('_', '-')} interaction: "
+        f"{inter2[0]:+.5f} (SE {inter2[1]:.6f})\n"
+        f"{lev2[0]:g}→{lev2[-1]:g} endpoint change: {signed(endpoint2[0][0])} (SE {endpoint2[0][1]:.4g}) at {ctx2[0]:g}\n"
+        f"{signed(endpoint2[1][0])} (SE {endpoint2[1][1]:.4g}) at {ctx2[1]:g}",
         fontsize=7.2,
         color=MUTED,
         va="top",
@@ -1021,7 +1096,7 @@ def sensitivity_figure():
     s_hi = max(c["gain"][0] for c in second["cells"])
     caption = (
         "Exploratory two-factor sensitivity grids for Study I (budget versus stale rate) and Study II "
-        "(omission rate versus edge rate), computed on the 512 public labels per cell."
+        f"(omission rate versus edge rate), computed on the {n_cells} public labels per cell."
     )
     alt = (
         f"Two-panel sensitivity figure on {n_cells} paired public labels per cell with 95 percent normal error bars. "
@@ -1042,12 +1117,16 @@ def cover(record):
     pub1 = load("evidence/public-summary.json")["studies"]["primary"]
     pub2 = load("evidence/public-summary.json")["studies"]["second"]
     pilot = load("evidence/pilot.json")
-    gen = load("evidence/generative.json")
+    extension = load("evidence/extension.json")
     spec = load("scripts/edition.json")
     n1 = pub1["phases"]["stress"]["gain"]
     n2 = pub2["phases"]["stress"]["gain"]
     s1 = pub1["phases"]["stress"]
     s2 = pub2["phases"]["stress"]
+    modules = len({p["module"] for p in extension["problems"]})
+    targets = pilot["policy"]["retrieval"]["episodes"]
+    repaired = pilot["policy"]["diagnostic"]["accepted"]
+    assert repaired == pilot["policy"]["retrieval"]["accepted"]
 
     fig = plt.figure(figsize=(12.6, 8.1), dpi=160)
     fig.add_artist(Line2D([0.035, 0.965], [0.968, 0.968], color=PURPLE, lw=4.0, transform=fig.transFigure))
@@ -1093,8 +1172,7 @@ def cover(record):
     axl.text(76, 42.5, "audited check", ha="center", fontsize=7.8, weight="bold", color=PURPLE)
     axl.text(76, 35.0, "kernel +\nempty axioms", ha="center", fontsize=7.1, color=MUTED)
     axl.text(5, 3.5,
-             f"{len({p['module'] for p in load('evidence/extension.json')['problems']})} modules · "
-             f"{pilot['policy']['retrieval']['episodes']} targets · {pilot['budgets']['check_budget']}-check cap · "
+             f"{modules} modules · {targets} targets · {pilot['budgets']['check_budget']}-check cap · "
              "deterministic fixture audit",
              fontsize=7.0, color=MUTED)
 
@@ -1189,9 +1267,9 @@ def cover(record):
         (
             TEAL,
             f"{pilot['policy']['diagnostic']['checks']} vs {pilot['policy']['retrieval']['checks']}",
-            "checks · all 6/6 targets repaired",
-            "frozen Lean fixture audit · 8-check cap",
-            "deterministic replay · 2 modules · 6 targets",
+            f"checks · all {repaired}/{targets} targets repaired",
+            f"frozen Lean fixture audit · {pilot['budgets']['check_budget']}-check cap",
+            f"deterministic replay · {modules} modules · {targets} targets",
         ),
     ]
     xs = [0.035, 0.365, 0.695]
@@ -1217,8 +1295,8 @@ def cover(record):
     fig.text(
         0.035,
         0.058,
-        "Sources: evidence/public-summary.json · evidence/pilot.json · evidence/extension.json · studies/*/design.json · "
-        "scripts/edition.json",
+        "Sources: publication.json · evidence/public-summary.json · evidence/pilot.json · evidence/extension.json · "
+        "studies/second/design.json · scripts/edition.json",
         fontsize=7.4,
         color=MUTED,
     )

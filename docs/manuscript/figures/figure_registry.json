@@ -6,7 +6,7 @@
       "caption": "Diagnostic scheduling reduced total candidate checks from 14 to 10 across 6 matched Lean targets (6/6 repaired; 8-check cap).",
       "label": "fig:panel1",
       "metadata": {
-        "alt_text": "Checks plate. Left: paired slope chart per target with retrieval triangles and diagnostic squares; two absent-name targets each fall from 3 to 1 checks while the other four stay matched. Right: totals of 14 retrieval versus 10 diagnostic checks, a saving of 4 checks (28.6% fewer), with 6/6 targets repaired. Deterministic fixture replay, no sampling uncertainty."
+        "alt_text": "Checks plate. Left: paired slope chart per target with retrieval triangles and diagnostic squares; 2 absent-name targets each fall from 3 to 1 checks while the other 4 stay matched. Right: totals of 14 retrieval versus 10 diagnostic checks, a saving of 4 checks (28.6% fewer), with 6/6 targets repaired. Deterministic fixture replay, no sampling uncertainty."
       },
       "generated_by": "scripts/illustrate.py"
     },
@@ -15,16 +15,16 @@
       "caption": "Checks saved by failure class across 6 matched Lean targets: Name +4, Type +0, Order +0.",
       "label": "fig:panel2",
       "metadata": {
-        "alt_text": "Paired class-level check totals showing retrieval triangles and diagnostic squares. The absent-name class falls from 6 retrieval checks to 2 diagnostic checks (4 saved), while type-mismatch and reversed-order classes are unchanged at 4 checks each (0 saved). Right panel: checks saved per class. Deterministic fixture replay, no sampling uncertainty."
+        "alt_text": "Paired class-level check totals showing retrieval triangles and diagnostic squares. Name falls from 6 retrieval checks to 2 diagnostic checks (4 saved); Type is unchanged at 4 checks each (0 saved); Order is unchanged at 4 checks each (0 saved). Right panel: checks saved per class. Deterministic fixture replay, no sampling uncertainty."
       },
       "generated_by": "scripts/illustrate.py"
     },
     {
       "filename": "panel-3.png",
-      "caption": "Both policies repair all 6/6 targets by the third check, with diagnostic scheduling reaching 6/6 after two checks.",
+      "caption": "Both policies repair all 6/6 targets by check 3, with diagnostic scheduling reaching 6/6 by check 2.",
       "label": "fig:panel3",
       "metadata": {
-        "alt_text": "Step plot of cumulative repaired targets against call budget from one to eight checks. Diagnostic scheduling (purple squares) reaches 2 repairs at budget 1 and all 6 at budget 2; retrieval (amber triangles) reaches 0 at budget 1, 4 at budget 2, and all 6 at budget 3. Both remain at 6/6 through budget 8. Deterministic fixture replay."
+        "alt_text": "Step plot of cumulative repaired targets against call budget from 1 to 8 checks. Diagnostic scheduling (purple squares) reaches 2 repairs at budget 1 and all 6 at budget 2; retrieval (amber triangles) reaches 0 at budget 1, 4 at budget 2, and all 6 at budget 3. Both remain at 6/6 through budget 8. Deterministic fixture replay."
       },
       "generated_by": "scripts/illustrate.py"
     },
@@ -51,7 +51,7 @@
       "caption": "Each problem is weighted equally across its full set of retrieval orders (20 orders across 6 problems). The original failure and later diagnostics were masked independently.",
       "label": "fig:panel6",
       "metadata": {
-        "alt_text": "Ablation dot plot of acceptance shares by observation arm at 1, 2, and 3 calls. At one call neither stream gives 4/9 (44.4 percent), initial only 2/3 (66.7 percent), later only 4/9 (44.4 percent), and both 2/3 (66.7 percent); at two calls neither gives 8/9 (88.9 percent) and all other arms give 1 (100 percent); at three calls all arms give 1. Complete enumeration, no sampling error."
+        "alt_text": "Ablation dot plot of acceptance shares by observation arm at 1, 2, and 3 calls. At one call: neither 4/9 (44.4 percent), initial only 2/3 (66.7 percent), later only 4/9 (44.4 percent), both 2/3 (66.7 percent); at two calls: neither 8/9 (88.9 percent), initial only 1 (100.0 percent), later only 1 (100.0 percent), both 1 (100.0 percent); at three calls: neither 1 (100.0 percent), initial only 1 (100.0 percent), later only 1 (100.0 percent), both 1 (100.0 percent). Complete enumeration, no sampling error."
       },
       "generated_by": "scripts/illustrate.py"
     },

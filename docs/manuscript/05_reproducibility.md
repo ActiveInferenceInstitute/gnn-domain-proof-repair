@@ -2,7 +2,7 @@
 
 ## Environment and commands
 
-All commands run offline from the repository root with Python 3.14 or 3.15, Git, and a POSIX shell. The proof fixtures execute the real Lean kernel, so the pinned Lean 4.36.0 toolchain must be installed through Elan before running the audit. Run `PYTHON=python3.15 sh run.sh check` and `PYTHON=python3.14 sh run.sh check` to execute the full unit-test suite and the reference check. Run `sh run.sh quick` for receipt integrity and two world replays, and run `sh run.sh evidence` to evaluate both environments and the earlier controls; this command must leave the committed evidence unchanged.
+All commands run offline from the repository root with Python 3.14 or 3.15, Git, and a POSIX shell. The proof fixtures execute the real Lean kernel, so the pinned Lean 4.36.0 toolchain must be installed through Elan before running the audit. Run `PYTHON=python3.15 sh run.sh check` and `PYTHON=python3.14 sh run.sh check` to execute the full unit-test suite and the reference check. Run `sh run.sh quick` for receipt integrity and two world replays, and run `sh run.sh evidence` to regenerate the pinned Lean fixture audit and supporting controls, run the test suite and reference check, and confirm that no tracked evidence file changes.
 
 The manuscript build requires the pinned rendering tree documented in the [manuscript build instructions](https://github.com/ActiveInferenceInstitute/gnn-domain-proof-repair/blob/main/docs/manuscript/README.md):
 
@@ -13,7 +13,7 @@ export PYTHON=python3.15
 sh run.sh paper
 ```
 
-The build verifies the committed evidence, regenerates figures and registry entries with the renderer environment, checks display-equation numbering, composes the PDF and web HTML through the pinned Template, validates the outputs, and produces the script-free offline edition with `scripts/offline.py`. The tracked artefacts are `paper/gnn-domain-proof-repair.pdf`, `paper/gnn-domain-proof-repair.html`, and `paper/receipt.json`; the receipt records the manuscript source digest, formal-block numbering, equation numbering, figure count, and input digests. The offline audit checks that PDF, web HTML, and offline HTML agree on display-equation order and formal-block numbers and that no unresolved reference remains.
+The build verifies the committed evidence, regenerates figures and registry entries with the renderer environment, checks display-equation numbering, composes the PDF and web HTML through the pinned Template, validates the outputs, and produces the script-free offline edition with `scripts/offline.py`. The tracked artefacts are `paper/gnn-domain-proof-repair.pdf`, `paper/gnn-domain-proof-repair.html`, and `paper/receipt.json`; the receipt records the manuscript source digest, formal-block numbering, equation numbering, figure count, PDF page count, and input digests. The offline audit checks that PDF, web HTML, and offline HTML agree on display-equation order and formal-block numbers and that no unresolved reference remains.
 
 ## Evidence map
 
@@ -45,7 +45,7 @@ The paired contrasts and their denominators are stored in `evidence/generative.j
 
 The versioned GNN reader [@gnnsoftware], ontology export [@ontologyvfive], and finite-law routines [@fepsoftware] are authenticated locally. The round-trip check binds the numerical settings and declared roles in `models/v2.gnn.md` to the experiment. A valid graph can still omit a causal dependency. The Lean module `formal/Domain.lean` states the assumptions of the mathematical results; its proofs cover the stated identities and implications. Simulation accuracy, implementation fidelity, and correspondence with observations require separate checks.
 
-The separate comparison of experiments [@blackwell1953] prices a degraded report for logarithmic prediction in nats. Policy rankings under other losses require their own evaluation. The companion guide gives the derivations and the separate proofs, and the implementation of each control remains in this repository. A local rendering environment and the separate proof environment are required only for those additional checks.
+The separate comparison of experiments [@blackwell1953] prices a degraded report for logarithmic prediction in nats. Policy rankings under other losses require their own evaluation. The formal notes in `formal/README.md` document the derivations and separate proofs, and the implementation of each control remains in this repository. A local rendering environment and the separate proof environment are required only for those additional checks.
 
 ## Replaying the paired studies
 

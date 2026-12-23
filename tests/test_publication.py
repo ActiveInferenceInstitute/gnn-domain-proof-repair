@@ -4,6 +4,7 @@ from pathlib import Path
 import hashlib
 import json
 import re
+import subprocess
 import sys
 import tomllib
 import unittest
@@ -109,6 +110,16 @@ class PublicationTests(previous.PublicationTests):
         self.assertNotRegex(text, r"\b(?:Definition|Proposition|Theorem|Lemma|Corollary|Remark|Axiom|Claim|Example) \d+\b")
         self.assertRegex(text, r"::: \{#def:verified-prefix \.definition")
         self.assertRegex(text, r"::: \{#prop:stale-demotion \.proposition")
+
+    def test_offline_receipt_pages(self):
+        receipt = json.loads((ROOT / "paper/receipt.json").read_bytes())
+        self.assertIsInstance(receipt.get("pages"), int)
+        self.assertGreater(receipt["pages"], 0)
+        pdf = ROOT / "paper/gnn-domain-proof-repair.pdf"
+        info = subprocess.check_output(["pdfinfo", str(pdf)], text=True)
+        self.assertEqual(
+            receipt["pages"], int(re.search(r"^Pages:\s+(\d+)", info, re.M).group(1))
+        )
 
     def test_cover_and_figure_constraints(self):
         import struct
