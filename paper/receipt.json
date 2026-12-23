@@ -1,5 +1,5 @@
 {
-  "source_sha256": "2791669800d1369c4f623f1f1f2490ac1e326ae7f263b04f4e31d286fb2c6838",
+  "source_sha256": "e70924b5cb7be85ac5e90e5192157f7d3aba7c51dd7ad4859f8a3896141fbeb4",
   "formal_blocks": {
     "prop:proof-v2-provenance": "Proposition 1",
     "prop:stale-demotion": "Proposition 2",
@@ -16,7 +16,7 @@
   "domain_proof_sha256": "f099db60380f7c5d96e0273c08f44c5f1d794023651900911573eb395bc8c8f2",
   "market_sha256": "6211da8fd2de77d464f5a221bd47ec77eb2bcb5ee84bf06ab4db9ccb471544c6",
   "integration_sha256": "47398a4189738b059293b9af4f0516da0682859d62364ae4f5b699529db29aa4",
-  "offline_sha256": "cf2d88444fdef3d286856915f86dd04e82a82b5e2cdaf18986936f20ca212d28",
+  "offline_sha256": "4da8728d42ee5c071194f4d806ee0d677f6ccbeb104e33563be1842f0e9e2d6e",
   "figures": 11,
   "mathml": 134,
   "numbered_equations": {
@@ -41,8 +41,8 @@
   "model_study_sha256": "b35ff38031791fd633b5302209098d924b16011fdd3cf5d1ab4eaf33c73ce923",
   "acquisition_sha256": "ace3f3927509c01b83963bffb6b8225e8aa48435dfa701d46c60d53f3ff51d74",
   "internal_links": 119,
-  "commit": "04cc50f557acd1333bcdb2ad67d2757036bc015d",
-  "pdf_sha256": "9976a31a5d5519e04fda476c38e6c5ba9672c6b364929b8722270efc21adceb8",
+  "commit": "f82ba4f273cde0cf6807afff643aea0a694a66c3",
+  "pdf_sha256": "c5aa7a6457748d64527884089b943da095bb48f0f00a78ec2179462685c04e3c",
   "pilot_sha256": "bb5e439f32189f5b7975f22700ad6015ecee4ea07af3e7a362dc8c604945c450",
   "robustness_sha256": "8e1fb71bb8775201f8dfdde2b565c660bdcf4d7ee36fde579c033ed58703760a"
 }
