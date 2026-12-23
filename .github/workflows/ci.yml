@@ -32,8 +32,16 @@ jobs:
           enable-cache: true
       - name: Locked dependency set
         run: uv lock --check
+      - name: Install the pinned Lean toolchain
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://elan.lean-lang.org/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Offline replay and suite
-        run: PYTHON="$(uv python find '${{ matrix.python-version }}')" sh run.sh check
+        run: |
+          export PYTHON="$(uv python find '${{ matrix.python-version }}')"
+          elan toolchain install "$(cat lean-toolchain)"
+          sh run.sh check
       - name: Numbered equations
         run: |
           export PYTHON="$(uv python find '${{ matrix.python-version }}')"
