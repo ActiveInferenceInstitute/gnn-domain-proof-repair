@@ -8,6 +8,10 @@ license: Apache-2.0
 version: 2026.12.23
 abstract: A proof maintainer can waste time by trying a repair suggested for a different goal or by checking declarations unaffected by an edit. We examined the costs of both mistakes in separate models of diagnostic scope and dependency-directed rechecking. In a preregistered replication with 512 fresh synthetic pairs per study, scoped diagnostic probes gained 0.3668 audited repair units per stressed task (paired standard error 0.01143). Following indirect dependencies saved 0.163 penalized cost units per proof (0.01075). A larger attempt budget narrowed the advantage of scoped probes. Restoring omitted links reduced the advantage of the dependency policy. These gains depend on the assigned cost of future work and invalid reuse. Establishing safe reuse on an actual library requires comparison with clean builds after real edits.
 repository-code: https://github.com/ActiveInferenceInstitute/gnn-domain-proof-repair
+identifiers:
+- type: url
+  value: https://www.alphaxiv.org/abs/2612.lean-proof-maintenance-diagnostics
+  description: alphaXiv AI Track discussion page
 date-released: '2026-12-23'
 preferred-citation:
   type: unpublished
