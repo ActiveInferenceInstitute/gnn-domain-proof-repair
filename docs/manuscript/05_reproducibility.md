@@ -4,7 +4,7 @@
 
 All commands run offline from the repository root with Python 3.14 or 3.15, Git, and a POSIX shell. The proof fixtures execute the real Lean kernel, so the pinned Lean 4.36.0 toolchain must be installed through Elan before running the audit. Run `PYTHON=python3.15 sh run.sh check` and `PYTHON=python3.14 sh run.sh check` to execute the full unit-test suite and the reference check. Run `sh run.sh quick` for receipt integrity and two world replays, and run `sh run.sh evidence` to evaluate both environments and the earlier controls; this command must leave the committed evidence unchanged.
 
-The manuscript build requires the pinned rendering tree documented in [README.md](README.md):
+The manuscript build requires the pinned rendering tree documented in the [manuscript build instructions](https://github.com/ActiveInferenceInstitute/gnn-domain-proof-repair/blob/main/docs/manuscript/README.md):
 
 ```sh
 export TEMPLATE_ROOT="/absolute/path/to/dedicated/template"
@@ -34,7 +34,7 @@ Table [@tbl:evidence-map] maps the main evidence files to their contents and rep
 | `evidence/validation-primary.json`, `evidence/validation-second.json`, `evidence/validation-summary.json` | Independent 512-pair generator, policy reference, and evaluator reproduction. | `sh run.sh validate --all`. |
 | `evidence/inference.json`, `evidence/jax-primary.json`, `evidence/jax-second.json`, `evidence/rx-*.json` | Posterior predictive summaries, engine versions, and cross-check receipts. | `sh run.sh inference primary --sample historical --backend reference` and corresponding `second`, `validation`, `registered`, `jax`, or `rxinfer` selections. |
 | `exploratory/primary.json`, `exploratory/second.json`, `exploratory/margins.json` | Exploratory two-factor sensitivity grids and omission bounds on the public labels. | `exploratory/sensitivity.py` in a trusted domain checkout; summaries are bound in `data/measurements.json`. |
-| `formal/Domain.lean`, `formal/Paired.lean`, `formal/Integrated.lean`, `formal/PaidRead.lean`, `formal/ReportMarket.lean` | Conditional Lean statements and obligation indexes. | Pinned Lean packet described in [formal/README.md](../../formal/README.md). |
+| `formal/Domain.lean`, `formal/Paired.lean`, `formal/Integrated.lean`, `formal/PaidRead.lean`, `formal/ReportMarket.lean` | Conditional Lean statements and obligation indexes. | Pinned Lean packet described in the [formal packet instructions](https://github.com/ActiveInferenceInstitute/gnn-domain-proof-repair/blob/main/formal/README.md). |
 | `data/measurements.json` | Input digests, derived display tables, exploratory sources, and paired ledgers for the evidence registry. | `python3 scripts/register.py`. |
 
 : Evidence map for the manuscript. The `sh run.sh evidence` target regenerates the pilot and supporting records and must leave tracked evidence unchanged. {#tbl:evidence-map}
