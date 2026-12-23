@@ -17,7 +17,7 @@ The build verifies the committed evidence, regenerates figures and registry entr
 
 ## Evidence map
 
-Table [@tbl:evidence-map] maps the main evidence files to their contents and reproduction entry points.
+Table [-@tbl:evidence-map] maps the main evidence files to their contents and reproduction entry points.
 
 | Evidence | Contents | Regeneration or verification |
 |:--|:--|:--|

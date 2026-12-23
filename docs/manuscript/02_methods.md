@@ -2,7 +2,7 @@
 
 ## Design at a glance
 
-Table [@tbl:design] summarises the two linked studies, their units, policies, information boundaries, and pairing. Study I is the repair-dispatch study over the frozen Lean packet; Study II is the proof-maintenance study over a synthetic dependency graph. Every value in the table is taken from the protocol, design, or evidence records named in Section 5, and Figure [@fig:design] presents the same design as a protocol schematic.
+Table [-@tbl:design] summarises the two linked studies, their units, policies, information boundaries, and pairing. Study I is the repair-dispatch study over the frozen Lean packet; Study II is the proof-maintenance study over a synthetic dependency graph. Every value in the table is taken from the protocol, design, or evidence records named in the Reproducibility section, and Figure [-@fig:design] presents the same design as a protocol schematic.
 
 | Dimension | Study I: Stale probes and repair abstention | Study II: Transitive proof maintenance |
 |:--|:--|:--|
@@ -37,14 +37,14 @@ $$
 \end{aligned}
 $$ {#eq:audited-acceptance}
 
-In [@eq:audited-acceptance], the receipt identifies the candidate and the exact term, and a probe result does not serve as a receipt. Primary scores are audited repairs within both caps. The secondary measure is work to acceptance, with six assigned to an unresolved world. We compare paired differences across development seeds 1000–1063 and held-out seeds 50000–50127. Study I's paired simulation outcome is the net utility
+In Equation [-@eq:audited-acceptance], the receipt identifies the candidate and the exact term, and a probe result does not serve as a receipt. Primary scores are audited repairs within both caps. The secondary measure is work to acceptance, with six assigned to an unresolved world. We compare paired differences across development seeds 1000–1063 and held-out seeds 50000–50127. Study I's paired simulation outcome is the net utility
 
 $$
 U=R\,\mathbf 1\{\mathrm{current\ verified\ repair}\}
 -\lambda\,(c_p N_p+c_c N_c),
 $$ {#eq:repair-utility}
 
-where $R$ is the repair reward, $c_p$ and $c_c$ are the recorded probe and check charges, and $N_p$ and $N_c$ count probes and checks. The score in [@eq:repair-utility] therefore separates successful repairs from the modeled cost of obtaining them.
+where $R$ is the repair reward, $c_p$ and $c_c$ are the recorded probe and check charges, and $N_p$ and $N_c$ count probes and checks. The score in Equation [-@eq:repair-utility] therefore separates successful repairs from the modeled cost of obtaining them.
 
 ::: {#prop:proof-v2-provenance .proposition title="Current-scope evidence and audited acceptance"}
 Filtering only foreign-scope marks returns the stable dispatch with those marks masked. An accepting trace contains an exact current-scope verified receipt with the required term identity and an empty axiom list.
@@ -62,13 +62,13 @@ $$
 k_t(c) = \left(\mathbf{1}\{d(c) \in H_t\}, r(c)\right).
 $$ {#eq:diagnostic-rank}
 
-The diagnostic policy retains the first two untried candidates ordered lexicographically by $k_t(c)$ in [@eq:diagnostic-rank] and checks the head. Both policies preserve retrieval rank for ties and have identical access to candidate signatures. Unknown messages with no named dependency add no usable evidence, and type errors do not alter the penalty. The two-entry frontier affects the representation of candidate ordering, and choosing its head yields the same decision as greedy selection over the full ordering.
+The diagnostic policy retains the first two untried candidates ordered lexicographically by $k_t(c)$ in Equation [-@eq:diagnostic-rank] and checks the head. Both policies preserve retrieval rank for ties and have identical access to candidate signatures. Unknown messages with no named dependency add no usable evidence, and type errors do not alter the penalty. The two-entry frontier affects the representation of candidate ordering, and choosing its head yields the same decision as greedy selection over the full ordering.
 
 Each episode starts with $b_0=8$ checks and evolves as $b_{t+1}=b_t-1$ for a dispatched check. The independent wall deadline is 120,000 ms and each check is capped at 15,000 ms, limited further by the episode time remaining. Both policies receive the compiled initial diagnostic before the metered episode. A wall abort is a terminal timeout.
 
 The checker inserts the candidate expression into a fresh source harness containing the pinned theorem declaration. The expression grammar prevents the candidate from rewriting the surrounding declaration. After a successful Lean invocation, the transitive axiom audit of the fixed theorem must be empty. A missing audit, unauthorized axiom, or occurrence of a placeholder in the audited dependency closure rejects the candidate. A secret original expression is unnecessary for deciding acceptance.
 
-For policy $\pi$ and fixture $i$, let $Y_{i,\pi}=1$ denote acceptance and $N_{i,\pi}$ denote charged checks through the episode terminal result. The reported repair count and check total in [@eq:aggregate-counts] are
+For policy $\pi$ and fixture $i$, let $Y_{i,\pi}=1$ denote acceptance and $N_{i,\pi}$ denote charged checks through the episode terminal result. The reported repair count and check total in Equation [-@eq:aggregate-counts] are
 
 $$
 R_\pi=\sum_i Y_{i,\pi},
@@ -80,7 +80,7 @@ Cost to success sums $N_{i,\pi}$ over accepted cases only. The paired comparison
 
 For each integer call ceiling from one through eight, we charge the smaller of the ceiling and the recorded number of calls. A repair counts only if Lean accepted the candidate on or before the ceiling; timeouts and other terminal failures remain non-repairs with their charged calls included. Each fixture contributes one paired outcome, classified as repaired by both policies, only one policy, or neither. This prefix calculation keeps the wall limits and observed dispatch order fixed. Both schedulers rank candidates by fixed inputs and the observed diagnostics, so a smaller positive call allowance changes the stopping point without changing the next candidate.
 
-We separate two further features of the design. The rank control enumerates every permutation of the candidate list within each theorem, and the information control masks the initial compiler message while still revealing the result of every paid check. Let $P_i$ be the permutations for theorem $i$ and $N_{i,\pi}(p)$ the calls to its accepted term under order $p$. We average within theorem before adding costs, as in [@eq:permutation-average].
+We separate two further features of the design. The rank control enumerates every permutation of the candidate list within each theorem, and the information control masks the initial compiler message while still revealing the result of every paid check. Let $P_i$ be the permutations for theorem $i$ and $N_{i,\pi}(p)$ the calls to its accepted term under order $p$. We average within theorem before adding costs, as in Equation [-@eq:permutation-average].
 
 $$
 \bar C_\pi = \sum_i \frac{1}{\lvert P_i\rvert} \sum_{p\in P_i} N_{i,\pi}(p).
@@ -102,7 +102,7 @@ In [@prop:stale-demotion], the candidates stay fixed and the diagnostic changes 
 Suppose the stable demotion rule ranks candidates by retrieval order, moving a candidate behind its peers only when its leading dependency is marked missing. If every cached missing-name message carries a scope other than the current one, then filtering those marks removes all exclusions and the first dispatched candidate equals the candidate selected when every initial mark is withheld.
 :::
 
-Proposition [@prop:stale-mark-inert] is the dispatch-side counterpart of [@prop:stale-demotion]: stale marks may be inert when they are filtered, but a false current mark is not. Both statements concern ordering only; neither certifies that the selected candidate will pass verification.
+[@prop:stale-mark-inert] is the dispatch-side counterpart of [@prop:stale-demotion]: stale marks may be inert when they are filtered, but a false current mark is not. Both statements concern ordering only; neither certifies that the selected candidate will pass verification.
 
 ::: {#def:verified-prefix .definition title="Verified repair prefix"}
 Given a pinned goal, a candidate list, and budget $b$, a search prefix is successful if the first $b$ candidate checks contain a term accepted in the fixed Lean harness with the allowed transitive axioms. The checker rejects modified goal inputs before replay, and the arm sees the public diagnostics only when its observation rules allow them.
@@ -117,15 +117,15 @@ S_a(b) = \frac{1}{Q}\sum_{q=1}^{Q}
            \frac{1}{|\Pi_q|}\sum_{\sigma\in\Pi_q}V_{q,\sigma,a}(b),
 $$ {#eq:verified-prefix-share}
 
-where $\Pi_q$ is the set of permutations for that problem in [@eq:verified-prefix-share]. Thus a three-candidate problem receives the same aggregate weight as a two-candidate problem. We report both module-specific values of [@eq:verified-prefix-share] and the pooled result. This is a complete enumeration within fixtures, with no stochastic standard error over orders.
+where $\Pi_q$ is the set of permutations for that problem in Equation [-@eq:verified-prefix-share]. Thus a three-candidate problem receives the same aggregate weight as a two-candidate problem. We report both module-specific values of Equation [-@eq:verified-prefix-share] and the pooled result. This is a complete enumeration within fixtures, with no stochastic standard error over orders.
 
-An auxiliary binary model separates the value of deciding *when* to read from the value of a particular domain policy. The first opportunity uses the repeat channel conditional on the original positive signal, and the last uses the fresh channel. The state persists. An unavailable report is observed, whereas skipping yields no signal. Let $b$ be the predicted probability of the first state at the final opportunity, $H$ binary entropy in nats, and $c$ the price of the final reading. If $b_y$ denotes the posterior after observing $y$, the minimum expected terminal loss in [@eq:terminal-value] is
+An auxiliary binary model separates the value of deciding *when* to read from the value of a particular domain policy. The first opportunity uses the repeat channel conditional on the original positive signal, and the last uses the fresh channel. The state persists. An unavailable report is observed, whereas skipping yields no signal. Let $b$ be the predicted probability of the first state at the final opportunity, $H$ binary entropy in nats, and $c$ the price of the final reading. If $b_y$ denotes the posterior after observing $y$, the minimum expected terminal loss in Equation [-@eq:terminal-value] is
 
 $$
 V(b)=\min\left\{H(b),\ c+\sum_{y:\,p(y)>0}p(y)H(b_y)\right\}.
 $$ {#eq:terminal-value}
 
-The acquisition sweep compares buying the first reading with skipping it, adding the first fee only on purchase. It integrates over all possible reports and propagates each posterior through the transition before evaluating $V(b)$ in [@eq:terminal-value]. A fixed schedule commits to both decisions at the outset. Independent enumeration of hidden paths checks the solution for every fee pair. Both fees scale together from zero through eight times their base values.
+The acquisition sweep compares buying the first reading with skipping it, adding the first fee only on purchase. It integrates over all possible reports and propagates each posterior through the transition before evaluating $V(b)$ in Equation [-@eq:terminal-value]. A fixed schedule commits to both decisions at the outset. Independent enumeration of hidden paths checks the solution for every fee pair. Both fees scale together from zero through eight times their base values.
 
 ## Study II: Dependency-aware maintenance protocol
 
@@ -135,7 +135,7 @@ A proof may need renewed verification after a change to imported material even w
 Let $G=(V,E)$ be a finite acyclic directed proof graph with $n=\lvert V\rvert$ nodes, where $(u,v)\in E$ means that proof $v$ imports $u$. For $S\subseteq V$, let $\mathrm{cl}(S)$ be the least set containing $S$ and closed under reverse edges, so that $\mathrm{cl}(S)=S\cup\{v\in V:\text{some }s\in S\text{ has a directed path to }v\}$. Let $M$ be the set of changes recorded in the visible revision manifest and $B$ the set of incompatible changes known to the evaluator; $B$ need not be a subset of $M$ when manifest omissions occur. Direct invalidation queues $M$ and its immediate dependents, while transitive invalidation queues $\mathrm{cl}(M)$. Both policies observe only $G$ and $M$.
 :::
 
-The simulated proof graph is acyclic, so each node can depend on earlier nodes. An edit can be compatible or incompatible with existing proof receipts, and some edits are absent from the observed manifest. The policies see declared dependencies and the observed set of changed nodes $M$, whereas the evaluator knows the incompatible changes $B$. For a verification queue $Q$, preventive work and unresolved invalidity contribute the per-proof loss in [@eq:maintenance-loss], where $c$ is the check price and $\lambda$ the penalty per retained invalid receipt:
+The simulated proof graph is acyclic, so each node can depend on earlier nodes. An edit can be compatible or incompatible with existing proof receipts, and some edits are absent from the observed manifest. The policies see declared dependencies and the observed set of changed nodes $M$, whereas the evaluator knows the incompatible changes $B$. For a verification queue $Q$, preventive work and unresolved invalidity contribute the per-proof loss in Equation [-@eq:maintenance-loss], where $c$ is the check price and $\lambda$ the penalty per retained invalid receipt:
 
 $$
 L(Q)
@@ -143,7 +143,7 @@ L(Q)
 \frac{c\,\lvert Q\rvert+\lambda\,\lvert \mathrm{cl}(B)\setminus Q\rvert}{n}.
 $$ {#eq:maintenance-loss}
 
-In [@eq:maintenance-loss] and [@def:dependency-maintenance], direct invalidation queues $M$ and its immediate dependents, while transitive invalidation queues $\mathrm{cl}(M)$. Both arms share the same penalty per retained invalid receipt and cost per node checked.
+In Equation [-@eq:maintenance-loss] and [@def:dependency-maintenance], direct invalidation queues $M$ and its immediate dependents, while transitive invalidation queues $\mathrm{cl}(M)$. Both arms share the same penalty per retained invalid receipt and cost per node checked.
 
 The matched mechanism condition makes the graph denser and the revision manifest complete. The stress condition makes incompatible edits more common while omitting more manifest entries. Transitive invalidation should find additional affected nodes along longer paths, at the cost of rechecking descendants of compatible edits. An incomplete manifest can leave stale proofs unchecked in either arm. The residual fraction of invalid receipts quantifies this failure directly.
 
@@ -157,7 +157,7 @@ The validation protocol separates aims, data-generating mechanisms, estimands, m
 For each synthetic world $i$ and condition $c\in\{\mathrm{mechanism},\mathrm{stress},\mathrm{restored}\}$, let $g_{ic}$ denote the study-specific score oriented so that positive values favor the proposed policy. The estimand is the mean within-label paired difference between the proposed and comparator policies, with Monte Carlo standard error computed from the empirical variance of those differences. Settings reuse labels, so comparisons across settings are dependent and are not treated as independent samples; the estimand describes the specified simulator rather than a population of real repositories.
 :::
 
-Let $g_{ic}$ be the score gain for world $i$ in condition $c$, oriented so that a positive benefit is positive. Each label is reused across the mechanism, stress, and restored conditions. The unit of uncertainty is the paired world. For $n=512$ labels, we estimate the change in effect and its Monte Carlo variance in [@eq:paired-estimand], consistent with [@def:paired-estimand]:
+Let $g_{ic}$ be the score gain for world $i$ in condition $c$, oriented so that a positive benefit is positive. Each label is reused across the mechanism, stress, and restored conditions. The unit of uncertainty is the paired world. For $n=512$ labels, we estimate the change in effect and its Monte Carlo variance in Equation [-@eq:paired-estimand], consistent with [@def:paired-estimand]:
 
 $$
 d_i = g_{i,S}-g_{i,M}, \qquad

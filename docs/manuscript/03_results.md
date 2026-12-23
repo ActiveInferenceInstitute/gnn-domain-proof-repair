@@ -14,7 +14,7 @@ d_i = g_i(r)-g_i(s), \qquad
 \mathrm{SE}(\bar d)=\sqrt{\frac{\sum_i(d_i-\bar d)^2}{n(n-1)}}.
 $$ {#eq:restoration-contrast}
 
-The restoration effect in [@eq:restoration-contrast] measures how the policy comparison changes. A positive value can arise even when both policies deteriorate. Parentheses give paired standard errors; a tie means equal utility on one label. The last column of Tables [@tbl:prospective-primary] and [@tbl:prospective-secondary] counts ties on which the full reference outputs differ, including differences in reported probabilities.
+The restoration effect in Equation [-@eq:restoration-contrast] measures how the policy comparison changes. A positive value can arise even when both policies deteriorate. Parentheses give paired standard errors; a tie means equal utility on one label. The last column of Tables [-@tbl:prospective-primary] and [-@tbl:prospective-secondary] counts ties on which the full reference outputs differ, including differences in reported probabilities.
 
 ### Stale probes and repair abstention
 
@@ -28,9 +28,9 @@ Does the value of abstention depend on how many repairs can be attempted? The re
 
 : Preregistered paired contrasts for Study I by setting, with 512 fresh synthetic labels sharing settings. Positive gain favors scoped probe stop over cache-directed dispatch in net audited repair units per task. {#tbl:prospective-primary}
 
-For Study I, stress minus mechanism gain was 0.1437 (0.01131), and restoration minus stress in [@eq:restoration-contrast] was −0.0668 (0.009519). The recovery endpoint was incidence of a missed attainable repair across all tasks, counting unattainable tasks as zero; its stress difference, proposed minus baseline, was −0.08789 (0.01253). Allowing a larger repair budget narrowed the advantage of checking the diagnostic scope, because the extra attempts can also help a cache-directed policy recover from a poor first choice. This comparison prices completed tasks, including abstentions.
+For Study I, stress minus mechanism gain was 0.1437 (0.01131), and restoration minus stress in Equation [-@eq:restoration-contrast] was −0.0668 (0.009519). The recovery endpoint was incidence of a missed attainable repair across all tasks, counting unattainable tasks as zero; its stress difference, proposed minus baseline, was −0.08789 (0.01253). Allowing a larger repair budget narrowed the advantage of checking the diagnostic scope, because the extra attempts can also help a cache-directed policy recover from a poor first choice. This comparison prices completed tasks, including abstentions.
 
-For an admissible trace extension, the expected reward from the increase in success probability must exceed the charge for added expected work to improve net utility, and paying for a probe that cannot change success strictly reduces utility. Proposition [@prop:decision-boundaries] in Section 4 states this boundary together with the nested-queue condition for Study II.
+For an admissible trace extension, the expected reward from the increase in success probability must exceed the charge for added expected work to improve net utility, and paying for a probe that cannot change success strictly reduces utility. [@prop:decision-boundaries] in the Discussion states this boundary together with the nested-queue condition for Study II.
 
 ### Transitive proof maintenance
 
@@ -48,7 +48,7 @@ For Study II, stress minus mechanism gain was −0.02741 (0.0135), and restorati
 
 ## Independent validation
 
-Both independent checks reduced their targeted failure costs under the simulated changes. Coverage depends on the completeness of the declared dependencies and on the menu of candidate terms. In Table [@tbl:validation], Study I measures net audited repair units per task and Study II measures penalized recheck cost per proof; a positive gain favors the proposed policy. Each row has 512 paired comparisons, and SE denotes the Monte Carlo standard error.
+Both independent checks reduced their targeted failure costs under the simulated changes. Coverage depends on the completeness of the declared dependencies and on the menu of candidate terms. In Table [-@tbl:validation], Study I measures net audited repair units per task and Study II measures penalized recheck cost per proof; a positive gain favors the proposed policy. Each row has 512 paired comparisons, and SE denotes the Monte Carlo standard error.
 
 | Study and setting | Gain | SE | Wins | Ties | Losses |
 |:---|---:|---:|---:|---:|---:|
@@ -79,7 +79,7 @@ An empirical audit would replay independently sampled revision pairs and compare
 
 ## Original public studies and paired uncertainty
 
-The original public studies each use 64 development worlds and 128 worlds in each of the mechanism and stress settings. Table [@tbl:paired-original] reports the paired contrast in raw score units. For Study I, the comparator is cache-directed dispatch and the proposed rule is scoped probe stop; the score measures net audited repair units per task, with higher scores preferred. For Study II, the comparator is direct invalidation and the proposed rule is transitive invalidation; the score measures recheck charge plus invalidity penalty per proof, with lower scores preferred. The difference subtracts the comparator from the proposed rule, and the last column counts identical scores.
+The original public studies each use 64 development worlds and 128 worlds in each of the mechanism and stress settings. Table [-@tbl:paired-original] reports the paired contrast in raw score units. For Study I, the comparator is cache-directed dispatch and the proposed rule is scoped probe stop; the score measures net audited repair units per task, with higher scores preferred. For Study II, the comparator is direct invalidation and the proposed rule is transitive invalidation; the score measures recheck charge plus invalidity penalty per proof, with lower scores preferred. The difference subtracts the comparator from the proposed rule, and the last column counts identical scores.
 
 | Study and setting | Comparator | Proposed | Difference | Paired SE | Ties |
 |:---|---:|---:|---:|---:|---:|
@@ -96,19 +96,19 @@ Under Study I stress, the proposed rule improved the score in 119 stress worlds 
 
 ![Squares show the original 128 public pairs and circles the independent 512-pair validation. Whiskers extend 1.96 paired standard errors either side of each mean. Panels use different units.](figures/paired.png){#fig:paired width=100% fig-alt="Two-panel paired-estimate figure oriented so positive favors the proposed rule. Panel A Study I shows mechanism and stress gains for the original 128 pairs and independent 512 pairs in net audited repair units per task; panel B Study II shows the same for penalized recheck cost per proof, with squares for original pairs, circles for validation, purple for mechanism, and amber for stress, and 95 percent normal whiskers."}
 
-In [@fig:paired], squares show the original 128 pairs and circles the 512 new pairs, and panels use different units. A positive value favors the proposed policy after orienting each outcome to its preferred direction. Intervals describe Monte Carlo uncertainty under each specified generator. Reusing a seed across settings need not preserve every draw when program branches change, and the intervals do not address model misspecification, repeated comparisons, or uncertainty about real population parameters. A tie in a finite simulation leaves open differences on other histories.
+In Figure [-@fig:paired], squares show the original 128 pairs and circles the 512 new pairs, and panels use different units. A positive value favors the proposed policy after orienting each outcome to its preferred direction. Intervals describe Monte Carlo uncertainty under each specified generator. Reusing a seed across settings need not preserve every draw when program branches change, and the intervals do not address model misspecification, repeated comparisons, or uncertainty about real population parameters. A tie in a finite simulation leaves open differences on other histories.
 
 ### Posterior predictive comparison
 
-A score improvement counts as a win. We estimate the chance of a decisive pair and, conditional on a difference, the chance of a win. Both probabilities have independent symmetric beta priors with half-unit shapes. Table [@tbl:posterior] gives the posterior predictive probability of a win in a fresh simulation under each setting; when every pair ties, the conditional win probability stays at its prior.
+A score improvement counts as a win. We estimate the chance of a decisive pair and, conditional on a difference, the chance of a win. Both probabilities have independent symmetric beta priors with half-unit shapes. Table [-@tbl:posterior] gives the posterior predictive probability of a win in a fresh simulation under each setting; when every pair ties, the conditional win probability stays at its prior.
 
-For the magnitude comparison we orient each score difference $g$ so positive favors the proposal. We keep the same seed label $i$ across the two settings and calculate the shift contrast in [@eq:shift-contrast]:
+For the magnitude comparison we orient each score difference $g$ so positive favors the proposal. We keep the same seed label $i$ across the two settings and calculate the shift contrast in Equation [-@eq:shift-contrast]:
 
 $$
 s_i=g_{i,\mathrm{stress}}-g_{i,\mathrm{mechanism}}.
 $$ {#eq:shift-contrast}
 
-Shift is the mean of the changes $s_i$ in [@eq:shift-contrast] in each study’s own score units. SD is the posterior standard deviation of the mean under uniform simplex weights on the observed seed labels; it describes sensitivity to their relative weights and cannot capture outcomes absent from the simulations.
+Shift is the mean of the changes $s_i$ in Equation [-@eq:shift-contrast] in each study’s own score units. SD is the posterior standard deviation of the mean under uniform simplex weights on the observed seed labels; it describes sensitivity to their relative weights and cannot capture outcomes absent from the simulations.
 
 | Study | Mechanism | Stress | Shift | SD |
 |:---|---:|---:|---:|---:|
@@ -125,7 +125,7 @@ The fixture-level experiments inspect the mechanism behind the modeled scores. T
 
 ### Scope-aware dispatch on held-out menus
 
-Module A supplies a fresh diagnostic, while module B varies the inventory. Table [@tbl:heldout-modules] counts successful repairs under retrieval ranking, unfiltered diagnostics, scope filtering, and filtering with probes.
+Module A supplies a fresh diagnostic, while module B varies the inventory. Table [-@tbl:heldout-modules] counts successful repairs under retrieval ranking, unfiltered diagnostics, scope filtering, and filtering with probes.
 
 | Module | Worlds | Retrieval | Unfiltered | Filtered | With probes |
 |:--|--:|--:|--:|--:|--:|
@@ -138,13 +138,13 @@ Held-out menus contain zero, one, and two valid alternatives in 46, 42, and 40 w
 
 ![Mean audited repair per held-out world across 128 worlds. Higher values are preferred. The first two rows form the paired comparison.](figures/panel-7.png){#fig:panel7 width=94% fig-alt="Held-out policy means with 95 percent intervals across 128 worlds: diagnostic 0.5625, provenance 0.6094, rank 0.5703, scoped 0.6094. Paired provenance minus diagnostic contrast is 0.0469 (SE 0.0188), with 6 favorable, 122 tied, and 0 adverse worlds."}
 
-The preassigned contrast in [@fig:panel7] subtracts the mean for `diagnostic` from the mean for `provenance` within matched worlds. The endpoints measure audited repair per world. The ordered ledgers retain ties and the scores of the alternative policies. Apparent differences across the opening plates and this comparison may reflect different environments or different outcome definitions.
+The preassigned contrast in Figure [-@fig:panel7] subtracts the mean for `diagnostic` from the mean for `provenance` within matched worlds. The endpoints measure audited repair per world. The ordered ledgers retain ties and the scores of the alternative policies. Apparent differences across the opening plates and this comparison may reflect different environments or different outcome definitions.
 
 In the two-candidate control, a stale missing-name mark demotes the first choice under unfiltered scheduling, whereas filtering preserves that choice. A current missing-name mark still demotes it, and a nominally successful receipt from the old scope cannot trigger an acceptance. These controls match the hand-computed microcase values in `evidence/generative.json`.
 
 ### Fixture audit and call ceiling
 
-Lean accepted all six retained original proofs with no axioms. The intentionally broken expressions produced two unknown-name diagnostics and four type-mismatch diagnostics; mutation labels subdivide those four type mismatches into changes to result type and argument order. The normalized diagnostic alone cannot distinguish these latter classes. Table [@tbl:pilot-summary] reports the matched execution.
+Lean accepted all six retained original proofs with no axioms. The intentionally broken expressions produced two unknown-name diagnostics and four type-mismatch diagnostics; mutation labels subdivide those four type mismatches into changes to result type and argument order. The normalized diagnostic alone cannot distinguish these latter classes. Table [-@tbl:pilot-summary] reports the matched execution.
 
 | Failure | Cases | R repairs | D repairs | R checks | D checks |
 |---|---:|---:|---:|---:|---:|
@@ -155,7 +155,7 @@ Lean accepted all six retained original proofs with no axioms. The intentionally
 
 : Frozen fixture audit under the eight-check limit. R denotes retrieval scheduling and D denotes diagnostic scheduling; each check is one candidate check per fixture. {#tbl:pilot-summary}
 
-The repair difference is $0$ at the eight-check limit [@tbl:pilot-summary]. The diagnostic policy uses four fewer checks overall, saving two checks on each missing-name fixture; the other four paired call differences are zero. No run timed out or exhausted the budget. Retrieval dispatches four candidates whose dependency has already produced the same unknown-name diagnostic, while diagnostic scheduling dispatches none in these fixtures.
+The repair difference is $0$ at the eight-check limit (Table [-@tbl:pilot-summary]). The diagnostic policy uses four fewer checks overall, saving two checks on each missing-name fixture; the other four paired call differences are zero. No run timed out or exhausted the budget. Retrieval dispatches four candidates whose dependency has already produced the same unknown-name diagnostic, while diagnostic scheduling dispatches none in these fixtures.
 
 | Call cap | Both | D only | R only | Neither | R checks | D checks |
 |---|---:|---:|---:|---:|---:|---:|
@@ -165,11 +165,11 @@ The repair difference is $0$ at the eight-check limit [@tbl:pilot-summary]. The 
 
 : Paired repair frontier by checker call ceiling. “D only” counts fixtures repaired only by diagnostic scheduling, “R only” those repaired only by retrieval, and “Neither” those unrepaired by either policy at that ceiling. {#tbl:ceiling-frontier}
 
-At one call the diagnostic policy gains two accepted repairs at equal total checks [@tbl:ceiling-frontier]. At two calls it retains that two-repair advantage and saves two checks. Both exclusive repairs at each ceiling are absent-name cases. The four remaining cases need two calls under either policy, and no ceiling favors retrieval on a paired fixture. From three calls onward the repair difference vanishes, while diagnostic scheduling still saves four checks.
+At one call the diagnostic policy gains two accepted repairs at equal total checks (Table [-@tbl:ceiling-frontier]). At two calls it retains that two-repair advantage and saves two checks. Both exclusive repairs at each ceiling are absent-name cases. The four remaining cases need two calls under either policy, and no ceiling favors retrieval on a paired fixture. From three calls onward the repair difference vanishes, while diagnostic scheduling still saves four checks.
 
 ![Diagnostic scheduling gains 2 extra accepted repairs at call ceilings 1–2, the repair advantage vanishes from ceiling 3, and 4 checks remain saved at the full ceiling.](figures/panel-5.png){#fig:panel5 width=94% fig-alt="Robustness panel. Left: extra accepted repairs (diagnostic minus retrieval) across call ceilings 1 through 8 equal +2 at ceilings 1 and 2 and 0 thereafter. Right: total checks charged across 6 fixtures are retrieval versus diagnostic 6 vs 6 at cap 1, 12 vs 10 at cap 2, and 14 vs 10 at caps 3 and 8. Complete fixture census, no sampling uncertainty."}
 
-Figure [@fig:panel5] connects the ceiling table to the robustness analysis in `evidence/robustness.json`: the largest diagnostic gain is two repairs at ceilings 1 and 2, and diagnostic scheduling saves four checks at the full eight-check ceiling.
+Figure [-@fig:panel5] connects the ceiling table to the robustness analysis in `evidence/robustness.json`: the largest diagnostic gain is two repairs at ceilings 1 and 2, and diagnostic scheduling saves four checks at the full eight-check ceiling.
 
 ### Rank and information controls
 
@@ -177,11 +177,11 @@ Across 20 within-theorem orders, uniform ranking gives an expected total of 10 r
 
 ### Optional sensing control
 
-At the base fees the best fixed schedule scored 0.301826 nats and the conditional rule scored 0.301826 nats. No grid point gave a measurable reduction from conditioning the last purchase on the first outcome. These scores concern prediction of the binary state under the specified channels and cannot be converted to the domain outcome. The acquisition model uses the expected terminal loss in [@eq:terminal-value]; its exact enumeration leaves no sampling error, and its conclusions depend on the stated channels and prices.
+At the base fees the best fixed schedule scored 0.301826 nats and the conditional rule scored 0.301826 nats. No grid point gave a measurable reduction from conditioning the last purchase on the first outcome. These scores concern prediction of the binary state under the specified channels and cannot be converted to the domain outcome. The acquisition model uses the expected terminal loss in Equation [-@eq:terminal-value]; its exact enumeration leaves no sampling error, and its conclusions depend on the stated channels and prices.
 
 ### What each diagnostic stream contributes
 
-The fresh check table includes 26 outcomes from six originals, six broken proofs, and 14 candidate terms. Six candidates prove their corresponding targets with empty transitive axiom sets. The remaining paths use their cached observed diagnostic class and dependency. Across both modules, the permutation census contains 20 orders. Table [@tbl:ablation] reports the equal-weight problem average of [@eq:verified-prefix-share] under the four observation rules.
+The fresh check table includes 26 outcomes from six originals, six broken proofs, and 14 candidate terms. Six candidates prove their corresponding targets with empty transitive axiom sets. The remaining paths use their cached observed diagnostic class and dependency. Across both modules, the permutation census contains 20 orders. Table [-@tbl:ablation] reports the equal-weight problem average of Equation [-@eq:verified-prefix-share] under the four observation rules.
 
 | Diagnostics | By one call | By two calls | By three calls |
 |---|---:|---:|---:|
@@ -192,13 +192,13 @@ The fresh check table includes 26 outcomes from six originals, six broken proofs
 
 : Problem-weighted verified repair prefix shares under four diagnostic observation rules and three call budgets. Each problem is weighted equally across its full set of retrieval orders. {#tbl:ablation}
 
-The table is identical within each module under equal weight per problem [@tbl:ablation]. Figure [@fig:panel6] plots the same shares across call budgets. Later feedback cannot affect the first decision. At the two-call budget it closes the gap on the same orders where the initial diagnostic would have helped, so availability of both streams has no additional effect at that budget. The per-candidate outputs and per-arm attempts are retained in the verified ablation evidence (`evidence/extension.json`).
+The table is identical within each module under equal weight per problem (Table [-@tbl:ablation]). Figure [-@fig:panel6] plots the same shares across call budgets. Later feedback cannot affect the first decision. At the two-call budget it closes the gap on the same orders where the initial diagnostic would have helped, so availability of both streams has no additional effect at that budget. The per-candidate outputs and per-arm attempts are retained in the verified ablation evidence (`evidence/extension.json`).
 
 ::: {#ex:missing-name-replay .example title="One rejected check reveals a shared absent name"}
 In A-name with the original rank order, the first two terms use `RepairA.oldNamed` and fail with an unknown-name diagnostic. The third uses `RepairA.named` and proves the target. Showing the initial diagnostic makes the third candidate the first attempt. Showing only later feedback allows the first rejection to demote the second candidate. With both streams masked, the two-call prefix checks the two rejected terms.
 :::
 
-Example [@ex:missing-name-replay] illustrates why the later-only and both-stream arms coincide at two calls: one paid rejection already identifies the absent head for the following decision.
+[@ex:missing-name-replay] illustrates why the later-only and both-stream arms coincide at two calls: one paid rejection already identifies the absent head for the following decision.
 
 ![Each problem is weighted equally across its full set of retrieval orders (20 orders across 6 problems). The original failure and later diagnostics were masked independently.](figures/panel-6.png){#fig:panel6 width=94% fig-alt="Ablation dot plot of acceptance shares by observation arm at 1, 2, and 3 calls. At one call neither stream gives 4/9 (44.4 percent), initial only 2/3 (66.7 percent), later only 4/9 (44.4 percent), and both 2/3 (66.7 percent); at two calls neither gives 8/9 (88.9 percent) and all other arms give 1 (100 percent); at three calls all arms give 1. Complete enumeration, no sampling error."}
 
@@ -212,11 +212,11 @@ Example [@ex:missing-name-replay] illustrates why the later-only and both-stream
 
 : First and cumulative acceptance shares across all 12 retrieval orders of the two rename inventories under fresh, masked, and stale initial diagnostics. {#tbl:stale-namespace}
 
-The shares in [@tbl:stale-namespace] cover all 12 orders across the two rename inventories. In each stale arm a current rejection exposes the unavailable dependency, so subsequent scheduling can demote the invalid candidates too. Stable rank order then determines which marked candidate comes next. At ceiling three, each arm accepts the same term with an empty transitive axiom audit. The two-call deficit reflects scheduling with stale information under the same current verification gate, consistent with [@prop:stale-demotion] and [@prop:stale-mark-inert].
+The shares in Table [-@tbl:stale-namespace] cover all 12 orders across the two rename inventories. In each stale arm a current rejection exposes the unavailable dependency, so subsequent scheduling can demote the invalid candidates too. Stable rank order then determines which marked candidate comes next. At ceiling three, each arm accepts the same term with an empty transitive axiom audit. The two-call deficit reflects scheduling with stale information under the same current verification gate, consistent with [@prop:stale-demotion] and [@prop:stale-mark-inert].
 
 ## Exploratory sensitivity analyses
 
-We chose the following diagnostics after examining the registered outcomes. All calculations reuse the public labels. The comparisons describe what happens inside the simulators and supply no independent replication. Figure [@fig:sensitivity] displays the two single-factor grids described by cross-study interaction analyses.
+We chose the following diagnostics after examining the registered outcomes. All calculations reuse the public labels. The comparisons describe what happens inside the simulators and supply no independent replication. Figure [-@fig:sensitivity] displays the two single-factor grids described by cross-study interaction analyses.
 
 ### Changing two assumptions together
 
@@ -226,11 +226,11 @@ $$
 I_i = [g_i(a_1,b_1)-g_i(a_0,b_1)]-[g_i(a_1,b_0)-g_i(a_0,b_0)].
 $$ {#eq:twofactors}
 
-The interaction in [@eq:twofactors] has the units of gain. We average it over 512 labels and calculate the standard error from the paired interactions. A small interaction can coexist with different gains throughout the grid. In a sequential simulation the same random stream can yield a different event sequence after the first parameter change.
+The interaction in Equation [-@eq:twofactors] has the units of gain. We average it over 512 labels and calculate the standard error from the paired interactions. A small interaction can coexist with different gains throughout the grid. In a sequential simulation the same random stream can yield a different event sequence after the first parameter change.
 
 ### Audited repair yield
 
-Do additional repair attempts still help when cached diagnostics remain current more often? The proposal `scoped_probe_stop` competes with `cache_directed`, and gain is measured in net audited repair units per task. The two gain columns of Table [@tbl:exploratory-primary] vary `stale_rate`.
+Do additional repair attempts still help when cached diagnostics remain current more often? The proposal `scoped_probe_stop` competes with `cache_directed`, and gain is measured in net audited repair units per task. The two gain columns of Table [-@tbl:exploratory-primary] vary `stale_rate`.
 
 | Budget | Original 0.9, gain (SE) | Alternate 0.25, gain (SE) |
 | --- | --- | --- |
@@ -240,13 +240,13 @@ Do additional repair attempts still help when cached diagnostics remain current 
 
 : Exploratory budget sweep for Study I at the original stress stale rate (0.9) and the alternative stale rate (0.25), on the 512 public labels. {#tbl:exploratory-primary}
 
-The original endpoint change was −0.066797 (0.0095191), and the alternative change was −0.014844 (0.0046525). Their paired interaction in [@eq:twofactors] was 0.051953 (0.0084845) in the same units. At the original setting of the second parameter, moving between endpoints changed the released observations for 0 labels, the pair of policy outputs for 45, and the pair of scores for 45. The gain changed for 45 labels, and the winning policy switched strictly for 0. A policy output can include a probability even when the terminal action stays the same.
+The original endpoint change was −0.066797 (0.0095191), and the alternative change was −0.014844 (0.0046525). Their paired interaction in Equation [-@eq:twofactors] was 0.051953 (0.0084845) in the same units. At the original setting of the second parameter, moving between endpoints changed the released observations for 0 labels, the pair of policy outputs for 45, and the pair of scores for 45. The gain changed for 45 labels, and the winning policy switched strictly for 0. A policy output can include a probability even when the terminal action stays the same.
 
 The extra budget unit from four to five changes no mean advantage, while six units narrow the advantage of stopping after a scoped probe, especially with stale diagnostics. A budget sweep that skips five misses this plateau. Probe and check charges should remain separate when assessing real proof workloads.
 
 ### Recheck cost saved
 
-Does a denser dependency graph amplify sensitivity to missing links? The proposal `transitive_invalidation` competes with `direct_invalidation`, and gain is measured in recheck charge plus invalidity penalty per proof. The two gain columns of Table [@tbl:exploratory-secondary] vary `edge_rate`.
+Does a denser dependency graph amplify sensitivity to missing links? The proposal `transitive_invalidation` competes with `direct_invalidation`, and gain is measured in recheck charge plus invalidity penalty per proof. The two gain columns of Table [-@tbl:exploratory-secondary] vary `edge_rate`.
 
 | Omission rate | Original 0.62, gain (SE) | Alternate 0.95, gain (SE) |
 | --- | --- | --- |
@@ -258,7 +258,7 @@ Does a denser dependency graph amplify sensitivity to missing links? The proposa
 
 : Exploratory omission-rate sweep for Study II at the original stress edge rate (0.62) and the denser alternative (0.95), on the 512 public labels. {#tbl:exploratory-secondary}
 
-The original endpoint change was −0.016667 (0.0090288), and the alternative change was −0.060061 (0.012979). Their paired interaction in [@eq:twofactors] was −0.043394 (0.0085796) in the same units. At the original setting of the second parameter, moving between endpoints changed the released observations for 489 labels, the pair of policy outputs for 477, and the pair of scores for 477. The gain changed for 365 labels, and the winning policy switched strictly for 15. A policy output can include a probability even when the terminal action stays the same.
+The original endpoint change was −0.016667 (0.0090288), and the alternative change was −0.060061 (0.012979). Their paired interaction in Equation [-@eq:twofactors] was −0.043394 (0.0085796) in the same units. At the original setting of the second parameter, moving between endpoints changed the released observations for 489 labels, the pair of policy outputs for 477, and the pair of scores for 477. The gain changed for 365 labels, and the winning policy switched strictly for 15. A policy output can include a probability even when the terminal action stays the same.
 
 Restoring missing links makes the policies disagree more frequently while the value of transitive invalidation falls. The decline is larger with denser imports. Counting extra rechecks alone would fail to capture the balance between avoided invalidity and additional cost.
 
@@ -266,22 +266,22 @@ Restoring missing links makes the policies disagree more frequently while the va
 
 ### Recovery value and concentration of a strict lead
 
-Let $g$ denote mean gain and $r$ the proposed policy’s mean recovery loss minus the baseline’s. A nonnegative weight $t$ converts recovery units into score units. For the hypothetical tradeoff in [@eq:recoverysign],
+Let $g$ denote mean gain and $r$ the proposed policy’s mean recovery loss minus the baseline’s. A nonnegative weight $t$ converts recovery units into score units. For the hypothetical tradeoff in Equation [-@eq:recoverysign],
 
 $$
 U(t)=g-tr,\qquad
 (\forall t\geq 0,\ U(t)>0)\ \Longleftrightarrow\ (g>0\ \land\ r\leq 0).
 $$ {#eq:recoverysign}
 
-The equivalence in [@eq:recoverysign] follows by testing zero and allowing arbitrarily large weights. Recovery may already contribute to the primary score; the weight measures an additional preference and needs a separate justification before practical use.
+The equivalence in Equation [-@eq:recoverysign] follows by testing zero and allowing arbitrarily large weights. Recovery may already contribute to the primary score; the weight measures an additional preference and needs a separate justification before practical use.
 
-For the concentration of a strict lead, orient individual contributions $x_i$ toward the leading arm. For any threshold $z\geq 0$, removing a set $D$ of at most $k$ labels discards a total bounded in [@eq:omitpairs]:
+For the concentration of a strict lead, orient individual contributions $x_i$ toward the leading arm. For any threshold $z\geq 0$, removing a set $D$ of at most $k$ labels discards a total bounded in Equation [-@eq:omitpairs]:
 
 $$
 \sum_{i\in D} x_i\ \leq\ kz+\sum_i\max(0,x_i-z).
 $$ {#eq:omitpairs}
 
-Each term in [@eq:omitpairs] is at most its capped part plus the positive excess, and sorting contributions from largest to smallest attains the worst removal. We report the smallest prefix that can erase the lead while retaining at least one label. A zero denotes an initial tie; if every pair favors one policy, no such prefix exists. The bound holds regardless of the probability that a particular pair goes missing.
+Each term in Equation [-@eq:omitpairs] is at most its capped part plus the positive excess, and sorting contributions from largest to smallest attains the worst removal. We report the smallest prefix that can erase the lead while retaining at least one label. A zero denotes an initial tie; if every pair favors one policy, no such prefix exists. The bound holds regardless of the probability that a particular pair goes missing.
 
 | Setting | Study I omissions | Study II omissions |
 |:---|---:|---:|
@@ -291,7 +291,7 @@ Each term in [@eq:omitpairs] is at most its capped part plus the positive excess
 
 : Smallest targeted omission counts that can erase the lead in each setting, from `exploratory/margins.json`. A count of 490 means the advantage survives any 489 pairwise omissions. {#tbl:margins}
 
-Under stress, the proposed scheduler retains its score advantage after any 489 omissions from 512 paired tasks [@tbl:margins]. The corresponding guarantee for the cache policy covers 244 omissions. The first result concerns the modeled charge for work and gives no assurance that a particular proof will pass a kernel check. The accompanying Lean development proves the conditional inequalities and checks recorded comparisons; the proofs do not establish field validity or the appropriateness of any recovery weight.
+Under stress, the proposed scheduler retains its score advantage after any 489 omissions from 512 paired tasks (Table [-@tbl:margins]). The corresponding guarantee for the cache policy covers 244 omissions. The first result concerns the modeled charge for work and gives no assurance that a particular proof will pass a kernel check. The accompanying Lean development proves the conditional inequalities and checks recorded comparisons; the proofs do not establish field validity or the appropriateness of any recovery weight.
 
 ## What the evidence supports—and what it does not
 

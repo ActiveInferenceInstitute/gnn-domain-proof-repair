@@ -12,7 +12,7 @@ For Study II, propagating the visible manifest through all descendants reduces o
 
 ## Formal decision boundaries
 
-Two conditional statements connect the simulations to decision logic without claiming empirical validity. Proposition [@prop:decision-boundaries] states the conditions under which an informative probe or a wider verification queue lowers cost. Both are proved in `formal/Integrated.lean` for the displayed decision problems and are accompanied by boundary checks on the executable models.
+Two conditional statements connect the simulations to decision logic without claiming empirical validity. [@prop:decision-boundaries] states the conditions under which an informative probe or a wider verification queue lowers cost. Both are proved in `formal/Integrated.lean` for the displayed decision problems and are accompanied by boundary checks on the executable models.
 
 ::: {#prop:decision-boundaries .proposition title="Probe value and nested check-set monotonicity"}
 Consider an admissible trace extension that raises success probability from $p$ to $q$ while adding expected work $a>0$, with reward $r$ and charge $c$ per work unit. Net utility improves exactly when $(q-p)r>ac$; if the extension leaves success probability unchanged, it strictly reduces utility. Separately, let $Q\subseteq Q'$ be nested checked-node sets on the same fixed broken set $B$, with check price $c$ and invalidity penalty $\lambda$. Per-proof loss decreases under the wider set $Q'$ exactly when $c\,\lvert Q'\setminus Q\rvert < \lambda\,\lvert (B\setminus Q)\setminus(B\setminus Q')\rvert$.
