@@ -597,7 +597,7 @@ def panel6():
     ys = list(range(len(arms)))[::-1]
     colors = {"1": AMBER, "2": PURPLE, "3": TEAL}
     markers = {"1": "o", "2": "s", "3": "D"}
-    offsets = {"1": -0.16, "2": 0.0, "3": 0.16}
+    offsets = {"1": -0.27, "2": 0.0, "3": 0.27}
     for arm, y in zip(arms, ys, strict=True):
         pts = []
         for b in budgets:
@@ -611,13 +611,18 @@ def panel6():
                        edgecolor=colors[b], linewidth=1.8, zorder=3)
         ax.text(pts[0][0] - 2.0, y + offsets["1"] + 0.03, f"{pts[0][1]} ({pts[0][0]:.1f}%)",
                 ha="right", va="center", fontsize=8.6, color=AMBER)
-        label = f"{pts[1][1]} ({pts[1][0]:.1f}%)"
-        ax.text(pts[1][0] + 2.0, y + offsets["2"], label, ha="left", va="center",
+        label1 = f"{pts[1][1]} ({pts[1][0]:.1f}%)"
+        ax.text(pts[1][0] + 2.0, y + offsets["2"], label1, ha="left", va="center",
                 fontsize=8.6, color=PURPLE)
+        if pts[2][0] != pts[1][0]:
+            label2 = f"{pts[2][1]} ({pts[2][0]:.1f}%)"
+            ax.text(pts[2][0] + 2.0, y + offsets["3"], label2, ha="left", va="center",
+                    fontsize=8.6, color=TEAL)
     ax.axvline(100, color=INK, lw=0.9, ls=":")
     ax.set_yticks(ys, [display[a] for a in arms])
     ax.tick_params(axis="y", labelsize=10.0)
     ax.set_xlim(35, 114)
+    ax.set_ylim(-0.55, 3.55)
     ax.set_xticks([40, 60, 80, 100])
     ax.tick_params(axis="x", labelsize=8.6)
     ax.set_xlabel("Acceptance share under the call budget (%)", fontsize=9.7)
@@ -804,7 +809,7 @@ def paired_plot():
         fig,
         "READING NOTE",
         f"Squares mark original pairs; circles mark independent {val_n}-pair validation. Colour marks setting; panels use different units.",
-        0.155, 0.126, 0.099,
+        0.167, 0.138, 0.111,
     )
     footnote(
         fig,
@@ -875,7 +880,7 @@ def design_figure():
             "Shared context only: costs, interruptions, stale rates, and graph breakage are modeled, not measured in a repository.",
             fontsize=7.0, color=MUTED)
 
-    box(4, 28.0, 44.5, 40.5, edge=PURPLE)
+    box(4, 31.0, 44.5, 37.5, edge=PURPLE)
     ax.text(6.0, 64.8, spec1["name"], fontsize=9.8, weight="bold", color=PURPLE)
     y = 61.0
     for line in textwrap.wrap(spec1["question"], 58):
@@ -897,7 +902,7 @@ def design_figure():
             ax.text(6.0, y, wrapped, fontsize=6.9, color=INK)
             y -= 2.85
 
-    box(51.5, 28.0, 44.5, 40.5, edge=TEAL)
+    box(51.5, 31.0, 44.5, 37.5, edge=TEAL)
     ax.text(53.5, 64.8, spec2["name"], fontsize=9.8, weight="bold", color=TEAL)
     y = 61.0
     for line in textwrap.wrap(spec2["question"], 58):
@@ -925,7 +930,7 @@ def design_figure():
 
     box(4, 4.0, 92, 22.2, edge=AMBER, lw=1.2)
     ax.text(6.0, 23.9, "Evaluator, paired estimand, and evidence chain", fontsize=9.6, weight="bold", color=AMBER)
-    y = 21.5
+    y = 20.8
     bottom_lines = [
         "Policies observe only allowed inputs; the evaluator knows hidden truth and checks every score independently.",
         "Paired estimand: orient within-label differences so positive favors proposal; report mean paired difference with Monte Carlo SE.",
@@ -937,9 +942,9 @@ def design_figure():
     for line in bottom_lines:
         for wrapped in textwrap.wrap(line, 120) or [""]:
             ax.text(6.0, y, wrapped, fontsize=7.1, color=INK if not line.startswith("Boundary") else MUTED)
-            y -= 2.8
+            y -= 2.7
     for x0 in (24, 76):
-        ax.add_patch(FancyArrowPatch((x0, 27.5), (x0, 25.6), arrowstyle="-|>", mutation_scale=11,
+        ax.add_patch(FancyArrowPatch((x0, 30.7), (x0, 26.5), arrowstyle="-|>", mutation_scale=11,
                                      color=MUTED, linewidth=1.1))
     fig.text(0.03, 0.008,
              "Schematic is not drawn to scale · exact parameters and source paths are in the text and evidence registry.",
