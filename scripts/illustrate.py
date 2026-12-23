@@ -456,7 +456,7 @@ def panel5():
     extra = [row["diagnostic_only"] - row["retrieval_only"] for row in frontier]
     assert extra == panel["values"]
     pairs = frontier[0]["pairs"]
-    fig = plt.figure(figsize=(12, 6.2), dpi=180)
+    fig = plt.figure(figsize=(9.4, 5.0), dpi=200)
     header(
         fig,
         "FOLLOW-UP · CHECKER CEILING",
@@ -464,7 +464,7 @@ def panel5():
         panel["title"],
         f"{panel['unit']} · {pairs} paired fixtures per ceiling · complete fixture census, no sampling uncertainty",
     )
-    ax = fig.add_axes([0.07, 0.27, 0.44, 0.46])
+    ax = fig.add_axes([0.07, 0.29, 0.44, 0.42])
     ax.axvspan(0.55, 2.45, color=PURPLE_LIGHT, alpha=0.65, zorder=0)
     ax.vlines(budgets, 0, extra, color=PURPLE, lw=2.0, zorder=2)
     ax.scatter(budgets, extra, marker="s", s=66, color=PURPLE, zorder=3)
@@ -490,7 +490,7 @@ def panel5():
     ax.tick_params(length=0, pad=4)
     ax.set_title("Paired repair advantage by ceiling", loc="left", fontsize=10.8, weight="bold", pad=8)
 
-    axr = fig.add_axes([0.60, 0.27, 0.34, 0.46])
+    axr = fig.add_axes([0.60, 0.29, 0.34, 0.42])
     key_caps = [1, 2, 3, 8]
     rows = {row["budget"]: row for row in frontier}
     ys = list(range(len(key_caps)))[::-1]
@@ -514,12 +514,12 @@ def panel5():
     axr.grid(axis="x")
     axr.set_axisbelow(True)
     axr.tick_params(length=0, pad=4)
-    axr.set_title("Checks charged (triangles retrieval, squares diagnostic)", loc="left", fontsize=10.2, weight="bold", pad=8)
-    takeaway(fig, "ROBUSTNESS SUMMARY", rob["finding"], 0.195, 0.165, 0.135, color=PURPLE)
+    axr.set_title("Checks charged by policy", loc="left", fontsize=10.2, weight="bold", pad=8)
+    takeaway(fig, "ROBUSTNESS SUMMARY", rob["finding"], 0.215, 0.188, 0.162, color=PURPLE)
     footnote(
         fig,
         f"Prefix truncation of fixed traces · {pairs} fixtures · unchanged dispatch order and wall limits · source: evidence/robustness.json",
-        0.035,
+        0.022,
     )
     save(fig, "panel-5.png")
     caption = (
@@ -545,7 +545,7 @@ def panel6():
     arms = ["neither", "initial_only", "later_only", "both"]
     display = dict(zip(arms, plot["labels"], strict=True))
     budgets = ["1", "2", "3"]
-    fig = plt.figure(figsize=(12, 6.4), dpi=180)
+    fig = plt.figure(figsize=(9.4, 5.2), dpi=200)
     header(
         fig,
         "ABLATION · DIAGNOSTIC STREAMS",
@@ -553,7 +553,7 @@ def panel6():
         plot["title"],
         f"{plot['unit'].split(',')[0].capitalize()} within call budget · equal weight per problem · {orders} orders across {problems} problems",
     )
-    ax = fig.add_axes([0.14, 0.34, 0.76, 0.40])
+    ax = fig.add_axes([0.14, 0.35, 0.76, 0.39])
     ys = list(range(len(arms)))[::-1]
     colors = {"1": AMBER, "2": PURPLE, "3": TEAL}
     markers = {"1": "o", "2": "s", "3": "D"}
@@ -600,13 +600,12 @@ def panel6():
         "ABLATION SUMMARY",
         "At one call, initial-only and both-stream reach 2/3 while later-only and neither reach 4/9; by two calls every arm "
         "except fully masked reaches 1.",
-        0.185, 0.157, 0.128,
+        0.175, 0.149, 0.122,
     )
     footnote(
         fig,
-        f"Complete permutation census · equal weight per problem · {orders} orders across {problems} problems · "
-        "fractions are exact from evidence/extension.json · no sampling error",
-        0.033,
+        f"Complete permutation census · {problems} problems · {orders} orders · exact fractions from evidence/extension.json · no sampling error",
+        0.015,
     )
     save(fig, "panel-6.png")
     caption = (
@@ -631,7 +630,7 @@ def panel7():
     unit = gen["spec"]["unit"]
     plot_order = ["diagnostic", "provenance", "rank", "scoped"]
     labels = {k: k.replace("_", " ") for k in plot_order}
-    fig = plt.figure(figsize=(12, 6.2), dpi=180)
+    fig = plt.figure(figsize=(9.4, 5.0), dpi=200)
     header(
         fig,
         "GENERATIVE STUDY · HELD-OUT MODULE B",
@@ -639,7 +638,7 @@ def panel7():
         "Held-out performance across policies",
         f"{unit} · {n} held-out synthetic worlds · paired contrast provenance minus diagnostic",
     )
-    ax = fig.add_axes([0.18, 0.28, 0.60, 0.45])
+    ax = fig.add_axes([0.18, 0.29, 0.60, 0.43])
     ys = list(range(len(plot_order)))[::-1]
     colors = {"diagnostic": GRAY, "provenance": PURPLE, "rank": "#7c93a6", "scoped": TEAL}
     markers = {"diagnostic": "o", "provenance": "s", "rank": "^", "scoped": "D"}
@@ -671,20 +670,19 @@ def panel7():
     axr.text(0.5, 0.68, "provenance − diagnostic", ha="center", va="center", fontsize=7.8, color=INK)
     axr.text(0.5, 0.47, f"+{contrast['mean']:.4f}", ha="center", va="center", fontsize=17.0, weight="bold", color=PURPLE)
     axr.text(0.5, 0.30, f"paired SE {contrast['se']:.4f}", ha="center", va="center", fontsize=8.2, color=INK)
-    axr.text(0.5, 0.15, f"{contrast['favorable']} favorable · {contrast['ties']} ties · {contrast['adverse']} adverse",
-             ha="center", va="center", fontsize=7.4, color=MUTED)
+    axr.text(0.5, 0.16, f"{contrast['favorable']} favorable · {contrast['ties']} ties\n{contrast['adverse']} adverse",
+             ha="center", va="center", fontsize=7.0, color=MUTED)
     takeaway(
         fig,
         "HELD-OUT SUMMARY",
         f"The filtering-and-probes rule (provenance) matched scope filtering alone and exceeded unfiltered diagnostics by "
         f"{100 * contrast['mean']:.2f} percentage points (paired SE {100 * contrast['se']:.2f} points) across {n} held-out worlds.",
-        0.195, 0.163, 0.131,
+        0.195, 0.166, 0.138,
     )
     footnote(
         fig,
-        f"Module B held-out menus vary valid-alternative counts across worlds · {n} worlds · whiskers ±1.96 SE · "
-        "source: evidence/generative.json",
-        0.033,
+        f"Module B held-out menus vary valid-alternative counts · {n} worlds · whiskers ±1.96 SE · source: evidence/generative.json",
+        0.014,
     )
     save(fig, "panel-7.png")
     caption = (
@@ -717,7 +715,7 @@ def paired_plot():
             rows.append((phase_label, "original", orig["n"], sign * orig["delta"], orig["se"]))
             rows.append((phase_label, "independent", val["n"], val["gain"][0], val["gain"][1]))
         studies.append((design, title, direction_text, rows))
-    fig = plt.figure(figsize=(12.6, 7.8), dpi=180)
+    fig = plt.figure(figsize=(9.6, 6.2), dpi=200)
     header(
         fig,
         "PAIRED CONTRASTS · ORIGINAL AND INDEPENDENT",
@@ -725,7 +723,7 @@ def paired_plot():
         "Original and independent paired estimates",
         "Oriented so positive values favor the proposed rule in each study; whiskers show ±1.96 paired standard errors",
     )
-    axes = [fig.add_axes([0.125, 0.34, 0.335, 0.41]), fig.add_axes([0.60, 0.34, 0.335, 0.41])]
+    axes = [fig.add_axes([0.155, 0.34, 0.30, 0.40]), fig.add_axes([0.645, 0.34, 0.295, 0.40])]
     for idx, (ax, (design, title, direction_text, rows)) in enumerate(zip(axes, studies, strict=True)):
         ys = list(range(len(rows)))
         bound = max(abs(v) + 1.96 * se for *_, v, se in rows) or 1.0
@@ -740,8 +738,8 @@ def paired_plot():
                         markerfacecolor=color if filled else WHITE, markeredgecolor=color, markeredgewidth=1.6, zorder=3)
             ax.text(value, y - 0.30, f"+{value:.3f} (SE {se:.3f})", ha="center", va="bottom",
                     fontsize=7.4, color=color)
-        ax.set_yticks(ys, [f"{setting}\n{sample} (n={n})" for setting, sample, n, *_ in rows], fontsize=7.9)
-        ax.set_xlabel(f"Oriented paired difference · {design['unit']}\n({direction_text})", fontsize=8.5)
+        ax.set_yticks(ys, [f"{setting}\n{sample} ({n})" for setting, sample, n, *_ in rows], fontsize=7.6)
+        ax.set_xlabel(f"Oriented difference · {design['unit']}\n({direction_text})", fontsize=7.8)
         ax.grid(axis="x")
         ax.set_axisbelow(True)
         ax.tick_params(length=0, pad=4)
@@ -754,19 +752,18 @@ def paired_plot():
         Line2D([], [], color=PURPLE, lw=2, label="Mechanism"),
         Line2D([], [], color=AMBER, lw=2, label="Stress"),
     ]
-    fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, 0.185), ncol=4,
-               fontsize=8.0, handletextpad=0.4, columnspacing=1.4)
+    fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, 0.20), ncol=4,
+               fontsize=7.6, handletextpad=0.4, columnspacing=1.2)
     takeaway(
         fig,
         "READING NOTE",
-        "Squares mark original pairs; circles mark independent 512-pair validation. Colour marks setting; each panel has its own unit scale.",
-        0.145, 0.112, 0.082,
+        "Squares mark original pairs; circles mark independent 512-pair validation. Colour marks setting; panels use different units.",
+        0.155, 0.126, 0.099,
     )
     footnote(
         fig,
-        "Sources: evidence/primary.json, second.json, validation-primary.json, validation-second.json · "
-        "original n=128, validation n=512 per setting; 1.96 paired SE whiskers",
-        0.02,
+        "Sources: evidence/primary.json, second.json, validation-primary.json, validation-second.json · original n=128, validation n=512",
+        0.016,
     )
     save(fig, "paired.png")
     caption = (
@@ -804,101 +801,101 @@ def design_figure():
     p2 = spec2["parameters"]
     p2s = spec2["settings"]
 
-    fig = plt.figure(figsize=(12.2, 7.2), dpi=180)
+    fig = plt.figure(figsize=(8.4, 5.4), dpi=220)
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(0, 100)
     ax.set_ylim(0, 100)
     ax.axis("off")
-    fig.text(0.03, 0.965, "DESIGN AT A GLANCE · PROTOCOL SCHEMATIC", fontsize=9.8, weight="bold", color=PURPLE)
-    fig.text(0.97, 0.965, "PAPER 03 · FORMAL METHODS", ha="right", fontsize=9.2, family="DejaVu Sans Mono", color=INK)
-    fig.text(0.03, 0.918, "Two linked synthetic studies on one frozen Lean packet", fontsize=18.5, weight="bold", color=INK)
-    fig.text(0.03, 0.878,
-             "Values generated from studies/*/design.json, studies/*/protocol.json, evidence/extension.json, "
+    fig.text(0.03, 0.965, "DESIGN AT A GLANCE · PROTOCOL SCHEMATIC", fontsize=8.4, weight="bold", color=PURPLE)
+    fig.text(0.97, 0.965, "PAPER 03 · FORMAL METHODS", ha="right", fontsize=7.8, family="DejaVu Sans Mono", color=INK)
+    fig.text(0.03, 0.915, "Two linked synthetic studies on one frozen Lean packet", fontsize=14.4, weight="bold", color=INK)
+    fig.text(0.03, 0.872,
+             "Values generated from studies/*/design.json, protocol.json, evidence/extension.json, "
              "evidence/generative.json, and evidence/validation-summary.json",
-             fontsize=8.1, color=MUTED)
+             fontsize=6.8, color=MUTED)
 
-    def box(x, y, w, h, edge=PURPLE, lw=1.5):
+    def box(x, y, w, h, edge=PURPLE, lw=1.3):
         ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.25,rounding_size=0.9",
                                     facecolor=WHITE, edgecolor=edge, linewidth=lw))
 
-    box(4, 72.5, 92, 11.5, edge=INK, lw=1.2)
-    ax.text(6, 80.5, "Frozen authored Lean 4 packet", fontsize=11.2, weight="bold", color=INK)
-    ax.text(6, 76.7,
+    box(4, 73.5, 92, 11.5, edge=INK, lw=1.1)
+    ax.text(6, 81.4, "Frozen authored Lean 4 packet", fontsize=9.8, weight="bold", color=INK)
+    ax.text(6, 77.7,
             f"{len(modules)} modules · {goals} target lemmas · {total_terms} audited expressions "
-            f"({originals} originals accepted, {broken} mutations rejected, {candidates} candidate terms) · pinned kernel/axiom audit",
-            fontsize=8.5, color=INK)
-    ax.text(6, 74.0, "Shared context only: costs, interruptions, stale rates, and graph breakage are modeled, not measured in a repository.",
-            fontsize=8.0, color=MUTED)
+            f"({originals} originals accepted, {broken} rejected, {candidates} candidates)",
+            fontsize=7.6, color=INK)
+    ax.text(6, 75.0,
+            "Shared context only: costs, interruptions, stale rates, and graph breakage are modeled, not measured in a repository.",
+            fontsize=7.0, color=MUTED)
 
-    box(4, 30.5, 44.5, 38.0, edge=PURPLE)
-    ax.text(6.2, 65.2, spec1["name"], fontsize=11.0, weight="bold", color=PURPLE)
-    y = 61.5
-    for line in textwrap.wrap(spec1["question"], 70):
-        ax.text(6.2, y, line, fontsize=8.1, color=INK)
-        y -= 2.75
+    box(4, 28.0, 44.5, 40.5, edge=PURPLE)
+    ax.text(6.0, 64.8, spec1["name"], fontsize=9.8, weight="bold", color=PURPLE)
+    y = 61.0
+    for line in textwrap.wrap(spec1["question"], 58):
+        ax.text(6.0, y, line, fontsize=7.5, color=INK)
+        y -= 3.3
     lines1 = [
         f"Policies: {spec1['baseline']} → {spec1['proposal']}",
-        f"Worlds: {n_reg} paired registered labels per setting; {validation} independent validation pairs",
-        f"Shared labels: {', '.join(proto1['scenarios'])}",
-        f"Outcome: {spec1['unit']} (direction {spec1['direction']})",
-        f"Recovery: incidence of a missed attainable repair (unattainable = 0)",
-        f"Base: budget {p1['budget']}, stale {p1['stale_rate']}, inventory {p1['valid_inventory']}, reward {p1['reward']}, charge {p1['charge']}",
-        f"Stress: budget {p1s['stress']['budget']}, stale {p1s['stress']['stale_rate']}, inventory {p1s['stress']['valid_inventory']}; restored budget 6",
-        f"Held-out menu costs: probe {g['probe_cost']}, check {g['check_cost']}, work {g['work_budget']}, check cap {g['check_budget']}",
+        f"Worlds: {n_reg} paired labels/setting; {validation} independent",
+        f"Settings: {', '.join(proto1['scenarios'])}",
+        f"Outcome: {spec1['unit']} ({spec1['direction']})",
+        "Recovery: missed attainable repair incidence",
+        f"Stress: budget {p1s['stress']['budget']}, stale {p1s['stress']['stale_rate']}, inventory {p1s['stress']['valid_inventory']}",
+        f"Base: budget {p1['budget']}, stale {p1['stale_rate']}, inventory {p1['valid_inventory']}",
+        f"Menu: probe {g['probe_cost']}, check {g['check_cost']}, work {g['work_budget']}, cap {g['check_budget']}",
     ]
-    y -= 1.0
+    y -= 0.6
     for line in lines1:
-        for wrapped in textwrap.wrap(line, 74) or [""]:
-            ax.text(6.2, y, wrapped, fontsize=7.5, color=INK)
-            y -= 2.5
+        for wrapped in textwrap.wrap(line, 64) or [""]:
+            ax.text(6.0, y, wrapped, fontsize=6.9, color=INK)
+            y -= 2.85
 
-    box(51.5, 30.5, 44.5, 38.0, edge=TEAL)
-    ax.text(53.7, 65.2, spec2["name"], fontsize=11.0, weight="bold", color=TEAL)
-    y = 61.5
-    for line in textwrap.wrap(spec2["question"], 70):
-        ax.text(53.7, y, line, fontsize=8.1, color=INK)
-        y -= 2.75
+    box(51.5, 28.0, 44.5, 40.5, edge=TEAL)
+    ax.text(53.5, 64.8, spec2["name"], fontsize=9.8, weight="bold", color=TEAL)
+    y = 61.0
+    for line in textwrap.wrap(spec2["question"], 58):
+        ax.text(53.5, y, line, fontsize=7.5, color=INK)
+        y -= 3.3
     lines2 = [
         f"Policies: {spec2['baseline']} → {spec2['proposal']}",
-        f"Worlds: {proto2['n']} paired registered labels per setting; {validation} independent validation pairs",
-        f"Shared labels: {', '.join(proto2['scenarios'])}",
-        f"Outcome: {spec2['unit']} (direction {spec2['direction']}; oriented gain positive)",
-        f"Recovery: fraction of proof nodes left with invalid cached receipts",
-        f"Graph: {p2['nodes']} nodes, edge {p2['edge_rate']}, edit {p2['edit_rate']}, incompatible {p2['incompatible_rate']}, omission {p2['omission_rate']}",
-        f"Stress: edit {p2s['stress']['edit_rate']}, incompatible {p2s['stress']['incompatible_rate']}, omission {p2s['stress']['omission_rate']}; restored omission 0",
-        f"Prices: check {p2['check_price']}, invalidity penalty {p2['invalid_penalty']}; queued nodes assumed cleared",
+        f"Worlds: {proto2['n']} paired labels/setting; {validation} independent",
+        f"Settings: {', '.join(proto2['scenarios'])}",
+        f"Outcome: {spec2['unit']} ({spec2['direction']})",
+        "Recovery: fraction of nodes with invalid receipts",
+        f"Graph: {p2['nodes']} nodes, edge {p2['edge_rate']}, edit {p2['edit_rate']}",
+        f"Stress: edit {p2s['stress']['edit_rate']}, incompatible {p2s['stress']['incompatible_rate']}, omission {p2s['stress']['omission_rate']}",
+        f"Prices: check {p2['check_price']}, penalty {p2['invalid_penalty']}; restored omission 0",
     ]
-    y -= 1.0
+    y -= 0.6
     for line in lines2:
-        for wrapped in textwrap.wrap(line, 74) or [""]:
-            ax.text(53.7, y, wrapped, fontsize=7.5, color=INK)
-            y -= 2.5
+        for wrapped in textwrap.wrap(line, 64) or [""]:
+            ax.text(53.5, y, wrapped, fontsize=6.9, color=INK)
+            y -= 2.85
 
     for x0 in (24, 76):
-        ax.add_patch(FancyArrowPatch((x0, 72.2), (x0, 68.8), arrowstyle="-|>", mutation_scale=13,
-                                     color=MUTED, linewidth=1.3))
+        ax.add_patch(FancyArrowPatch((x0, 73.2), (x0, 69.2), arrowstyle="-|>", mutation_scale=11,
+                                     color=MUTED, linewidth=1.1))
 
-    box(4, 3.8, 92, 24.2, edge=AMBER, lw=1.4)
-    ax.text(6.2, 24.8, "Evaluator, paired estimand, and evidence chain", fontsize=10.8, weight="bold", color=AMBER)
-    y = 20.6
+    box(4, 4.0, 92, 22.2, edge=AMBER, lw=1.2)
+    ax.text(6.0, 23.9, "Evaluator, paired estimand, and evidence chain", fontsize=9.6, weight="bold", color=AMBER)
+    y = 21.5
     bottom_lines = [
         "Policies observe only allowed inputs; the evaluator knows hidden truth and checks every score independently.",
-        "Paired estimand: orient each within-label difference so positive favors proposal; report mean paired difference with Monte Carlo SE. "
-        "Settings share labels, so across-setting contrasts are not independent samples.",
-        f"Evidence chain: fixture audit ({originals} accepted originals) → pilot plates and ablation → public round ({n_reg} labels) → "
-        f"independent validation ({validation} pairs) → exploratory grids ({load('exploratory/primary.json')['n']} labels per cell) → Lean decision checks.",
-        "Boundary: authored Lean packet, synthetic menus and dependency graph, modeled costs and interruptions; no historical migration or real-library validation.",
+        "Paired estimand: orient within-label differences so positive favors proposal; report mean paired difference with Monte Carlo SE.",
+        f"Evidence: fixture audit ({originals} originals) → pilot plates/ablation → public round ({n_reg} labels) → "
+        f"independent validation ({validation} pairs) → exploratory grids ({load('exploratory/primary.json')['n']}/cell) → Lean checks.",
+        "Boundary: authored Lean packet, synthetic menus and graph, modeled costs and interruptions; no real-library validation.",
     ]
     for line in bottom_lines:
-        for wrapped in textwrap.wrap(line, 160) or [""]:
-            ax.text(6.2, y, wrapped, fontsize=7.9, color=INK if not line.startswith("Boundary") else MUTED)
-            y -= 2.85
+        for wrapped in textwrap.wrap(line, 120) or [""]:
+            ax.text(6.0, y, wrapped, fontsize=7.1, color=INK if not line.startswith("Boundary") else MUTED)
+            y -= 2.8
     for x0 in (24, 76):
-        ax.add_patch(FancyArrowPatch((x0, 30.0), (x0, 28.3), arrowstyle="-|>", mutation_scale=13,
-                                     color=MUTED, linewidth=1.3))
-    fig.text(0.03, 0.012,
+        ax.add_patch(FancyArrowPatch((x0, 27.5), (x0, 25.6), arrowstyle="-|>", mutation_scale=11,
+                                     color=MUTED, linewidth=1.1))
+    fig.text(0.03, 0.008,
              "Schematic is not drawn to scale · exact parameters and source paths are in the text and evidence registry.",
-             fontsize=7.8, color=MUTED)
+             fontsize=6.6, color=MUTED)
     save(fig, "figure-design.png")
     caption = (
         "Design and evidence-flow schematic for the two linked synthetic studies on the frozen authored Lean packet."
@@ -918,7 +915,7 @@ def sensitivity_figure():
     primary = load("exploratory/primary.json")
     second = load("exploratory/second.json")
     n_cells = primary["n"]
-    fig = plt.figure(figsize=(12.2, 7.4), dpi=180)
+    fig = plt.figure(figsize=(9.4, 6.2), dpi=200)
     fig.add_artist(Line2D([0.04, 0.96], [0.972, 0.972], color=PURPLE, lw=3.2, transform=fig.transFigure))
     fig.text(0.042, 0.94, "EXPLORATORY TWO-FACTOR SENSITIVITY GRIDS", color=PURPLE, fontsize=10.0, weight="bold")
     fig.text(0.958, 0.94, "NOT INDEPENDENT REPLICATIONS", ha="right", fontsize=8.8, family="DejaVu Sans Mono", color=INK)
@@ -943,15 +940,15 @@ def sensitivity_figure():
                         markeredgewidth=1.5, zorder=3)
             span = max(vals) - min(vals) or 1.0
             for x, v, s in zip(xs, vals, ses, strict=True):
-                dy = 0.085 * span if idx == 0 else -0.085 * span
+                dy = 0.11 * span if idx == 0 else -0.14 * span
                 ax.text(x, v + dy, f"{v:.3f}", ha="center", va="bottom" if idx == 0 else "top",
                         fontsize=7.0, color=colors[idx])
-            ax.text(len(levels) - 1 + 0.24, vals[-1], f"{study['nuisance'].replace('_', ' ')} {ctx:g}\n"
+            ax.text(len(levels) - 1 + 0.32, vals[-1], f"{study['nuisance'].replace('_', ' ')} {ctx:g}\n"
                     + ("original" if idx == 0 else "alternate"),
-                    ha="left", va="center", fontsize=7.2, color=colors[idx])
+                    ha="left", va="center", fontsize=7.0, color=colors[idx])
         ax.set_xticks(range(len(levels)), [f"{v:g}" for v in levels])
         ax.tick_params(axis="x", labelsize=8.2)
-        ax.set_xlim(-0.15, len(levels) - 1 + 1.30)
+        ax.set_xlim(-0.15, len(levels) - 1 + 1.55)
         ax.set_xlabel(xlabel, fontsize=9.0)
         ax.set_ylabel(ylabel, fontsize=8.2)
         ax.grid(axis="y")
@@ -974,10 +971,11 @@ def sensitivity_figure():
     inter1 = primary["interaction"]
     fig.text(
         0.095,
-        0.242,
+        0.252,
         f"Budget × stale-rate interaction: {inter1[0]:+.5f} (SE {inter1[1]:.6f})\n"
-        "4→6 endpoint change: −0.0668 (SE 0.00952) at 0.9; −0.01484 (SE 0.00465) at 0.25",
-        fontsize=7.4,
+        "4→6 endpoint change: −0.0668 (SE 0.00952) at 0.9\n"
+        "−0.01484 (SE 0.00465) at 0.25",
+        fontsize=7.2,
         color=MUTED,
         va="top",
     )
@@ -995,10 +993,11 @@ def sensitivity_figure():
     inter2 = second["interaction"]
     fig.text(
         0.58,
-        0.242,
+        0.252,
         f"Omission × edge-rate interaction: {inter2[0]:+.5f} (SE {inter2[1]:.6f})\n"
-        "0.45→0 endpoint change: −0.01667 (SE 0.00903) at 0.62; −0.06006 (SE 0.01298) at 0.95",
-        fontsize=7.4,
+        "0.45→0 endpoint change: −0.01667 (SE 0.00903) at 0.62\n"
+        "−0.06006 (SE 0.01298) at 0.95",
+        fontsize=7.2,
         color=MUTED,
         va="top",
     )
@@ -1007,13 +1006,13 @@ def sensitivity_figure():
         "SCOPE NOTE",
         "Both grids reuse the registered public labels and were selected after examining outcomes; positive gain favors "
         "the proposed policy in each study's units.",
-        0.175, 0.147, 0.119,
+        0.165, 0.138, 0.111,
     )
     footnote(
         fig,
         f"Exploratory analyses · {n_cells} paired labels per cell · no independent replication · "
         "source: exploratory/primary.json, exploratory/second.json",
-        0.018,
+        0.014,
     )
     save(fig, "figure-sensitivity.png")
     p_lo = min(c["gain"][0] for c in primary["cells"])

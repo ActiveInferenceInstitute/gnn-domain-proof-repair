@@ -23,7 +23,7 @@ rendering:
   section_breaks: false
   figure_height_fraction: 0.59
   front_matter_figure_height_fraction: 0.64
-  cover_height_fraction: 0.51
+  cover_height_fraction: 0.6
   include_date: false
 render:
   formats:
