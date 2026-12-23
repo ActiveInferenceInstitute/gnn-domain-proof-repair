@@ -152,12 +152,17 @@ def create() -> None:
     labels = prepare()
     aux = (ROOT / "output/pdf/_combined_manuscript.aux").read_text()
     pdf_order = re.findall(r"\\newlabel\{eq:([^}]+)\}\{\{(\d+)\}", aux)
-    html_order = re.findall(r'<span id="eq:([^"]+)">\s*<math display="block".*?\\qquad\{\((\d+)\)\}</annotation>', body, re.S)
+    html_order = re.findall(r'<span id="eq:([^"]+)">\s*<math\b[^>]*display="block"[^>]*>.*?\\qquad\{\((\d+)\)\}</annotation>', body, re.S)
     expected = [(key, str(index)) for index, key in enumerate(labels, 1)]
     if pdf_order != expected or html_order != expected or not labels:
         raise ValueError(("Display numbering disagreement", expected, pdf_order, html_order))
     pdf = ROOT / "output/pdf" / (ROOT.name + "_combined.pdf")
     printed = subprocess.check_output(["pdftotext", "-layout", str(pdf), "-"], text=True)
+    info = subprocess.check_output(["pdfinfo", str(pdf)], text=True)
+    match = re.search(r"^Pages:\s+(\d+)", info, re.M)
+    if not match or int(match.group(1)) < 1:
+        raise ValueError("Could not determine PDF page count")
+    pages = int(match.group(1))
     cover = printed.split("\f")[0]
     for field in (author["name"], author["affiliation"], contact, orcid, "DOI: " + status):
         if field not in cover:
@@ -174,8 +179,32 @@ def create() -> None:
             numbers[key] = f"{kind} {counts[kind]}"
             if f'id="{key}"' not in body or numbers[key] not in " ".join(body.split()) or numbers[key] not in " ".join(printed.split()):
                 raise ValueError(("Unresolved formal block",key,numbers[key]))
-    if not numbers or "[?]" in printed or re.search(r"@(?:eq|def|prop|thm|lem|ex|fig):",printed):
+    if not numbers or "[?]" in printed or re.search(r"@(?:eq|def|prop|thm|lem|ex|fig|tbl):",printed):
         raise ValueError("Unresolved reference or absent formalisms")
+
+    source_text = "\n".join(
+        path.read_text(encoding="utf-8") for path in sorted(PAPER.glob("0*.md"))
+    )
+    for key in sorted(
+        set(
+            re.findall(
+                r"#((?:def|prop|thm|lem|ex|claim|ax|cor|rem):[\w-]+)",
+                source_text,
+            )
+        )
+    ):
+        if not re.search(r"@" + re.escape(key) + r"(?![\w:-])", source_text):
+            raise ValueError(("Unreferenced formal block", key))
+    for key in sorted(set(labels)):
+        eq_key = key if key.startswith("eq:") else "eq:" + key
+        if not re.search(r"@" + re.escape(eq_key) + r"(?![\w:-])", source_text):
+            raise ValueError(("Unreferenced equation", eq_key))
+    for key in sorted(set(re.findall(r"#(tbl:[\w-]+)", source_text))):
+        if not re.search(r"@" + re.escape(key) + r"(?![\w:-])", source_text):
+            raise ValueError(("Unreferenced table", key))
+    for key in sorted(set(re.findall(r"#(fig:[\w-]+)", source_text))):
+        if not re.search(r"@" + re.escape(key) + r"(?![\w:-])", source_text):
+            raise ValueError(("Unreferenced figure", key))
     from PIL import Image
     for path in (PAPER / "figures").glob("*.png"):
         with Image.open(path) as img:
@@ -186,7 +215,7 @@ def create() -> None:
     missing = a.links - a.labels - {""}
     if (
         missing
-        or a.figures != (9 if (ROOT / "domain.json").is_file() else 8)
+        or a.figures != (11 if (ROOT / "domain.json").is_file() else 8)
         or re.search(r'@import|url\(\s*["\x27]?https?://', body)
     ):
         raise ValueError((missing, a.figures))
@@ -204,6 +233,7 @@ def create() -> None:
         "integration_sha256": digest(ROOT / "evidence/integration.json"),
         "offline_sha256": digest(path),
         "figures": a.figures,
+        "pages": pages,
         "mathml": a.maths,
         "numbered_equations": dict(expected),
         "contact": contact,

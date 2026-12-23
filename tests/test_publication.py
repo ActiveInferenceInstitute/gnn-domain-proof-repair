@@ -3,6 +3,8 @@
 from pathlib import Path
 import hashlib
 import json
+import re
+import subprocess
 import sys
 import tomllib
 import unittest
@@ -75,6 +77,67 @@ class PublicationTests(previous.PublicationTests):
             "components"
         ].items():
             self.assertEqual(hashlib.sha256((ROOT / p).read_bytes()).hexdigest(), h, p)
+
+    def test_manuscript_presentation_and_formal_inventory(self):
+        manuscript = ROOT / "docs/manuscript"
+        chapters = sorted(manuscript.glob("[0-9][0-9]_*.md"))
+        self.assertEqual([p.name[:2] for p in chapters], [f"{n:02d}" for n in range(6)])
+        plates = sorted(manuscript.glob("00[a-z]_plate.md"))
+        self.assertEqual(len(plates), 4)
+        text = "\n".join(p.read_text() for p in chapters + plates)
+        registry = json.loads((manuscript / "figures/figure_registry.json").read_text())
+        labels = {row["label"] for row in registry["figures"]}
+        self.assertEqual(len(labels), 10)
+        for label in labels:
+            self.assertRegex(text, r"\[-?@" + re.escape(label) + r"\]")
+            self.assertIn(f"{{#{label}", text)
+        formal = re.findall(r"#((?:def|prop|thm|lem|ex|cor|rem|claim|ax):[\w-]+)", text)
+        self.assertGreaterEqual(len(formal), 8)
+        self.assertIn("def:paired-estimand", formal)
+        self.assertIn("def:dependency-maintenance", formal)
+        self.assertIn("prop:stale-mark-inert", formal)
+        self.assertIn("prop:decision-boundaries", formal)
+        for key in formal:
+            self.assertRegex(text, r"@" + re.escape(key) + r"(?![\w:-])")
+        equations = re.findall(r"\{#eq:([\w-]+)\}", text)
+        self.assertGreaterEqual(len(equations), 12)
+        for key in equations:
+            self.assertRegex(text, r"@eq:" + re.escape(key) + r"(?![\w:-])")
+        tables = re.findall(r"\{#(tbl:[\w-]+)\}", text)
+        self.assertGreaterEqual(len(tables), 10)
+        for key in tables:
+            self.assertRegex(text, r"@" + re.escape(key) + r"(?![\w:-])")
+        self.assertNotRegex(text, r"\b(?:Definition|Proposition|Theorem|Lemma|Corollary|Remark|Axiom|Claim|Example) \d+\b")
+        self.assertRegex(text, r"::: \{#def:verified-prefix \.definition")
+        self.assertRegex(text, r"::: \{#prop:stale-demotion \.proposition")
+
+    def test_offline_receipt_pages(self):
+        receipt = json.loads((ROOT / "paper/receipt.json").read_bytes())
+        self.assertIsInstance(receipt.get("pages"), int)
+        self.assertGreater(receipt["pages"], 0)
+        pdf = ROOT / "paper/gnn-domain-proof-repair.pdf"
+        info = subprocess.check_output(["pdfinfo", str(pdf)], text=True)
+        self.assertEqual(
+            receipt["pages"], int(re.search(r"^Pages:\s+(\d+)", info, re.M).group(1))
+        )
+
+    def test_cover_and_figure_constraints(self):
+        import struct
+
+        figures = ROOT / "docs/manuscript/figures"
+        for path in sorted(figures.glob("*.png")):
+            header = path.read_bytes()[:24]
+            self.assertEqual(header[:8], b"\x89PNG\r\n\x1a\n")
+            width, height = struct.unpack(">II", header[16:24])
+            self.assertGreaterEqual(width, 1800, path.name)
+            self.assertGreater(height, 600, path.name)
+        cover = json.loads((ROOT / "publication.json").read_bytes())["alt"]
+        config = (ROOT / "docs/manuscript/config.yaml").read_text()
+        self.assertIn(cover, config.replace("'", ""))
+        self.assertIn("Graphical abstract", cover)
+        self.assertIn("512", cover)
+        self.assertIn("SE", cover)
+        self.assertIn("no real-library validation", cover)
 
 
 if __name__ == "__main__":
