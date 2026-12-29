@@ -14,7 +14,11 @@ How do scope checks and abstention affect repair when a cached diagnostic is sta
 
 Match diagnostic scope before exclusion, run bounded fresh existence probes, and stop if every head is excluded. The score measures net audited repair units per task. Higher raw scores are better.
 
-[Design](studies/primary/discussion.md) · [GNN model](studies/primary/model.gnn.md) · [Operators](studies/primary/operators.py) · [Settings](settings/primary.json) · [Earlier results](evidence/primary.json) · [Validation results](evidence/validation-primary.json)
+[Design](studies/primary/discussion.md) · [GNN model](studies/primary/model.gnn.md) · [Sequential operators](studies/primary/sequential.py) · [Frozen operators](studies/primary/operators.py) · [Settings](settings/primary.json) · [Earlier results](evidence/primary.json) · [Validation results](evidence/validation-primary.json)
+
+For new policy work, run the [sequential trace](examples/README.md) with `python3.15 examples/trace.py primary`. It starts with a scoped diagnostic and candidate metadata, then charges for each probe or check before releasing its result. Each arm has its own input digest.
+
+The frozen replay supplies the results of every possible probe and check in the initial observation. The original policies restrict which fields they use, but the shared input digest covers the whole packet. Keep the original commands for reproducing the archived results.
 
 ## Transitive proof maintenance
 
@@ -24,7 +28,7 @@ Propagate changed imports across the visible dependency graph before scheduling 
 
 [Design](studies/second/discussion.md) · [GNN model](studies/second/model.gnn.md) · [Operators](studies/second/operators.py) · [Settings](settings/second.json) · [Earlier results](evidence/second.json) · [Validation results](evidence/validation-second.json)
 
-Both studies use paired synthetic worlds. Keep their units separate. Each policy acts on the observations it can access by the decision deadline. The evaluator can use hidden states when scoring those choices. A tied score can arise even when the actions differ.
+Both studies use paired synthetic worlds. Keep their units separate. The evaluator can use hidden states when scoring choices. A tied score can arise even when the actions differ.
 
 [Research context](studies/synthesis.md) · [Formal assumptions](formal/README.md) · [Shared methods](https://github.com/ActiveInferenceInstitute/gnn-research) · [Independent checks](https://github.com/ActiveInferenceInstitute/gnn-benchmarks)
 
