@@ -7,13 +7,15 @@ from copy import deepcopy
 from dataclasses import replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 from score_domain import encode as score_bytes
 from score_domain import score
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
+sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 
+import experiment  # noqa: E402
 from gnn_proof_repair.domain import encode, fingerprint, load, simulate  # noqa: E402
 from gnn_proof_repair.policy import Observation, Suggestion, View, choose  # noqa: E402
 from gnn_proof_repair.verify import check, command  # noqa: E402
@@ -21,6 +23,53 @@ from gnn_proof_repair.verify import check, command  # noqa: E402
 CONFIG = ROOT / "fixtures" / "small.json"
 PRELUDE = "prelude\nimport Init.Prelude"
 GOAL = "(p : Prop) (h : p) : p"
+
+
+class TestPilotConfiguration(unittest.TestCase):
+    def test_valid_input_retains_the_registered_fixture_and_digest(self) -> None:
+        with patch("gnn_proof_repair.domain.command", side_effect=AssertionError):
+            self.assertEqual(experiment.load(CONFIG), load(CONFIG))
+
+    def test_valid_simulation_reaches_the_pinned_toolchain_lookup(self) -> None:
+        fixture = json.loads(CONFIG.read_bytes())
+        with patch("gnn_proof_repair.domain.command", side_effect=RuntimeError("lookup")) as lookup:
+            with self.assertRaisesRegex(RuntimeError, "lookup"):
+                experiment.simulate(CONFIG, 17)
+            lookup.assert_called_once_with(fixture["lean_toolchain"], fixture["lean_revision"])
+
+    def test_invalid_budgets_fail_before_fixture_reads_or_compiler_lookup(self) -> None:
+        literals = ("8.0", "8e0", "8.1", "7", "9", "true", "false", '"8"', "null", "[]", "{}")
+        message = "check_budget must be the JSON integer 8"
+        with TemporaryDirectory() as scratch, patch("gnn_proof_repair.domain.command") as lookup:
+            config = Path(scratch) / CONFIG.name
+            for literal in literals:
+                with self.subTest(literal=literal):
+                    config.write_text(
+                        '{"schema":"gnn-proof-repair/experiment-v1","check_budget":' + literal + "}"
+                    )
+                    with self.assertRaisesRegex(ValueError, message):
+                        experiment.load(config)
+                    with self.assertRaisesRegex(ValueError, message):
+                        experiment.simulate(config, 17)
+            lookup.assert_not_called()
+
+    def test_missing_budget_is_rejected(self) -> None:
+        with TemporaryDirectory() as scratch:
+            config = Path(scratch) / CONFIG.name
+            fixture = json.loads(CONFIG.read_bytes())
+            del fixture["check_budget"]
+            config.write_bytes(encode(fixture))
+            with self.assertRaisesRegex(ValueError, "check_budget must be the JSON integer 8"):
+                experiment.load(config)
+
+    def test_pinned_inventory_still_required(self) -> None:
+        with TemporaryDirectory() as scratch:
+            config = Path(scratch) / CONFIG.name
+            fixture = json.loads(CONFIG.read_bytes())
+            fixture["problems_sha256"] = "0" * 64
+            config.write_bytes(encode(fixture))
+            with self.assertRaisesRegex(ValueError, "Unreviewed v1"):
+                experiment.load(config)
 
 
 class TestChecker(unittest.TestCase):

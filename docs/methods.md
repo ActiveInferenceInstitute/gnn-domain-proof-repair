@@ -6,6 +6,8 @@ Each theorem belongs to one of two fixture modules. Each module contributes one 
 
 The reviewed implementation pins the v1 inventory of goals, original proof terms, candidates and both modules independently of the user-selected configuration. Editing a goal and updating its configuration hash still fails. An intentional new benchmark requires a separately reviewed version. The local package includes the evaluator fixtures for reproducibility. The policy receives only its immutable view. Anyone with access to the entire repository can see the answer key, so a blind competition would require a separate evaluator.
 
+The [pilot entry point](../experiment.py) requires the JSON integer `8` for `check_budget`. It rejects `8.0` and `8e0` before any compiler lookup. The [API guide](api/index.md) shows how to inspect the same fixture without running Lean. The [registered loader](../src/gnn_proof_repair/domain.py) retains its historical numeric comparison. Both [primary](../studies/primary/protocol.json) and [second](../studies/second/protocol.json) pin that code.
+
 ## Event and verification order
 
 1. Validate file digests and the pinned Lean executable. Shuffle the fixed problems using the supplied seed.
