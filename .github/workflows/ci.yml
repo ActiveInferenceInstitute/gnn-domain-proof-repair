@@ -6,7 +6,10 @@ permissions:
 on:
   push:
     branches: [main]
+    paths-ignore: ['**.md', 'docs/**']
   pull_request:
+    paths-ignore: ['**.md', 'docs/**']
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -15,37 +18,95 @@ concurrency:
 # The committed evidence reproduces byte-for-byte on macOS arm64; the Linux
 # runner recomputes it with last-digit differences, so the job runs where the
 # recorded bytes were produced. See the pull request for the finding.
+#
+# The elan home is cached per runner OS/arch and keyed on lean-toolchain. The
+# PR matrix legs run serially (max-parallel: 1) so the first leg installs the
+# pinned toolchain once and saves the cache, and the second leg restores it and
+# skips the download. If the cache is unavailable, the installer is the fallback.
 jobs:
   reference:
     name: reference (offline replay)
+    if: github.event_name != 'push'
     runs-on: macos-latest
     timeout-minutes: 15
     strategy:
-      fail-fast: false
+      fail-fast: true
+      max-parallel: 1
       matrix:
         python-version: ["3.14", "3.15"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          version: "0.13.7"
+          version: "0.13.12"
           python-version: ${{ matrix.python-version }}
           enable-cache: true
+      - name: Cache the elan toolchain
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.elan
+          key: elan-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}
+          restore-keys: |
+            elan-${{ runner.os }}-${{ runner.arch }}-
+      - name: Install elan
+        timeout-minutes: 5
+        run: |
+          if [ ! -x "$HOME/.elan/bin/elan" ]; then
+            curl --proto '=https' --tlsv1.2 -sSf https://elan.lean-lang.org/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+            sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          fi
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Install the pinned Lean toolchain
+        timeout-minutes: 10
+        run: elan toolchain install "$(cat lean-toolchain)"
       - name: Locked dependency set
         run: uv lock --check
-      - name: Install the pinned Lean toolchain
-        run: |
-          curl --proto '=https' --tlsv1.2 -sSf https://elan.lean-lang.org/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
-          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Offline replay and suite
-        run: |
-          export PYTHON="$(uv python find '${{ matrix.python-version }}')"
-          elan toolchain install "$(cat lean-toolchain)"
-          sh run.sh check
+        run: PYTHON="$(uv python find '${{ matrix.python-version }}')" sh run.sh check
       - name: Numbered equations
         run: |
-          export PYTHON="$(uv python find '${{ matrix.python-version }}')"
+          PYTHON="$(uv python find '${{ matrix.python-version }}')"
+          "$PYTHON" scripts/number_equations.py --check
+
+  reference-push:
+    name: reference push (offline replay)
+    if: github.event_name == 'push'
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.12"
+          python-version: "3.15"
+          enable-cache: true
+      - name: Cache the elan toolchain
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.elan
+          key: elan-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}
+          restore-keys: |
+            elan-${{ runner.os }}-${{ runner.arch }}-
+      - name: Install elan
+        timeout-minutes: 5
+        run: |
+          if [ ! -x "$HOME/.elan/bin/elan" ]; then
+            curl --proto '=https' --tlsv1.2 -sSf https://elan.lean-lang.org/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+            sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          fi
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Install the pinned Lean toolchain
+        timeout-minutes: 10
+        run: elan toolchain install "$(cat lean-toolchain)"
+      - name: Locked dependency set
+        run: uv lock --check
+      - name: Offline replay and suite
+        run: PYTHON="$(uv python find '3.15')" sh run.sh check
+      - name: Numbered equations
+        run: |
+          PYTHON="$(uv python find '3.15')"
           "$PYTHON" scripts/number_equations.py --check
