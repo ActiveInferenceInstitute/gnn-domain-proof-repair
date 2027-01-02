@@ -1,4 +1,8 @@
 {
+  "baseline": {
+    "commit": "f9acac07efede480997660d1a7b71f8a75852126",
+    "measured_at": "2027-01-01"
+  },
   "default_branch": "main",
   "repo": "ActiveInferenceInstitute/gnn-domain-proof-repair",
   "schema": "aii-readiness/v1",
